@@ -1,0 +1,197 @@
+# Production stack for the home server ("live prod").
+#
+# Run from the repository root:
+#   docker compose -f deploy/compose.prod.yml --env-file deploy/.env up -d --build
+# (deploy/scripts/deploy.sh wraps this.)
+#
+# Design notes
+# - Nothing is published on a host port. The only way in from the internet is the Cloudflare Tunnel
+#   (outbound-only connection from cloudflared), so the host firewall can deny all inbound traffic.
+#   App port 3000 is bound to 127.0.0.1 only, for local debugging over SSH.
+# - Networks are split so each service only reaches what it needs:
+#     edge    : cloudflared <-> app
+#     data    : app <-> postgres, redis          (internal, no internet)
+#     ai      : app <-> ollama                   (internal, no internet)
+#     egress  : ollama -> internet, only to download models
+# - Every secret comes from deploy/.env, which is git-ignored. Generate it with deploy/scripts/gen-secrets.sh.
+
+name: resume_prod
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+services:
+  postgres:
+    <<: *hardening
+    image: postgres:18
+    environment:
+      POSTGRES_DB: resume
+      POSTGRES_USER: resume
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks: [data]
+    shm_size: 256mb
+    deploy:
+      resources:
+        limits: { memory: 2g }
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "resume", "-d", "resume"]
+      start_period: 20s
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    <<: *hardening
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in deploy/.env}"]
+    volumes:
+      - redis_data:/data
+    networks: [data]
+    deploy:
+      resources:
+        limits: { memory: 512m }
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      start_period: 5s
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+  ollama:
+    <<: *hardening
+    image: ollama/ollama:${OLLAMA_VERSION:-latest}
+    environment:
+      # Keep both models warm for 30 minutes after last use, and allow both in memory at once (CPU-only box).
+      OLLAMA_KEEP_ALIVE: "30m"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_NUM_PARALLEL: "2"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [ai, egress]
+    deploy:
+      resources:
+        limits:
+          cpus: "${OLLAMA_CPUS:-8}"
+          memory: ${OLLAMA_MEMORY:-14g}
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      start_period: 20s
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # One-shot job: downloads the models into the ollama_data volume. Safe to re-run; already-present models are skipped.
+  ollama_pull:
+    image: ollama/ollama:${OLLAMA_VERSION:-latest}
+    restart: "no"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "for m in ${OLLAMA_MODELS:-llama3.2:3b llama3.1:8b}; do ollama pull $$m || exit 1; done"]
+    networks: [ai]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  app:
+    <<: *hardening
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: resume-builder/app:${APP_TAG:-local}
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgresql://resume:${POSTGRES_PASSWORD}@postgres:5432/resume
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      # Only cloudflared may supply X-Forwarded-For, so rate limits and login tracking see the real visitor IP.
+      TRUSTED_PROXIES: "172.30.10.10"
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_PATH: /app/data
+      STRICT_SCHEMA_CHECK: "true"
+      # Server-wide AI provider: every user gets the local Ollama model. Setting AI_PROVIDER makes the API refuse
+      # personal AI providers (assertPersonalProvidersAllowed in packages/api/src/features/ai-providers/service.ts),
+      # so visitors can't choose their own base URL. That is what makes the unsafe flag below acceptable: its only
+      # effect is letting the operator-set http://ollama address through. Never remove AI_PROVIDER while the flag
+      # is on, or any signed-up visitor could make the server call internal addresses (SSRF).
+      # Model routing (3B vs 8B) comes later in the AI phase.
+      AI_PROVIDER: ollama
+      FLAG_ALLOW_UNSAFE_AI_BASE_URL: "true"
+      AI_MODEL: ${AI_MODEL:-llama3.1:8b}
+      AI_BASE_URL: http://ollama:11434/api
+      AI_TEST_TIMEOUT_MS: "120000"
+      AI_AGENT_STEP_TIMEOUT_MS: "180000"
+      AI_AGENT_RUN_TIMEOUT_MS: "480000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - app_data:/app/data
+    networks:
+      edge: {}
+      data: {}
+      ai: {}
+    deploy:
+      resources:
+        limits: { memory: 2g }
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+
+  cloudflared:
+    <<: *hardening
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-latest}
+    command: ["tunnel", "--no-autoupdate", "--metrics", "0.0.0.0:2000", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN in deploy/.env}
+    read_only: true
+    cap_drop: [ALL]
+    user: "65532:65532"
+    networks:
+      edge:
+        ipv4_address: 172.30.10.10
+    deploy:
+      resources:
+        limits: { memory: 256m }
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:2000", "ready"]
+      start_period: 15s
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
+  ollama_data:
+  app_data:
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
+  data:
+    internal: true
+  ai:
+    internal: true
+  egress: {}
