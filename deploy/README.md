@@ -1,7 +1,8 @@
 # AI Resume Builder: production deployment (phase 1)
 
-AI Resume Builder runs [Reactive Resume](https://github.com/AmruthPillai/Reactive-Resume) (MIT licence) on a home
-server, with a local AI model, behind a Cloudflare Tunnel, and operated like a real production service.
+AI Resume Builder runs [Reactive Resume](https://github.com/AmruthPillai/Reactive-Resume) (MIT licence) on an Oracle
+Cloud **Always Free** VM, with a local AI model, behind a Cloudflare Tunnel, and operated like a real production
+service. Target cost: £0.
 
 This folder holds everything for phase 1: the production Docker Compose stack, host hardening, and Cloudflare edge
 security. Monitoring, backups, staging, CI/CD and SLOs come in later phases.
@@ -12,7 +13,7 @@ security. Monitoring, backups, staging, CI/CD and SLOs come in later phases.
  Visitor ──HTTPS──▶ Cloudflare edge (WAF, rate limit, TLS)
                           │  outbound-only tunnel, no open ports on the router or server
                           ▼
- ┌──────────────────── home server (Docker) ─────────────────────┐
+ ┌───────── Oracle Cloud VM, Ampere A1 arm64 (Docker) ──────────┐
  │ cloudflared ──edge──▶ app (port 3000, 127.0.0.1 only)          │
  │                        ├──data (internal)──▶ postgres, redis   │
  │                        └──ai   (internal)──▶ ollama            │
@@ -25,13 +26,34 @@ security. Monitoring, backups, staging, CI/CD and SLOs come in later phases.
 | `app`         | built from this repo     | Web app, API, PDF export. Uploads in the `app_data` volume. |
 | `postgres`    | `postgres:18`            | Main database (`postgres_data` volume).                     |
 | `redis`       | `redis:8-alpine`         | Rate limits, sessions and AI streams. Password protected.   |
-| `ollama`      | `ollama/ollama`          | Local LLMs, models kept in the `ollama_data` volume.        |
+| `ollama`      | `ollama/ollama`          | Local LLM (`llama3.2:3b`), kept in the `ollama_data` volume. |
 | `ollama_pull` | `ollama/ollama`          | One-shot job that downloads the models.                     |
 | `cloudflared` | `cloudflare/cloudflared` | Cloudflare Tunnel connector. Read-only, no capabilities.    |
 
+All images are multi-arch and the app is built on the VM, so everything runs natively on arm64.
+
+### Resource budget (Always Free: 4 OCPU, 24 GB RAM, 200 GB disk)
+
+| Stack                          | CPU limit | Memory limit | Status      |
+| ------------------------------ | --------- | ------------ | ----------- |
+| Ollama (one 3B model)          | 3         | 6 GB         | this phase  |
+| App                            | shared    | 2 GB         | this phase  |
+| Postgres + Redis               | shared    | 2.5 GB       | this phase  |
+| cloudflared                    | shared    | 0.25 GB      | this phase  |
+| Monitoring (Prometheus, Grafana, Loki) | shared | ~3 GB   | next phase  |
+| Staging (app + Postgres, no own Ollama) | shared | ~3 GB  | later phase |
+| OS, Docker, page cache         |           | ~7 GB        | headroom    |
+
+CPU limits overlap on purpose: Ollama can use 3 cores when generating, and everything else is mostly idle. Staging
+shares prod's Ollama rather than running a second copy. An 8B model fits in memory but answers 2 to 3 times slower on
+4 ARM cores, so the 3B model is the default; the API-key fallback for harder tasks comes in the AI phase.
+
 Security choices worth knowing:
 
-- **No inbound ports.** Nothing listens on the LAN except SSH. The site is reachable only through the tunnel.
+- **No inbound ports.** Only SSH is open, and only from your own address, at two layers: the Oracle security list and
+  the VM's firewall. The site is reachable only through the tunnel.
+- **Cloud metadata blocked.** Containers can't reach Oracle's metadata service, so an app bug can't leak the VM's
+  cloud credentials.
 - **Network segmentation.** Postgres, Redis and Ollama sit on internal networks with no internet access. Only the
   app can reach them.
 - **Real visitor IPs.** `TRUSTED_PROXIES` trusts only cloudflared's fixed address, so rate limits and the later
@@ -46,39 +68,57 @@ Security choices worth knowing:
 
 These need your hands, in this order. Commands run on the server unless stated.
 
-### 1. Prepare the server (once)
+### 1. Create the Oracle Cloud VM (once)
 
-1. Install **Ubuntu Server 24.04 LTS** (Debian 12 also works).
-2. From your laptop, copy your SSH key and check that key login works:
-   ```bash
-   ssh-copy-id <you>@<server-ip>
-   ssh <you>@<server-ip>
-   ```
-3. Install Docker Engine and the Compose plugin with the official script, then let your user run Docker:
+1. Sign up at <https://www.oracle.com/cloud/free/>. Pick your **home region** carefully (for example UK South,
+   London): Always Free resources only exist there and it can't be changed later. A card is needed for identity
+   checks; an Always Free account is not charged.
+2. **Compute → Instances → Create instance**:
+   - Image: **Canonical Ubuntu 24.04** (the aarch64 build is picked automatically for Ampere).
+   - Shape: **Ampere → VM.Standard.A1.Flex**, **4 OCPUs, 24 GB memory**.
+   - Boot volume: **100 GB** (keeps 100 GB of the free 200 GB for backups or staging later).
+   - Networking: create a new VCN with a public subnet and a public IPv4 address.
+   - SSH keys: paste your laptop's public key (`~/.ssh/id_ed25519.pub`; create one with `ssh-keygen -t ed25519`).
+   If you get "Out of capacity for shape", try another availability domain or retry later; A1 capacity frees up
+   through the day.
+3. **Lock down the security list.** Open the VCN → **Security Lists → Default Security List**. Edit the ingress rule
+   for TCP port 22 so its source is your home IP with `/32` (find it with `curl -s https://ifconfig.me` on your
+   laptop). Leave no other ingress rule except the ICMP ones Oracle adds. Do not add 80 or 443: the tunnel doesn't need
+   them.
+4. Connect: `ssh ubuntu@<vm-public-ip>`.
+5. Install Docker Engine and the Compose plugin, then let your user run Docker:
    ```bash
    curl -fsSL https://get.docker.com | sudo sh
    sudo usermod -aG docker $USER   # log out and back in afterwards
    ```
-4. Clone your fork:
+6. Clone your fork:
    ```bash
    git clone https://github.com/hedobriggs/ai-resume-builder.git ~/ai-resume-builder
    cd ~/ai-resume-builder
    ```
 
-### 2. Harden the host
+**Keeping it free.** Oracle may reclaim Always Free VMs that sit idle (under 20% CPU, network and memory use over 7
+days). The running AI model and the later monitoring and synthetic traffic keep usage above that. Upgrading the account
+to Pay As You Go removes the idle rule and still costs nothing within Always Free limits, but then a mistake could be
+billed, so only do it with a budget alert set to £1 under **Billing → Budgets**.
 
-Keep a second SSH session open while you do this, in case something locks you out. Use your home network's range
-(usually `192.168.1.0/24` or `192.168.0.0/24`; `ip -4 addr` shows yours).
+### 2. Harden the VM
+
+Keep a second SSH session open while you do this, in case something locks you out.
 
 ```bash
-sudo LAN_CIDR=192.168.1.0/24 ADMIN_USER=$USER deploy/host/harden.sh
+sudo SSH_ALLOWED_CIDR=<your-home-ip>/32 ADMIN_USER=$USER deploy/host/harden.sh
 ```
 
-It turns on automatic security updates (reboot at 04:00 when needed), makes SSH key-only with no root login,
-sets the firewall to deny everything inbound except SSH from your LAN, adds fail2ban, sets Docker log rotation and
-safe defaults, and applies kernel network hardening. Then open a new SSH session to confirm you can still get in.
+It replaces Oracle's default iptables rules with ufw (deny everything inbound except SSH from your address), turns on
+automatic security updates (reboot at 04:00 when needed), makes SSH key-only with no root login, adds fail2ban, sets
+Docker log rotation and safe defaults, blocks containers from the cloud metadata service, and applies kernel network
+hardening. Then open a new SSH session to confirm you can still get in.
 
-Check it any time with:
+If your home IP changes and you're locked out, use **Instance → Console connection → Launch Cloud Shell connection** in
+the Oracle console, update the security list, and run `sudo ufw allow from <new-ip>/32 to any port 22 proto tcp`.
+
+Check the hardening any time with:
 
 ```bash
 sudo deploy/host/check.sh
@@ -119,7 +159,8 @@ manager: without `AUTH_SECRET` and `ENCRYPTION_SECRET` a restored backup is unus
 deploy/scripts/deploy.sh
 ```
 
-It builds the app from the checked-out commit, starts everything, downloads the AI models (about 7 GB the first time),
+It builds the app on the VM from the checked-out commit (10 to 15 minutes the first time on 4 ARM cores), starts
+everything, downloads the AI model (about 2 GB the first time),
 and waits until the app reports healthy. Then open your `APP_URL`, create your account, and try an AI feature. The
 first AI request after a restart is slow while the model loads into memory.
 
@@ -158,8 +199,8 @@ curl -s localhost:3000/api/health   # app, database, storage and Redis health
 git pull && deploy/scripts/deploy.sh   # deploy a new version
 ```
 
-Data lives in Docker volumes (`postgres_data`, `app_data`, `redis_data`, `ollama_data`). Backups to Backblaze B2
-arrive in a later phase; until then, don't run `docker compose down -v`, which deletes them.
+Data lives in Docker volumes (`postgres_data`, `app_data`, `redis_data`, `ollama_data`) on the VM's boot volume.
+Off-site backups arrive in a later phase (Oracle Object Storage's free 20 GB, or Backblaze B2); until then, don't run `docker compose down -v`, which deletes them.
 
 ## Coming next
 

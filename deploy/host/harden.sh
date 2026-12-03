@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
-# One-time hardening for the home server (Ubuntu Server 24.04 LTS or Debian 12).
-# Run as a normal user with sudo, ON THE SERVER, from a second SSH session kept open as a safety net:
-#   sudo LAN_CIDR=192.168.1.0/24 ADMIN_USER=$USER deploy/host/harden.sh
+# One-time hardening for the Oracle Cloud VM (Canonical Ubuntu 24.04, aarch64). Also works on any Ubuntu 24.04 host.
+# Run ON THE VM as the default "ubuntu" user, with a second SSH session kept open as a safety net:
+#   sudo SSH_ALLOWED_CIDR=<your-home-ip>/32 ADMIN_USER=$USER deploy/host/harden.sh
+# Find your home IP with: curl -s https://ifconfig.me   (from your laptop, not the VM)
 #
 # What it does (each step is idempotent, safe to re-run):
 #   1. Automatic security updates, with a reboot window at 04:00 if a kernel update needs it.
 #   2. SSH: key-only login, no root login, only ADMIN_USER may log in.
-#   3. Firewall (ufw): deny all inbound except SSH from your home LAN. The site needs no inbound
-#      port at all, because cloudflared makes an outbound connection to Cloudflare.
+#   3. Firewall (ufw): deny all inbound except SSH from SSH_ALLOWED_CIDR. The site needs no inbound
+#      port at all, because cloudflared makes an outbound connection to Cloudflare. Oracle's own
+#      iptables rules (iptables-persistent) are replaced by ufw, since the two conflict.
 #   4. fail2ban for SSH.
-#   5. Docker daemon: log rotation, no-new-privileges by default, live-restore.
+#   5. Docker daemon: log rotation, no-new-privileges by default, live-restore, and a rule that stops
+#      containers reaching the cloud metadata service (169.254.0.0/16), so a bug in the app can't
+#      be used to steal the VM's cloud credentials.
 #   6. Kernel network hardening via sysctl.
 set -euo pipefail
 
-: "${LAN_CIDR:?Set LAN_CIDR to your home network, e.g. LAN_CIDR=192.168.1.0/24}"
+: "${SSH_ALLOWED_CIDR:?Set SSH_ALLOWED_CIDR to the address you SSH from, e.g. SSH_ALLOWED_CIDR=203.0.113.7/32}"
 : "${ADMIN_USER:?Set ADMIN_USER to the account you SSH in with}"
 [[ $EUID -eq 0 ]] || { echo "Run with sudo." >&2; exit 1; }
 
@@ -31,6 +35,11 @@ step() { printf '\n==> %s\n' "$*"; }
 
 step "Installing packages"
 apt-get update -q
+# Oracle's Ubuntu images ship iptables-persistent with their own REJECT rules; ufw replaces it.
+oracle_rules=false
+if dpkg -s iptables-persistent >/dev/null 2>&1 || dpkg -s netfilter-persistent >/dev/null 2>&1; then
+  oracle_rules=true
+fi
 DEBIAN_FRONTEND=noninteractive apt-get install -y -q unattended-upgrades apt-listchanges ufw fail2ban
 
 step "1. Automatic security updates"
@@ -62,10 +71,17 @@ sshd -t
 systemctl reload ssh 2>/dev/null || systemctl reload sshd
 
 step "3. Firewall"
+if $oracle_rules; then
+  # Drop Oracle's live INPUT rules (they end in a blanket REJECT that would sit in front of ufw) and the
+  # FORWARD REJECT that interferes with Docker. ufw below installs the replacement policy.
+  iptables -P INPUT ACCEPT
+  iptables -F INPUT
+  iptables -D FORWARD -j REJECT --reject-with icmp-host-prohibited 2>/dev/null || true
+fi
 ufw --force reset >/dev/null
 ufw default deny incoming
 ufw default allow outgoing
-ufw allow from "$LAN_CIDR" to any port 22 proto tcp comment 'SSH from home LAN only'
+ufw allow from "$SSH_ALLOWED_CIDR" to any port 22 proto tcp comment 'SSH from admin address only'
 ufw --force enable
 ufw status verbose
 
@@ -96,6 +112,24 @@ if command -v docker >/dev/null; then
 }
 CONF
   systemctl restart docker
+
+  # Block containers from the cloud metadata service. Re-applied every time Docker starts.
+  cat > /etc/systemd/system/docker-block-metadata.service <<'CONF'
+[Unit]
+Description=Block Docker containers from the cloud metadata service
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'iptables -C DOCKER-USER -d 169.254.0.0/16 -j DROP 2>/dev/null || iptables -I DOCKER-USER -d 169.254.0.0/16 -j DROP'
+
+[Install]
+WantedBy=docker.service
+CONF
+  systemctl daemon-reload
+  systemctl enable --now docker-block-metadata.service
 else
   echo "Docker is not installed yet; install it (deploy/README.md step 2) and re-run this script."
 fi
