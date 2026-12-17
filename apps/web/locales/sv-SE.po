@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {# gjord privat} other {# gjorda privata}}"
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# gjord offentlig} other {# gjorda offentliga}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {hittat på # ställe} other {hittat på # ställen}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported} av {count} krav har belägg"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} gratis CV-mallar."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Råd till personen som läser det. Inget av detta påverkar poängen."
 msgid "Afrikaans"
 msgstr "Afrikanska"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Efter beteendeintervjun"
@@ -4179,6 +4191,10 @@ msgstr "Bas-URL (obligatorisk)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Grunderna"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6040,6 +6056,10 @@ msgstr "Det gick inte att kopiera till urklipp. Försök igen."
 msgid "Couldn't create the document. Try again."
 msgstr "Det gick inte att skapa dokumentet. Försök igen."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
 msgstr "Det gick inte att skapa nyckeln. Försök igen."
@@ -6655,6 +6675,10 @@ msgstr "Det gick inte att byta anslutning. Försök igen."
 msgid "Couldn't switch models. Try again."
 msgstr "Det gick inte att byta modell. Försök igen."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Det gick inte att transkribera. Din inspelning finns kvar här."
@@ -6962,6 +6986,10 @@ msgstr "Skapa brev"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Skapa nytt lösenord"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7815,7 @@ msgstr "Ladda ned paket"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7831,7 @@ msgid "Download sample PDF"
 msgstr "Ladda ner exempel PDF"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Ladda ner Word"
 
@@ -10611,6 +10641,7 @@ msgstr "Arbetsyta för jobbansökan"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "Arbetsbeskrivning"
 
@@ -11693,6 +11724,7 @@ msgstr "Laddar arbetsyta…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Laddar..."
 
@@ -12177,6 +12209,10 @@ msgstr "Lägsta grundlön"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Saknade belägg betyder att dina anteckningar inte visar det än, inte att du saknar det."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13632,6 +13668,10 @@ msgstr "Inget matchar dina filter."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "Inget flyttades till Papperskorgen. Låsta dokument hoppades över."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "Inget på sidan än"
@@ -14128,6 +14168,10 @@ msgstr "Öppna fokusläge"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "Öppna i fliken {0}"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14681,10 @@ msgstr "Lösenord inställt"
 msgid "Password set. You can now sign in with it too."
 msgstr "Lösenordet angivet. Du kan nu också logga in med det."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Klistra in en jobblänk eller platsannons och kontrollera sedan rollen och företaget."
@@ -14686,6 +14734,10 @@ msgstr "Klistra in platsannonsen för att se vilka av dess termer ditt CV redan 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Klistra in frågan från formuläret"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16799,7 @@ msgstr "resume"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "CV"
@@ -17058,6 +17111,15 @@ msgstr "Återkalla {0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Återkallat \"{name}\". Appar som använder det slutar fungera nu."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17616,10 @@ msgstr "Sparat som utkast. Det visas på sidan när det har en organisation."
 msgid "Saved as a job and linked to this resume"
 msgstr "Sparat som ett jobb och länkat till detta CV"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Sparad som skriven. Automatiska datumkontroller och sortering är inte tillgängliga för den här texten."
@@ -17634,6 +17700,10 @@ msgstr "Det tar längre tid än väntat att spara. Dina ändringar finns kvar."
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "När du sparar skickas en testprompt. Din leverantör kan ta betalt för anrop som görs med din nyckel."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17791,10 @@ msgstr "Scheman"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Skola"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -18842,6 +18916,10 @@ msgstr "Färdighet"
 msgid "Skills"
 msgstr "Färdigheter"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Hoppa över"
@@ -19660,6 +19738,10 @@ msgstr "Anpassa en kopia för {0} så att det här CV:t förblir som det är fö
 msgid "Tailor and review your resume"
 msgstr "Anpassa och granska ditt CV"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Anpassa CV för det här jobbet"
@@ -19667,6 +19749,12 @@ msgstr "Anpassa CV för det här jobbet"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Anpassa CV:t till det här jobbet"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19768,10 @@ msgstr "anpassade ansökningar fick svar"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Anpassat jämfört med grund-CV"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20320,10 @@ msgstr "Hälsningen följer namnet."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "Hälsningen följer mottagarens namn. Rensa någon av dem för att utelämna den; om du rensar avslutningen tas även ditt namn under den bort."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Nyckeln är krypterad på servern och visas aldrig igen. Att spara testar anslutningen."
@@ -20514,8 +20610,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "Den markerade raden, omgivande fälttext och dina instruktioner för omskrivning."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "Det markerade CV:t och det här brevets mottagar- och annonsinformation."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21575,7 @@ msgid "Try again with this opening"
 msgstr "Försök igen med den här inledningen"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Försök igen."
 
@@ -22195,6 +22300,10 @@ msgstr "Används för skrivhjälp, anpassning och coachen. Nycklar förblir kryp
 msgid "Used in coaching"
 msgstr "Används i coachning"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Används bara när du tar med det i ett paket för ett arbetsgivarformulär."
@@ -22660,6 +22769,10 @@ msgstr "Vad är optionerna värda i dag: lösenpris, senaste värdering, intjän
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "Vad kan jag lära mig av den här ansökan?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

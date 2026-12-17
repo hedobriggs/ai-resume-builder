@@ -219,6 +219,9 @@ export const env = createEnv({
 		WEB_SEARCH_SEARXNG_URL: z.url({ protocol: /^https?$/ }).optional(),
 		AI_PROVIDER: aiProviderSchema.optional(),
 		AI_MODEL: z.string().trim().min(1).optional(),
+		// Optional task routing for the shared provider: quick edits on a small model, tailoring on a larger one. Unset keeps AI_MODEL.
+		AI_FAST_MODEL: z.string().trim().min(1).optional(),
+		AI_CAPABLE_MODEL: z.string().trim().min(1).optional(),
 		AI_API_KEY: z.string().trim().min(1).optional(),
 		AI_BASE_URL: z.url({ protocol: /^https?$/ }).optional(),
 		// The Assistant's per-step and whole-run deadlines; raise them for slow local inference. Node's fetch gives up on a

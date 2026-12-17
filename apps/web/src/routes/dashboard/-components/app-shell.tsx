@@ -35,6 +35,7 @@ type NavItem = {
 	to:
 		| "/dashboard"
 		| "/dashboard/documents"
+		| "/dashboard/tailor"
 		| "/dashboard/applications"
 		| "/dashboard/career"
 		| "/dashboard/archive"
@@ -63,6 +64,7 @@ function useNavItems() {
 			label: t`Documents`,
 			...(counts ? { count: counts.resume + counts.letter } : {}),
 		},
+		{ to: "/dashboard/tailor", icon: "magic-wand", label: t`Tailor to a job` },
 		{
 			to: "/dashboard/applications",
 			icon: "briefcase",

@@ -12,6 +12,8 @@ beforeEach(() => {
 		"WEB_SEARCH_SEARXNG_URL",
 		"AI_PROVIDER",
 		"AI_MODEL",
+		"AI_FAST_MODEL",
+		"AI_CAPABLE_MODEL",
 		"AI_API_KEY",
 		"AI_BASE_URL",
 		"REDIS_URL",

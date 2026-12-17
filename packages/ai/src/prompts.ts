@@ -52,6 +52,8 @@ const improveSystemPrompt = readPrompt("improve-system.md");
 const improveUserPromptTemplate = readPrompt("improve-user.md");
 const letterDraftSystemPrompt = `${safetySystemPrompt}\n\n${readPrompt("letter-draft-system.md")}`;
 const pdfParserUserPrompt = readPrompt("pdf-parser-user.md");
+const tailorSystemPrompt = readPrompt("tailor-system.md");
+const tailorUserPromptTemplate = readPrompt("tailor-user.md");
 
 export {
 	assistantSystemPromptTemplate,
@@ -64,4 +66,6 @@ export {
 	letterDraftSystemPrompt,
 	pdfParserSystemPrompt,
 	pdfParserUserPrompt,
+	tailorSystemPrompt,
+	tailorUserPromptTemplate,
 };

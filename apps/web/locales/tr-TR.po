@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {# özel yapıldı} other {# özel yapıldı}}"
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# herkese açık yapıldı} other {# herkese açık yapıldı}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {# yerde bulundu} other {# yerde bulundu}}"
@@ -1850,6 +1854,10 @@ msgstr "{count} gereksinimden {supported} tanesinin kanıtı var"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} ücretsiz CV şablonu."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Onu okuyacak kişi için tavsiyeler. Bunların hiçbiri puanı etkilemez
 msgid "Afrikaans"
 msgstr "Afrikaans"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Davranışsal görüşmeden sonra"
@@ -4179,6 +4191,10 @@ msgstr "Temel URL (zorunlu)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Temel Bilgiler"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6040,6 +6056,10 @@ msgstr "Panoya kopyalanamadı. Tekrar deneyin."
 msgid "Couldn't create the document. Try again."
 msgstr "Belge oluşturulamadı. Tekrar deneyin."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
 msgstr "Anahtar oluşturulamadı. Tekrar deneyin."
@@ -6655,6 +6675,10 @@ msgstr "Bağlantı değiştirilemedi. Tekrar deneyin."
 msgid "Couldn't switch models. Try again."
 msgstr "Model değiştirilemedi. Tekrar deneyin."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Yazıya dökülemedi. Kaydınız hâlâ burada."
@@ -6962,6 +6986,10 @@ msgstr "Mektup oluştur"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Yeni parola oluştur"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7815,7 @@ msgstr "Paketi indir"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7831,7 @@ msgid "Download sample PDF"
 msgstr "Örnek PDF'yi indirin"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Word indir"
 
@@ -10611,6 +10641,7 @@ msgstr "İş başvurusu çalışma alanı"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "İş tanımı"
 
@@ -11693,6 +11724,7 @@ msgstr "Çalışma alanı yükleniyor…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Yükleniyor…"
 
@@ -12177,6 +12209,10 @@ msgstr "Asgari temel maaş"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Kanıt eksikliği, notlarınızın bunu henüz göstermediği anlamına gelir; sizde olmadığı anlamına gelmez."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13632,6 +13668,10 @@ msgstr "Filtrelerinizle eşleşen bir şey yok."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "Hiçbir şey Çöp Kutusu'na taşınmadı. Kilitli belgeler atlandı."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "Henüz sayfada bir şey yok"
@@ -14128,6 +14168,10 @@ msgstr "Odak modunu aç"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "{0} sekmesinde aç"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14681,10 @@ msgstr "Şifre belirlendi"
 msgid "Password set. You can now sign in with it too."
 msgstr "Parola ayarlandı. Artık onunla da giriş yapabilirsiniz."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Bir iş bağlantısını veya iş ilanını yapıştırın, ardından rolü ve şirketi kontrol edin."
@@ -14686,6 +14734,10 @@ msgstr "Özgeçmişinizin hangi terimleri içerdiğini görmek için iş ilanın
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Formdaki soruyu yapıştırın"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16799,7 @@ msgstr "sürdürmek"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "Özgeçmiş"
@@ -17058,6 +17111,15 @@ msgstr "{0}'yu iptal et"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "“{name}” iptal edildi. Bunu kullanan uygulamalar artık çalışmıyor."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17616,10 @@ msgstr "Taslak olarak kaydedildi. Bir kuruluş eklendiğinde sayfada görünür.
 msgid "Saved as a job and linked to this resume"
 msgstr "İş ilanı olarak kaydedildi ve bu özgeçmişe bağlandı"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Yazıldığı gibi kaydedildi. Otomatik tarih kontrolleri ve sıralama bu metin için kullanılamaz."
@@ -17634,6 +17700,10 @@ msgstr "Tasarruf beklenenden daha uzun sürüyor. Değişiklikleriniz hâlâ aç
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "Kaydetmek bir test istemi gönderir. Sağlayıcınız anahtarınızla yapılan istekler için ücret alabilir."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17791,10 @@ msgstr "Zamanlamalar"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Okul"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -18842,6 +18916,10 @@ msgstr "Yetenek"
 msgid "Skills"
 msgstr "Yetenekler"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Atla"
@@ -19660,6 +19738,10 @@ msgstr "{0} için bir kopya uyarlayarak bu özgeçmişin diğer işler için old
 msgid "Tailor and review your resume"
 msgstr "Özgeçmişinizi işe uyarlayıp gözden geçirin"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Özgeçmişi bu işe göre uyarlayın"
@@ -19667,6 +19749,12 @@ msgstr "Özgeçmişi bu işe göre uyarlayın"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Özgeçmişi bu işe göre uyarla"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19768,10 @@ msgstr "uyarlanmış başvuru yanıt aldı"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Uyarlanmış ve temel özgeçmiş"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20320,10 @@ msgstr "Selamlama ismin ardından gelir."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "Selamlama alıcının adını izler. Dahil etmemek için birini temizleyin; kapanışı temizlemek altındaki adınızı da kaldırır."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Anahtar sunucuda şifrelenir ve bir daha asla gösterilmez. Kaydetme bağlantıyı test eder."
@@ -20514,8 +20610,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "Seçili satır, çevresindeki alan metni ve yeniden yazma talimatlarınız."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "Seçili özgeçmiş ve bu mektubun alıcı ve ilan bilgileri."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21575,7 @@ msgid "Try again with this opening"
 msgstr "Bu açılışla tekrar dene"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Tekrar deneyin."
 
@@ -22195,6 +22300,10 @@ msgstr "Yazım yardımı, uyarlama ve koç için kullanılır. Anahtarlar şifre
 msgid "Used in coaching"
 msgstr "Koçlukta kullanılıyor"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Yalnızca bir işveren formu paketine eklediğinizde kullanılır."
@@ -22660,6 +22769,10 @@ msgstr "Opsiyonların bugünkü değeri nedir: kullanım fiyatı, son değerleme
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "Bu başvurudan neler öğrenebilirim?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

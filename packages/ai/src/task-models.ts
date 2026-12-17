@@ -35,6 +35,7 @@ const CAPABLE_OPERATIONS = new Set([
 	"agent.messages.send",
 	"agent.threads.update",
 	"applications.ai.draftMessage",
+	"ai.tailorToJob",
 	"applications.ai.tailorResume",
 	"applications.ai.proposeEvidence",
 	"coverLetters.draft",

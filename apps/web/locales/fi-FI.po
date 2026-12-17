@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {# muutettu yksityiseksi} other {# muutettu yksityise
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# muutettu julkiseksi} other {# muutettu julkiseksi}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {löytyi # kohdasta} other {löytyi # kohdasta}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported}/{count} vaatimukselle on näyttöä"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} ilmaista CV-mallia."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Neuvoja sen lukevalle ihmiselle. Mikään näistä ei vaikuta pisteisiin
 msgid "Afrikaans"
 msgstr "afrikaans"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Käyttäytymishaastattelun jälkeen"
@@ -4179,6 +4191,10 @@ msgstr "Perus-URL (pakollinen)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Perustiedot"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6040,6 +6056,10 @@ msgstr "Leikepöydälle kopioiminen ei onnistunut. Yritä uudelleen."
 msgid "Couldn't create the document. Try again."
 msgstr "Asiakirjaa ei voitu luoda. Yritä uudelleen."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
 msgstr "Avainta ei voitu luoda. Yritä uudelleen."
@@ -6655,6 +6675,10 @@ msgstr "Yhteyden vaihtaminen ei onnistunut. Yritä uudelleen."
 msgid "Couldn't switch models. Try again."
 msgstr "Mallin vaihtaminen ei onnistunut. Yritä uudelleen."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Litterointi epäonnistui. Äänitteesi on yhä tallessa."
@@ -6962,6 +6986,10 @@ msgstr "Luo kirje"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Luo uusi salasana"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7815,7 @@ msgstr "Lataa paketti"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7831,7 @@ msgid "Download sample PDF"
 msgstr "Lataa PDF-esimerkki"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Lataa Word-tiedosto"
 
@@ -10611,6 +10641,7 @@ msgstr "Työhakemuksen työtila"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "Työnkuvaus"
 
@@ -11693,6 +11724,7 @@ msgstr "Ladataan työtilaa…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Ladataan…"
 
@@ -12177,6 +12209,10 @@ msgstr "Vähimmäisperuspalkka"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Puuttuva näyttö tarkoittaa, ettei muistiinpanoistasi vielä näy sitä – ei sitä, että sinulta puuttuisi se."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13632,6 +13668,10 @@ msgstr "Mikään ei vastaa suodattimiasi."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "Mitään ei siirretty roskakoriin. Lukitut asiakirjat ohitettiin."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "Sivulla ei vielä ole mitään"
@@ -14128,6 +14168,10 @@ msgstr "Avaa tarkennustila"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "Avaa: {0}"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14681,10 @@ msgstr "Salasana asetettu"
 msgid "Password set. You can now sign in with it too."
 msgstr "Salasana asetettu. Voit nyt kirjautua sisään myös sillä."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Liitä työlinkki tai työpaikkailmoitus ja tarkista sitten rooli ja yritys."
@@ -14686,6 +14734,10 @@ msgstr "Liitä työpaikkailmoitus nähdäksesi, mitkä sen ehdoista ansioluettel
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Liitä kysymys lomakkeelta"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16799,7 @@ msgstr "jatkaa"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "Ansioluettelo"
@@ -17058,6 +17111,15 @@ msgstr "Peruuta {0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Peruttu \"{name}\". Sitä käyttävät sovellukset lakkaavat toimimasta nyt."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17616,10 @@ msgstr "Tallennettu luonnoksena. Näkyy sivulla, kun sillä on organisaatio."
 msgid "Saved as a job and linked to this resume"
 msgstr "Tallennettu työpaikkana ja liitetty tähän ansioluetteloon"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Tallennettu kirjoitetussa muodossa. Automaattinen päivämäärätarkistus ja lajittelu eivät ole käytettävissä tässä tekstissä."
@@ -17634,6 +17700,10 @@ msgstr "Tallentaminen kestää odotettua kauemmin. Muutoksesi ovat edelleen tall
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "Tallentaminen lähettää yhden testikehotteen. Palveluntarjoajasi voi veloittaa avaimellasi tehdyistä pyynnöistä."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17791,10 @@ msgstr "Ajastukset"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Oppilaitos"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -18842,6 +18916,10 @@ msgstr "Taito"
 msgid "Skills"
 msgstr "Taidot"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Ohita"
@@ -19660,6 +19738,10 @@ msgstr "Tee räätälöity kopio työpaikalle {0}, jotta tämä ansioluettelo s�
 msgid "Tailor and review your resume"
 msgstr "Räätälöi ja tarkista ansioluettelosi"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Mukauta ansioluettelo tähän työhön"
@@ -19667,6 +19749,12 @@ msgstr "Mukauta ansioluettelo tähän työhön"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Räätälöi ansioluettelo tähän työpaikkaan"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19768,10 @@ msgstr "räätälöidyistä hakemuksista sai vastauksen"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Räätälöity vs. perusansioluettelo"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20320,10 @@ msgstr "Tervehdys seuraa nimeä."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "Tervehdys seuraa vastaanottajan nimeä. Tyhjennä jompikumpi jättääksesi sen pois; lopetuksen tyhjentäminen poistaa myös nimesi sen alta."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Avain on salattu palvelimella, eikä sitä koskaan näytetä uudelleen. Tallennus testaa yhteyden."
@@ -20514,8 +20610,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "Valittu rivi, ympäröivä kenttäteksti ja uudelleenkirjoitusohjeesi."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "Valittu ansioluettelo sekä tämän kirjeen vastaanottaja- ja ilmoitustiedot."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21575,7 @@ msgid "Try again with this opening"
 msgstr "Yritä uudelleen tällä avauksella"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Yritä uudelleen."
 
@@ -22195,6 +22300,10 @@ msgstr "Käytetään kirjoitusapuun, räätälöintiin ja valmentajaan. Avaimet 
 msgid "Used in coaching"
 msgstr "Käytössä valmennuksessa"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Käytetään vain, kun sisällytät sen työnantajan lomakepakettiin."
@@ -22660,6 +22769,10 @@ msgstr "Mikä optioiden arvo on tänään: merkintähinta, viimeisin arvostus, a
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "Mitä voin oppia tästä hakemuksesta?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."
