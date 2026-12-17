@@ -1,0 +1,53 @@
+apiVersion: 1
+
+# Datasources are managed here; edits made in the Grafana UI are overwritten on restart.
+prune: true
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 30s
+      httpMethod: POST
+
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    editable: false
+    jsonData:
+      maxLines: 1000
+
+  - name: Alertmanager
+    uid: alertmanager
+    type: alertmanager
+    access: proxy
+    url: http://alertmanager:9093
+    editable: false
+    jsonData:
+      implementation: prometheus
+      handleGrafanaManagedAlerts: false
+
+  # Read-only role with SELECT on a handful of columns (deploy/monitoring/postgres/init-monitoring.sh).
+  - name: App database (read-only)
+    uid: appdb
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432
+    user: monitoring
+    editable: false
+    jsonData:
+      database: resume
+      sslmode: disable
+      postgresVersion: 1800
+      timescaledb: false
+      maxOpenConns: 2
+      maxIdleConns: 1
+    secureJsonData:
+      password: $MONITORING_DB_PASSWORD

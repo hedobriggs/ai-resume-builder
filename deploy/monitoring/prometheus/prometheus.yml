@@ -1,0 +1,126 @@
+# Prometheus scrape and alerting config. Targets are reached by Compose service name; node-exporter runs on the
+# host network and is reached through the monitoring network's gateway address.
+global:
+  scrape_interval: 30s
+  scrape_timeout: 10s
+  evaluation_interval: 30s
+  external_labels:
+    env: prod
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  # --- The monitoring stack itself --------------------------------------------------------------------------
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+  - job_name: alertmanager
+    static_configs:
+      - targets: ["alertmanager:9093"]
+  - job_name: loki
+    static_configs:
+      - targets: ["loki:3100"]
+  # Alloy's own health plus the metrics it derives from logs (gateway requests, logins, app and Ollama errors).
+  - job_name: alloy
+    static_configs:
+      - targets: ["alloy:12345"]
+  - job_name: grafana
+    static_configs:
+      - targets: ["grafana:3000"]
+
+  # --- Host and containers ----------------------------------------------------------------------------------
+  - job_name: node
+    static_configs:
+      - targets: ["172.30.20.1:9100"]
+        labels:
+          instance: oracle-vm
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    metric_relabel_configs:
+      # Name containers by their Compose service (app, ollama, ...) instead of a container id.
+      - source_labels: [container_label_com_docker_compose_service]
+        target_label: service
+      # Drop the per-cgroup series that aren't containers (the root cgroup, docker.service and so on).
+      - source_labels: [service]
+        regex: ""
+        action: drop
+
+  # --- Services ---------------------------------------------------------------------------------------------
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres_exporter:9187"]
+  - job_name: cloudflared
+    static_configs:
+      - targets: ["cloudflared:2000"]
+
+  # --- Probes (blackbox-exporter) ---------------------------------------------------------------------------
+  # Inside the VM: app health (database, storage, Redis), gateway, Grafana, Ollama API.
+  - job_name: probe_internal
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ["http://app:3000/api/health"]
+        labels: { probe: app_health }
+      - targets: ["http://gateway:8080/gateway/health"]
+        labels: { probe: gateway }
+      - targets: ["http://grafana:3000/api/health"]
+        labels: { probe: grafana }
+      - targets: ["http://ollama:11434/api/version"]
+        labels: { probe: ollama_api }
+    relabel_configs: &probe_relabel
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: target
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # Is a model loaded in memory right now? (It unloads after 30 minutes idle; the AI probe below reloads it.)
+  - job_name: probe_ollama_model_loaded
+    metrics_path: /probe
+    params:
+      module: [ollama_model_loaded]
+    static_configs:
+      - targets: ["http://ollama:11434/api/ps"]
+        labels: { probe: ollama_model_loaded }
+    relabel_configs: *probe_relabel
+
+  # A real end-to-end AI request: the configured model generates one token. probe_duration_seconds is the
+  # AI latency to watch. Every 5 minutes so it barely competes with real users for the CPU.
+  - job_name: probe_ai_generate
+    scrape_interval: 5m
+    scrape_timeout: 2m
+    metrics_path: /probe
+    params:
+      module: [ollama_generate]
+    static_configs:
+      - targets: ["http://ollama:11434/api/generate"]
+        labels: { probe: ai_generate }
+    relabel_configs: *probe_relabel
+
+  # From the outside in: VM -> internet -> Cloudflare edge -> tunnel -> gateway -> app. The target URL is APP_URL
+  # from deploy/.env, written into this file when Prometheus starts.
+  - job_name: probe_public
+    scrape_interval: 1m
+    metrics_path: /probe
+    params:
+      module: [http_public]
+    file_sd_configs:
+      - files: ["/prometheus/targets/public.yml"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: target
+      - target_label: probe
+        replacement: public_site
+      - target_label: __address__
+        replacement: blackbox:9115

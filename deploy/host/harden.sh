@@ -9,7 +9,8 @@
 #   2. SSH: key-only login, no root login, only ADMIN_USER may log in.
 #   3. Firewall (ufw): deny all inbound except SSH from SSH_ALLOWED_CIDR. The site needs no inbound
 #      port at all, because cloudflared makes an outbound connection to Cloudflare. Oracle's own
-#      iptables rules (iptables-persistent) are replaced by ufw, since the two conflict.
+#      iptables rules (iptables-persistent) are replaced by ufw, since the two conflict. One internal
+#      exception: Prometheus (monitoring network 172.30.20.0/24) may reach node-exporter on port 9100.
 #   4. fail2ban for SSH.
 #   5. Docker daemon: log rotation, no-new-privileges by default, live-restore, and a rule that stops
 #      containers reaching the cloud metadata service (169.254.0.0/16), so a bug in the app can't
@@ -82,6 +83,8 @@ ufw --force reset >/dev/null
 ufw default deny incoming
 ufw default allow outgoing
 ufw allow from "$SSH_ALLOWED_CIDR" to any port 22 proto tcp comment 'SSH from admin address only'
+# node-exporter listens on the monitoring network's gateway address; only containers on that network may connect.
+ufw allow from 172.30.20.0/24 to 172.30.20.1 port 9100 proto tcp comment 'Prometheus to node-exporter'
 ufw --force enable
 ufw status verbose
 
