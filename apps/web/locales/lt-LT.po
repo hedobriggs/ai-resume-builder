@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {Paversta privačiais: #} few {Paversta privačiais: 
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {Paversta viešais: #} few {Paversta viešais: #} many {Paversta viešais: #} other {Paversta viešais: #}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {rasta # vietoje} few {rasta # vietose} many {rasta # vietos} other {rasta # vietų}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported} iš {count} reikalavimų turi įrodymų"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} nemokamų CV šablonų."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Patarimai skaitančiam žmogui. Tai balo neveikia."
 msgid "Afrikaans"
 msgstr "Afrikanso"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Po elgsenos pokalbio"
@@ -4179,6 +4191,10 @@ msgstr "Bazinis URL (būtina)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Pagrindai"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6041,6 +6057,10 @@ msgstr "Nepavyko nukopijuoti į iškarpinę. Bandykite dar kartą."
 msgid "Couldn't create the document. Try again."
 msgstr "Nepavyko sukurti dokumento. Bandykite dar kartą."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
 msgstr "Nepavyko sukurti rakto. Bandykite dar kartą."
@@ -6656,6 +6676,10 @@ msgstr "Nepavyko perjungti ryšių. Bandykite dar kartą."
 msgid "Couldn't switch models. Try again."
 msgstr "Nepavyko perjungti modelių. Bandykite dar kartą."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Nepavyko transkribuoti. Jūsų įrašas vis dar čia."
@@ -6963,6 +6987,10 @@ msgstr "Sukurti laišką"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Sukurti naują slaptažodį"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7788,6 +7816,7 @@ msgstr "Atsisiųsti paketą"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7803,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "Atsisiųskite PDF pavyzdį"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Atsisiųsti Word"
 
@@ -10616,6 +10646,7 @@ msgstr "Darbo paraiškos darbo sritis"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "Darbo aprašymas"
 
@@ -11698,6 +11729,7 @@ msgstr "Įkeliama darbo erdvė…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Įkeliama…"
 
@@ -12186,6 +12218,10 @@ msgstr "Minimalus bazinis atlyginimas"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Trūkstami įrodymai reiškia, kad jūsų užrašuose to dar nėra, o ne kad jums to trūksta."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13645,6 +13681,10 @@ msgstr "Jūsų filtrus atitinkančių elementų nėra."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "Niekas neperkelta į šiukšliadėžę. Užrakinti dokumentai praleisti."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "Puslapyje dar nieko nėra"
@@ -14141,6 +14181,10 @@ msgstr "Atidaryti fokusavimo režimą"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "Atidaryti skiltyje „{0}“"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14650,6 +14694,10 @@ msgstr "Slaptažodis nustatytas"
 msgid "Password set. You can now sign in with it too."
 msgstr "Slaptažodis nustatytas. Dabar galite ir su juo prisijungti."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Įklijuokite darbo nuorodą arba darbo skelbimą, tada patikrinkite vaidmenį ir įmonę."
@@ -14699,6 +14747,10 @@ msgstr "Įklijuokite darbo skelbimą, kad pamatytumėte, kurie jo terminai jau y
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Įklijuokite klausimą iš formos"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16760,6 +16812,7 @@ msgstr "gyvenimo aprašymas"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "Gyvenimo aprašymas"
@@ -17070,6 +17123,15 @@ msgstr "Atšaukti {0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Panaikintas „{name}“. Ją naudojančios programos dabar nustoja veikti."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17566,6 +17628,10 @@ msgstr "Išsaugota kaip juodraštis. Puslapyje atsiras, kai bus nurodyta organiz
 msgid "Saved as a job and linked to this resume"
 msgstr "Išsaugota kaip darbo skelbimas ir susieta su šiuo gyvenimo aprašymu"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Išsaugota kaip parašyta. Automatinės datų patikros ir rikiavimas šiam tekstui neprieinami."
@@ -17646,6 +17712,10 @@ msgstr "Taupymas užtrunka ilgiau nei tikėtasi. Jūsų pakeitimai vis dar galio
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "Išsaugant siunčiama viena bandomoji užklausa. Jūsų paslaugų teikėjas gali apmokestinti užklausas, atliktas su jūsų raktu."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17733,6 +17803,10 @@ msgstr "Tvarkaraščiai"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Mokykla"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -18858,6 +18932,10 @@ msgstr "Įgūdis"
 msgid "Skills"
 msgstr "Įgūdžiai"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Praleisti"
@@ -19676,6 +19754,10 @@ msgstr "Sukurkite pritaikytą kopiją „{0}“, kad šis gyvenimo aprašymas ki
 msgid "Tailor and review your resume"
 msgstr "Pritaikykite ir peržiūrėkite savo gyvenimo aprašymą"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Pritaikyti gyvenimo aprašymą šiam darbui"
@@ -19683,6 +19765,12 @@ msgstr "Pritaikyti gyvenimo aprašymą šiam darbui"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Pritaikyti gyvenimo aprašymą šiam darbui"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19696,6 +19784,10 @@ msgstr "pritaikytų paraiškų sulaukė atsakymo"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Pritaikytas ir bazinis gyvenimo aprašymas"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20244,6 +20336,10 @@ msgstr "Po vardo seka sveikinimas."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "Pasisveikinimas eina po gavėjo vardo. Išvalykite bet kurį, kad jo neliktų; išvalius atsisveikinimą, pašalinamas ir jūsų vardas po juo."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Raktas yra užšifruotas serveryje ir daugiau niekada nerodomas. Išsaugojimas patikrina ryšį."
@@ -20530,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "Pasirinkta eilutė, aplinkinis lauko tekstas ir jūsų perrašymo instrukcijos."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "Pasirinktas gyvenimo aprašymas bei šio laiško gavėjas ir skelbimo duomenys."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21487,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "Bandyti dar kartą su šia pradžia"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Bandykite dar kartą."
 
@@ -22211,6 +22316,10 @@ msgstr "Naudojama rašymo pagalbai, pritaikymui ir konsultantui. Raktai lieka u�
 msgid "Used in coaching"
 msgstr "Naudojama konsultuojant"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Naudojama tik tada, kai įtraukiate jį į darbdavio formos paketą."
@@ -22676,6 +22785,10 @@ msgstr "Kiek šiandien vertos opcijos: vykdymo kaina, naujausias vertinimas, tei
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "Ką galiu išmokti iš šios paraiškos?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

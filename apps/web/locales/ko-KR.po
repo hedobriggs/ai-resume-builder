@@ -1579,6 +1579,10 @@ msgstr "{made, plural, other {#개 비공개로 전환됨}}"
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, other {#개 공개로 전환됨}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, other {#곳에서 발견}}"
@@ -1850,6 +1854,10 @@ msgstr "요건 {count}개 중 {supported}개에 근거 있음"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount}개의 무료 이력서 템플릿입니다."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "읽는 사람을 위한 조언입니다. 이 항목들은 점수에 영�
 msgid "Afrikaans"
 msgstr "아프리칸스어"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "인성 면접 후"
@@ -4179,6 +4191,10 @@ msgstr "기본 URL (필수)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "기본 사항"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6041,6 +6057,10 @@ msgstr "클립보드에 복사할 수 없습니다. 다시 시도해 보세요."
 msgid "Couldn't create the document. Try again."
 msgstr "서류를 만들 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
 msgstr "키를 생성할 수 없습니다. 다시 시도해 보세요."
@@ -6656,6 +6676,10 @@ msgstr "연결을 전환할 수 없습니다. 다시 시도해 보세요."
 msgid "Couldn't switch models. Try again."
 msgstr "모델을 전환할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "텍스트로 변환할 수 없습니다. 녹음은 그대로 남아 있습니다."
@@ -6963,6 +6987,10 @@ msgstr "레터 만들기"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "새 비밀번호 만들기"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7788,6 +7816,7 @@ msgstr "패킷 다운로드"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7803,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "샘플 PDF 다운로드"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Word 다운로드"
 
@@ -10616,6 +10646,7 @@ msgstr "지원 작업 공간"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "직무 설명"
 
@@ -11698,6 +11729,7 @@ msgstr "워크스페이스 불러오는 중…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "로드 중…"
 
@@ -12186,6 +12218,10 @@ msgstr "최소 기본급"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "근거가 없다는 것은 아직 노트에 나타나지 않았다는 뜻이지, 그 역량이 없다는 뜻이 아닙니다."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13645,6 +13681,10 @@ msgstr "필터와 일치하는 항목이 없습니다."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "휴지통으로 이동한 항목이 없습니다. 잠긴 서류는 건너뛰었습니다."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "아직 페이지에 아무것도 없음"
@@ -14141,6 +14181,10 @@ msgstr "초점 모드 열기"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "{0}에서 열기"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14650,6 +14694,10 @@ msgstr "비밀번호가 설정되었습니다"
 msgid "Password set. You can now sign in with it too."
 msgstr "비밀번호가 설정되었습니다. 이제 비밀번호로도 로그인할 수 있습니다."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "채용 링크나 채용 공고를 붙여넣은 후 역할과 회사를 확인하세요."
@@ -14699,6 +14747,10 @@ msgstr "이력서에 이미 어떤 용어가 포함되어 있는지 확인하려
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "양식의 질문 붙여넣기"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16760,6 +16812,7 @@ msgstr "재개하다"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "이력서"
@@ -17070,6 +17123,15 @@ msgstr "{0} 취소"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "“{name}”를 폐지했습니다. 이를 사용하는 앱은 이제 작동이 중지됩니다."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17566,6 +17628,10 @@ msgstr "초안으로 저장했습니다. 기관을 입력하면 페이지에 표
 msgid "Saved as a job and linked to this resume"
 msgstr "채용 공고로 저장하고 이 이력서에 연결했습니다"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "입력한 그대로 저장되었습니다. 이 텍스트에는 자동 날짜 확인과 정렬을 사용할 수 없습니다."
@@ -17646,6 +17712,10 @@ msgstr "저장이 예상보다 오래 걸리고 있습니다. 변경 사항은 �
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "저장하면 테스트 프롬프트를 한 번 보냅니다. 제공자가 내 키로 보낸 요청에 요금을 청구할 수 있습니다."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17733,6 +17803,10 @@ msgstr "스케줄"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "학교"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -18858,6 +18932,10 @@ msgstr "기술"
 msgid "Skills"
 msgstr "기술"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "건너뛰기"
@@ -19676,6 +19754,10 @@ msgstr "{0}용 사본을 맞춤화해 이 이력서는 다른 채용을 위해 �
 msgid "Tailor and review your resume"
 msgstr "이력서 맞춤화 및 검토"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "이 채용 공고에 맞게 이력서 수정"
@@ -19683,6 +19765,12 @@ msgstr "이 채용 공고에 맞게 이력서 수정"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "이 채용 건에 맞게 이력서 맞춤화"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19696,6 +19784,10 @@ msgstr "맞춤 지원 중 답장 받음"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "맞춤 이력서 대 기본 이력서"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20244,6 +20336,10 @@ msgstr "인사말은 이름을 따릅니다."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "인사말은 받는 사람 이름 뒤에 옵니다. 생략하려면 둘 중 하나를 지우세요. 맺음말을 지우면 그 아래 이름도 제거됩니다."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "키는 서버에서 암호화되어 다시 표시되지 않습니다. 저장하면 연결이 테스트됩니다."
@@ -20530,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "선택한 줄, 주변 필드 텍스트, 다시 쓰기 지시 사항."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "선택한 이력서와 이 레터의 수신인 및 채용 공고 정보."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21487,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "이 첫마디로 다시 시도"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "다시 시도하세요."
 
@@ -22211,6 +22316,10 @@ msgstr "글쓰기 도움, 맞춤화, 코치에 사용됩니다. 키는 암호화
 msgid "Used in coaching"
 msgstr "코칭에 사용"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "고용주 양식 패킷에 포함할 때만 사용됩니다."
@@ -22676,6 +22785,10 @@ msgstr "현재 옵션의 가치는 얼마인가요: 행사가, 최근 기업 가
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "이 지원에서 무엇을 배울 수 있을까요?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

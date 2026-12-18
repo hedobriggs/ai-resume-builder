@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {# nastaven jako soukromý} few {# nastaveny jako sou
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# nastaven jako veřejný} few {# nastaveny jako veřejné} many {# nastaveno jako veřejné} other {# nastaveno jako veřejné}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {nalezeno na # místě} few {nalezeno na # místech} many {nalezeno na # místech} other {nalezeno na # místech}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported} z {count} požadavků je doloženo"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} bezplatných šablon životopisů."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Rady pro člověka, který si to čte. Nic z toho neovlivňuje skóre."
 msgid "Afrikaans"
 msgstr "Afrikánština"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Po behaviorálním pohovoru"
@@ -4179,6 +4191,10 @@ msgstr "Základní URL (povinné)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Základy"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6041,6 +6057,10 @@ msgstr "Kopírování do schránky se nezdařilo. Zkuste to znovu."
 msgid "Couldn't create the document. Try again."
 msgstr "Dokument se nepodařilo vytvořit. Zkuste to znovu."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
 msgstr "Klíč se nepodařilo vytvořit. Zkuste to znovu."
@@ -6656,6 +6676,10 @@ msgstr "Připojení se nepodařilo přepnout. Zkuste to znovu."
 msgid "Couldn't switch models. Try again."
 msgstr "Model se nepodařilo přepnout. Zkuste to znovu."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Přepis se nezdařil. Vaše nahrávka tu stále je."
@@ -6963,6 +6987,10 @@ msgstr "Vytvořit dopis"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Vytvořit nové heslo"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7788,6 +7816,7 @@ msgstr "Stáhnout balíček"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7803,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "Stáhněte si ukázku PDF"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Stáhnout Word"
 
@@ -10616,6 +10646,7 @@ msgstr "Pracovní prostor žádosti o zaměstnání"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "Popis práce"
 
@@ -11698,6 +11729,7 @@ msgstr "Načítání pracovního prostoru…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Načítání…"
 
@@ -12186,6 +12218,10 @@ msgstr "Minimální základní mzda"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Chybějící doklad znamená, že ho vaše poznámky zatím neukazují, ne že vám chybí."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13645,6 +13681,10 @@ msgstr "Vašim filtrům nic neodpovídá."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "Nic nebylo přesunuto do koše. Uzamčené dokumenty byly přeskočeny."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "Zatím nic na stránce"
@@ -14141,6 +14181,10 @@ msgstr "Otevřít režim ostření"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "Otevřít na kartě {0}"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14650,6 +14694,10 @@ msgstr "Heslo nastaveno"
 msgid "Password set. You can now sign in with it too."
 msgstr "Heslo nastaveno. Teď se s ním také můžete přihlásit."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Vložte odkaz na pracovní pozici nebo nabídku práce a poté zkontrolujte roli a společnost."
@@ -14699,6 +14747,10 @@ msgstr "Vložte inzerát a uvidíte, které jeho výrazy váš životopis již o
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Vložte otázku z formuláře"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16760,6 +16812,7 @@ msgstr "životopis"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "Životopis"
@@ -17070,6 +17123,15 @@ msgstr "Odvolat {0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Odvoláno „{name}“. Aplikace, které jej používají, nyní přestávají fungovat."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17566,6 +17628,10 @@ msgstr "Uloženo jako koncept. Na stránce se objeví, jakmile bude mít organiz
 msgid "Saved as a job and linked to this resume"
 msgstr "Uloženo jako pracovní nabídka a propojeno s tímto životopisem"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Uloženo tak, jak bylo napsáno. Automatické kontroly data a řazení u tohoto textu nejsou k dispozici."
@@ -17646,6 +17712,10 @@ msgstr "Ukládání trvá déle, než se očekávalo. Vaše změny jsou stále o
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "Uložení odešle jeden testovací prompt. Váš poskytovatel může za požadavky s vaším klíčem účtovat poplatky."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17733,6 +17803,10 @@ msgstr "Plány"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Škola"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -18858,6 +18932,10 @@ msgstr "Dovednost"
 msgid "Skills"
 msgstr "Dovednosti"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Přeskočit"
@@ -19676,6 +19754,10 @@ msgstr "Vytvořte přizpůsobenou kopii pro {0}, aby tento životopis zůstal pr
 msgid "Tailor and review your resume"
 msgstr "Přizpůsobit a zkontrolovat životopis"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Přizpůsobit životopis této pozici"
@@ -19683,6 +19765,12 @@ msgstr "Přizpůsobit životopis této pozici"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Přizpůsobit životopis této pozici"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19696,6 +19784,10 @@ msgstr "přizpůsobených žádostí dostalo odpověď"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Přizpůsobený vs. základní životopis"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20244,6 +20336,10 @@ msgstr "Za jménem následuje pozdrav."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "Oslovení se řídí jménem příjemce. Vymazáním kteréhokoli z nich ho vynecháte; vymazáním rozloučení se odebere i vaše jméno pod ním."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Klíč je na serveru zašifrován a už se nikdy nezobrazí. Ukládání testuje připojení."
@@ -20530,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "Vybraný řádek, okolní text pole a vaše pokyny k přepsání."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "Vybraný životopis a příjemce a údaje o nabídce práce tohoto dopisu."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21487,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "Zkusit znovu s tímto úvodem"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Zkuste to znovu."
 
@@ -22211,6 +22316,10 @@ msgstr "Používá se pro pomoc s psaním, přizpůsobení a kouče. Klíče zů
 msgid "Used in coaching"
 msgstr "Používá se při koučování"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Použije se jen tehdy, když ho zahrnete do balíčku pro formulář zaměstnavatele."
@@ -22676,6 +22785,10 @@ msgstr "Jakou hodnotu mají opce dnes: realizační cena, poslední ocenění, v
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "Co se můžu z této žádosti naučit?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

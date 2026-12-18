@@ -55,7 +55,8 @@ services:
   redis:
     <<: *hardening
     image: redis:8-alpine
-    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in deploy/.env}"]
+    command:
+      ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in deploy/.env}"]
     volumes:
       - redis_data:/data
     networks: [data]
@@ -63,7 +64,7 @@ services:
       resources:
         limits: { memory: 512m }
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      test: ["CMD-SHELL", 'redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping | grep -q PONG']
       start_period: 5s
       interval: 30s
       timeout: 10s
@@ -130,10 +131,14 @@ services:
       # so visitors can't choose their own base URL. That is what makes the unsafe flag below acceptable: its only
       # effect is letting the operator-set http://ollama address through. Never remove AI_PROVIDER while the flag
       # is on, or any signed-up visitor could make the server call internal addresses (SSRF).
-      # A 3B model fits the 4-core VM; model routing and the API-key fallback come in the AI phase.
+      # Model routing: quick edits on the fast model, "Tailor to a job" and the Assistant on the capable one. Both
+      # default to AI_MODEL. If the capable model fails or times out, tailoring retries once on the fast model.
       AI_PROVIDER: ollama
       FLAG_ALLOW_UNSAFE_AI_BASE_URL: "true"
       AI_MODEL: ${AI_MODEL:-llama3.2:3b}
+      AI_FAST_MODEL: ${AI_FAST_MODEL:-${AI_MODEL:-llama3.2:3b}}
+      AI_CAPABLE_MODEL: ${AI_CAPABLE_MODEL:-${AI_MODEL:-llama3.2:3b}}
+      AI_REQUEST_TIMEOUT_MS: "${AI_REQUEST_TIMEOUT_MS:-300000}"
       AI_BASE_URL: http://ollama:11434/api
       AI_TEST_TIMEOUT_MS: "120000"
       AI_AGENT_STEP_TIMEOUT_MS: "180000"
