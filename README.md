@@ -1,3 +1,7 @@
+> **AI Resume Builder** is a self-hosted deployment of Reactive Resume, run as a production service on an Oracle
+> Cloud Always Free arm64 VM with a local AI model. All credit for the application goes to [Reactive Resume](https://github.com/AmruthPillai/Reactive-Resume)
+> by Amruth Pillai (MIT licence). Deployment and operations live in [`deploy/`](deploy/README.md).
+
 <div align="center">
   <a href="https://rxresu.me">
     <img src="apps/web/public/opengraph/banner.jpg" alt="Reactive Resume" />
