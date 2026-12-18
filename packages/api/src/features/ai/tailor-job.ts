@@ -46,8 +46,6 @@ export const tailorToJobOutputSchema = z.object({
 	model: z.string(),
 });
 
-export type TailorToJobOutput = z.infer<typeof tailorToJobOutputSchema>;
-
 /**
  * Streamed, so a slow CPU model can't trip a proxy's response timeout (Cloudflare closes a request that sends nothing
  * for 100 seconds): progress events go out at once and the stream's keep-alive comments follow while the model works.
