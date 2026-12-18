@@ -1,0 +1,919 @@
+{
+	"uid": "app-logins",
+	"title": "App, traffic & logins",
+	"description": "Visitor traffic, errors, latency and sign-in activity.",
+	"tags": ["ai-resume-builder", "app"],
+	"editable": false,
+	"graphTooltip": 1,
+	"schemaVersion": 41,
+	"timezone": "browser",
+	"time": {
+		"from": "now-24h",
+		"to": "now"
+	},
+	"refresh": "1m",
+	"links": [
+		{
+			"title": "Dashboards",
+			"type": "dashboards",
+			"tags": ["ai-resume-builder"],
+			"asDropdown": true,
+			"includeVars": false,
+			"keepTime": true
+		}
+	],
+	"templating": {
+		"list": []
+	},
+	"annotations": {
+		"list": []
+	},
+	"panels": [
+		{
+			"type": "row",
+			"title": "Traffic",
+			"collapsed": false,
+			"panels": [],
+			"id": 1,
+			"gridPos": {
+				"x": 0,
+				"y": 0,
+				"w": 24,
+				"h": 1
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Requests by route",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum by (route) (rate(loki_process_custom_gateway_requests_total[5m]))",
+					"legendFormat": "{{route}}",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "reqps",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 30,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "normal",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 2,
+			"gridPos": {
+				"x": 0,
+				"y": 1,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Error ratio (5xx / all)",
+			"description": "Alert AppHighErrorRate fires above 5% for 10 minutes (with at least 20 requests).",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum(rate(loki_process_custom_gateway_requests_total{status=~\"5..\"}[10m])) / sum(rate(loki_process_custom_gateway_requests_total[10m]))",
+					"legendFormat": "5xx ratio",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "percentunit",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none",
+						"thresholdsStyle": {
+							"mode": "dashed"
+						}
+					},
+					"color": {
+						"mode": "palette-classic"
+					},
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "transparent"
+							},
+							{
+								"value": 0.05,
+								"color": "red"
+							}
+						]
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 3,
+			"gridPos": {
+				"x": 12,
+				"y": 1,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Latency p50 / p95 (excluding AI and exports)",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "histogram_quantile(0.5, sum by (le) (rate(loki_process_custom_gateway_request_duration_seconds_bucket{route!~\"ai|export\"}[5m])))",
+					"legendFormat": "p50",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				},
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "histogram_quantile(0.95, sum by (le) (rate(loki_process_custom_gateway_request_duration_seconds_bucket{route!~\"ai|export\"}[5m])))",
+					"legendFormat": "p95",
+					"refId": "B",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "s",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 4,
+			"gridPos": {
+				"x": 0,
+				"y": 9,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Latency p95 by route",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "histogram_quantile(0.95, sum by (le, route) (rate(loki_process_custom_gateway_request_duration_seconds_bucket[15m])))",
+					"legendFormat": "{{route}}",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "s",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 5,
+			"gridPos": {
+				"x": 12,
+				"y": 9,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "row",
+			"title": "Sign-ins and sign-ups",
+			"collapsed": false,
+			"panels": [],
+			"id": 6,
+			"gridPos": {
+				"x": 0,
+				"y": 17,
+				"w": 24,
+				"h": 1
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Sign-in outcomes",
+			"description": "Rolling one-hour count at each point, from the gateway log.",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum(increase(loki_process_custom_gateway_requests_total{route=~\"login|login_2fa\",status=~\"2..\"}[1h]))",
+					"legendFormat": "successful",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				},
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum(increase(loki_process_custom_gateway_requests_total{route=~\"login|login_2fa\",status=~\"401|403\"}[1h]))",
+					"legendFormat": "failed (401/403)",
+					"refId": "B",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				},
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum(increase(loki_process_custom_gateway_requests_total{route=~\"login|login_2fa\",status=\"429\"}[1h]))",
+					"legendFormat": "rate-limited (429)",
+					"refId": "C",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "short",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": [
+					{
+						"matcher": {
+							"id": "byName",
+							"options": "successful"
+						},
+						"properties": [
+							{
+								"id": "color",
+								"value": {
+									"mode": "fixed",
+									"fixedColor": "green"
+								}
+							}
+						]
+					},
+					{
+						"matcher": {
+							"id": "byName",
+							"options": "failed (401/403)"
+						},
+						"properties": [
+							{
+								"id": "color",
+								"value": {
+									"mode": "fixed",
+									"fixedColor": "red"
+								}
+							}
+						]
+					},
+					{
+						"matcher": {
+							"id": "byName",
+							"options": "rate-limited (429)"
+						},
+						"properties": [
+							{
+								"id": "color",
+								"value": {
+									"mode": "fixed",
+									"fixedColor": "#FF9830"
+								}
+							}
+						]
+					}
+				]
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 7,
+			"gridPos": {
+				"x": 0,
+				"y": 18,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "New sessions and sign-ups (database)",
+			"description": "Every sign-in method (password, OAuth, passkey) creates a session row.",
+			"datasource": {
+				"type": "grafana-postgresql-datasource",
+				"uid": "appdb"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "grafana-postgresql-datasource",
+						"uid": "appdb"
+					},
+					"rawSql": "SELECT $__timeGroupAlias(created_at, '1h', 0), count(*) AS \"new sessions\" FROM session WHERE $__timeFilter(created_at) GROUP BY 1 ORDER BY 1",
+					"format": "time_series",
+					"rawQuery": true,
+					"editorMode": "code",
+					"refId": "A"
+				},
+				{
+					"datasource": {
+						"type": "grafana-postgresql-datasource",
+						"uid": "appdb"
+					},
+					"rawSql": "SELECT $__timeGroupAlias(created_at, '1h', 0), count(*) AS \"new accounts\" FROM \"user\" WHERE $__timeFilter(created_at) GROUP BY 1 ORDER BY 1",
+					"format": "time_series",
+					"rawQuery": true,
+					"editorMode": "code",
+					"refId": "B"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "short",
+					"custom": {
+						"drawStyle": "bars",
+						"lineWidth": 2,
+						"fillOpacity": 60,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 8,
+			"gridPos": {
+				"x": 12,
+				"y": 18,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Accounts",
+			"description": "",
+			"datasource": {
+				"type": "grafana-postgresql-datasource",
+				"uid": "appdb"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "grafana-postgresql-datasource",
+						"uid": "appdb"
+					},
+					"rawSql": "SELECT count(*) FROM \"user\"",
+					"format": "table",
+					"rawQuery": true,
+					"editorMode": "code",
+					"refId": "A"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "blue"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "0"
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "none",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 9,
+			"gridPos": {
+				"x": 0,
+				"y": 26,
+				"w": 4,
+				"h": 8
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Active users (24h)",
+			"description": "",
+			"datasource": {
+				"type": "grafana-postgresql-datasource",
+				"uid": "appdb"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "grafana-postgresql-datasource",
+						"uid": "appdb"
+					},
+					"rawSql": "SELECT count(*) FROM \"user\" WHERE last_active_at > now() - interval '24 hours'",
+					"format": "table",
+					"rawQuery": true,
+					"editorMode": "code",
+					"refId": "A"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "blue"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "0"
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "none",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 10,
+			"gridPos": {
+				"x": 4,
+				"y": 26,
+				"w": 4,
+				"h": 8
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Accounts with 2FA",
+			"description": "",
+			"datasource": {
+				"type": "grafana-postgresql-datasource",
+				"uid": "appdb"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "grafana-postgresql-datasource",
+						"uid": "appdb"
+					},
+					"rawSql": "SELECT count(*) FILTER (WHERE two_factor_enabled) FROM \"user\"",
+					"format": "table",
+					"rawQuery": true,
+					"editorMode": "code",
+					"refId": "A"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "blue"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "0"
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "none",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 11,
+			"gridPos": {
+				"x": 8,
+				"y": 26,
+				"w": 4,
+				"h": 8
+			}
+		},
+		{
+			"type": "table",
+			"title": "Failed sign-ins by source IP (top 10, selected range)",
+			"description": "IP and country come from Cloudflare (CF-Connecting-IP, CF-IPCountry). Block persistent offenders in Cloudflare > Security > WAF > Tools.",
+			"datasource": {
+				"type": "loki",
+				"uid": "loki"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "loki",
+						"uid": "loki"
+					},
+					"refId": "A",
+					"queryType": "instant",
+					"instant": true,
+					"range": false,
+					"expr": "topk(10, sum by (client, country) (count_over_time({service=\"gateway\", route=~\"login|login_2fa\"} | json | status=~\"401|403\" [$__range])))"
+				}
+			],
+			"transformations": [
+				{
+					"id": "labelsToFields",
+					"options": {
+						"mode": "columns"
+					}
+				},
+				{
+					"id": "organize",
+					"options": {
+						"excludeByName": {
+							"Time": true
+						},
+						"renameByName": {
+							"Value #A": "failed",
+							"Value": "failed"
+						}
+					}
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"custom": {
+						"align": "auto",
+						"cellOptions": {
+							"type": "auto"
+						}
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"showHeader": true,
+				"cellHeight": "sm",
+				"footer": {
+					"show": false
+				}
+			},
+			"id": 12,
+			"gridPos": {
+				"x": 12,
+				"y": 26,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "row",
+			"title": "Logs",
+			"collapsed": false,
+			"panels": [],
+			"id": 13,
+			"gridPos": {
+				"x": 0,
+				"y": 34,
+				"w": 24,
+				"h": 1
+			}
+		},
+		{
+			"type": "logs",
+			"title": "App errors",
+			"description": "",
+			"datasource": {
+				"type": "loki",
+				"uid": "loki"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "loki",
+						"uid": "loki"
+					},
+					"expr": "{service=\"app\"} |~ \"(?i)(error|exception|unhandled|failed)\"",
+					"refId": "A",
+					"queryType": "range"
+				}
+			],
+			"options": {
+				"showTime": true,
+				"wrapLogMessage": true,
+				"sortOrder": "Descending",
+				"enableLogDetails": true,
+				"dedupStrategy": "none",
+				"prettifyLogMessage": false
+			},
+			"id": 14,
+			"gridPos": {
+				"x": 0,
+				"y": 35,
+				"w": 24,
+				"h": 10
+			}
+		},
+		{
+			"type": "logs",
+			"title": "Failed sign-ins (gateway)",
+			"description": "",
+			"datasource": {
+				"type": "loki",
+				"uid": "loki"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "loki",
+						"uid": "loki"
+					},
+					"expr": "{service=\"gateway\", route=~\"login|login_2fa\"} | json | status=~\"401|403|429\"",
+					"refId": "A",
+					"queryType": "range"
+				}
+			],
+			"options": {
+				"showTime": true,
+				"wrapLogMessage": true,
+				"sortOrder": "Descending",
+				"enableLogDetails": true,
+				"dedupStrategy": "none",
+				"prettifyLogMessage": false
+			},
+			"id": 15,
+			"gridPos": {
+				"x": 0,
+				"y": 45,
+				"w": 12,
+				"h": 10
+			}
+		},
+		{
+			"type": "logs",
+			"title": "Server errors (gateway 5xx)",
+			"description": "",
+			"datasource": {
+				"type": "loki",
+				"uid": "loki"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "loki",
+						"uid": "loki"
+					},
+					"expr": "{service=\"gateway\"} | json | status=~\"5..\"",
+					"refId": "A",
+					"queryType": "range"
+				}
+			],
+			"options": {
+				"showTime": true,
+				"wrapLogMessage": true,
+				"sortOrder": "Descending",
+				"enableLogDetails": true,
+				"dedupStrategy": "none",
+				"prettifyLogMessage": false
+			},
+			"id": 16,
+			"gridPos": {
+				"x": 12,
+				"y": 45,
+				"w": 12,
+				"h": 10
+			}
+		}
+	]
+}

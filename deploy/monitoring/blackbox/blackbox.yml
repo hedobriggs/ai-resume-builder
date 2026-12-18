@@ -1,0 +1,43 @@
+modules:
+  http_2xx:
+    prober: http
+    timeout: 10s
+    http:
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+
+  # The public site through Cloudflare. Must be HTTPS and answer within 15 seconds.
+  http_public:
+    prober: http
+    timeout: 15s
+    http:
+      preferred_ip_protocol: ip4
+      fail_if_not_ssl: true
+      valid_status_codes: [200]
+      headers:
+        User-Agent: "ai-resume-builder-uptime-probe"
+
+  # Passes only while at least one model is loaded in Ollama's memory.
+  ollama_model_loaded:
+    prober: http
+    timeout: 10s
+    http:
+      preferred_ip_protocol: ip4
+      valid_status_codes: [200]
+      fail_if_body_not_matches_regexp:
+        - '"models":\[\{'
+
+  # Asks the model for a single token. The request body is written by the container's entrypoint (model from
+  # deploy/.env). A cold start loads the model first, which can take a minute on the ARM VM.
+  ollama_generate:
+    prober: http
+    timeout: 110s
+    http:
+      method: POST
+      preferred_ip_protocol: ip4
+      headers:
+        Content-Type: application/json
+      body_file: /tmp/ollama-generate.json
+      valid_status_codes: [200]
+      fail_if_body_not_matches_regexp:
+        - '"done":\s*true'

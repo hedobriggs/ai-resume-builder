@@ -4,21 +4,22 @@ AI Resume Builder runs [Reactive Resume](https://github.com/AmruthPillai/Reactiv
 Cloud **Always Free** VM, with a local AI model, behind a Cloudflare Tunnel, and operated like a real production
 service. Target cost: £0.
 
-This folder holds everything for phase 1: the production Docker Compose stack, host hardening, and Cloudflare edge
-security. Monitoring, backups, staging, CI/CD and SLOs come in later phases.
+This folder holds the production Docker Compose stack, host hardening, Cloudflare edge security, and the monitoring
+stack (Prometheus, Grafana, Loki, Alertmanager; see [monitoring/README.md](monitoring/README.md)). Backups, staging,
+CI/CD and SLOs come in later phases.
 
 ## Architecture
 
 ```
- Visitor ──HTTPS──▶ Cloudflare edge (WAF, rate limit, TLS)
-                          │  outbound-only tunnel, no open ports on the router or server
-                          ▼
- ┌───────── Oracle Cloud VM, Ampere A1 arm64 (Docker) ──────────┐
- │ cloudflared ──edge──▶ app (port 3000, 127.0.0.1 only)          │
- │                        ├──data (internal)──▶ postgres, redis   │
- │                        └──ai   (internal)──▶ ollama            │
- │                                               └─egress─▶ model downloads
- └────────────────────────────────────────────────────────────────┘
+ Visitor ──HTTPS──▶ Cloudflare edge (WAF, rate limit, TLS)          You ──▶ Cloudflare Access ──┐
+                          │  outbound-only tunnel, no open ports on the router or server           │
+                          ▼                                                                       ▼
+ ┌───────── Oracle Cloud VM, Ampere A1 arm64 (Docker) ─────────────────────────────────────────────────┐
+ │ cloudflared ──edge──▶ gateway (nginx) ──▶ app (port 3000, 127.0.0.1 only)     cloudflared ──▶ grafana │
+ │                                            ├──data (internal)──▶ postgres, redis                     │
+ │                                            └──ai   (internal)──▶ ollama ──egress──▶ model downloads   │
+ │ monitoring: prometheus, alertmanager, loki, alloy, exporters, probes ──▶ email, ntfy (alerts)         │
+ └───────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 | Service       | Image                    | Purpose                                                      |
@@ -29,20 +30,24 @@ security. Monitoring, backups, staging, CI/CD and SLOs come in later phases.
 | `ollama`      | `ollama/ollama`          | Local LLM (`llama3.2:3b`), kept in the `ollama_data` volume. |
 | `ollama_pull` | `ollama/ollama`          | One-shot job that downloads the models.                      |
 | `cloudflared` | `cloudflare/cloudflared` | Cloudflare Tunnel connector. Read-only, no capabilities.     |
+| `gateway`     | `nginx`                  | Proxies to the app and logs each request for monitoring.     |
+
+The monitoring services (Prometheus, Alertmanager, Grafana, Loki, Alloy and exporters) live in
+`compose.monitoring.yml` and are described in [monitoring/README.md](monitoring/README.md).
 
 All images are multi-arch and the app is built on the VM, so everything runs natively on arm64.
 
 ### Resource budget (Always Free: 4 OCPU, 24 GB RAM, 200 GB disk)
 
-| Stack                                   | CPU limit | Memory limit | Status      |
-| --------------------------------------- | --------- | ------------ | ----------- |
-| Ollama (one 3B model)                   | 3         | 6 GB         | this phase  |
-| App                                     | shared    | 2 GB         | this phase  |
-| Postgres + Redis                        | shared    | 2.5 GB       | this phase  |
-| cloudflared                             | shared    | 0.25 GB      | this phase  |
-| Monitoring (Prometheus, Grafana, Loki)  | shared    | ~3 GB        | next phase  |
-| Staging (app + Postgres, no own Ollama) | shared    | ~3 GB        | later phase |
-| OS, Docker, page cache                  |           | ~7 GB        | headroom    |
+| Stack                                                 | CPU limit | Memory limit | Status      |
+| ----------------------------------------------------- | --------- | ------------ | ----------- |
+| Ollama (one 3B model)                                 | 3         | 6 GB         | this phase  |
+| App                                                   | shared    | 2 GB         | this phase  |
+| Postgres + Redis                                      | shared    | 2.5 GB       | this phase  |
+| cloudflared                                           | shared    | 0.25 GB      | this phase  |
+| Monitoring (Prometheus, Grafana, Loki, ...) + gateway | shared    | 3.4 GB       | this phase  |
+| Staging (app + Postgres, no own Ollama)               | shared    | ~3 GB        | later phase |
+| OS, Docker, page cache                                |           | ~6.6 GB      | headroom    |
 
 CPU limits overlap on purpose: Ollama can use 3 cores when generating, and everything else is mostly idle. Staging
 shares prod's Ollama rather than running a second copy. An 8B model fits in memory but answers 2 to 3 times slower on
@@ -57,8 +62,8 @@ Security choices worth knowing:
   cloud credentials.
 - **Network segmentation.** Postgres, Redis and Ollama sit on internal networks with no internet access. Only the
   app can reach them.
-- **Real visitor IPs.** `TRUSTED_PROXIES` trusts only cloudflared's fixed address, so rate limits and the later
-  login-attempt tracking see the visitor, not the tunnel.
+- **Real visitor IPs.** `TRUSTED_PROXIES` trusts only the fixed addresses of cloudflared and the gateway, so rate
+  limits and login tracking see the visitor, not the tunnel.
 - **AI is server-managed.** `AI_PROVIDER=ollama` gives everyone the local model and stops users from adding their own
   AI endpoints. That is what makes `FLAG_ALLOW_UNSAFE_AI_BASE_URL` (needed for `http://ollama`) safe on a public
   site. Do not remove `AI_PROVIDER` while that flag is on.
@@ -141,7 +146,7 @@ Cloudflare creates the DNS record for you. Because your DNS is already on Cloudf
 1. Turn on 2-Step Verification on the Gmail account if it isn't already.
 2. Create an App Password at <https://myaccount.google.com/apppasswords>, named `ai-resume-builder`.
 
-This is used for sign-up verification and password-reset emails. Alerting email comes in the monitoring phase.
+This is used for sign-up verification and password-reset emails, and for alert emails from the monitoring stack.
 
 ### 5. Configure secrets
 
@@ -151,7 +156,8 @@ nano deploy/.env
 ```
 
 Fill in `APP_URL` (for example `https://resume.yourdomain.co.uk`), `CLOUDFLARE_TUNNEL_TOKEN`, `SMTP_USER` (your
-Gmail address), `SMTP_PASS` (the App Password) and `SMTP_FROM`. Save a copy of the whole file in your password
+Gmail address), `SMTP_PASS` (the App Password), `SMTP_FROM`, `GRAFANA_URL` (for example
+`https://grafana.yourdomain.co.uk`) and `ALERT_EMAIL_TO`. Save a copy of the whole file in your password
 manager: without `AUTH_SECRET` and `ENCRYPTION_SECRET` a restored backup is unusable.
 
 ### 6. Deploy
@@ -179,32 +185,44 @@ That sets HTTPS-only and TLS 1.2 or newer, blocks internal endpoints and scanner
 attempts, and rate-limits sign-in, sign-up and password reset to 5 requests per 10 seconds per IP. Finally, turn on
 **Security → Bots → Bot Fight Mode** in the dashboard. You can delete the API token afterwards.
 
-### 8. Pin image versions
+### 8. Set up monitoring
+
+Follow [monitoring/README.md → Setup](monitoring/README.md#setup): phone alerts, the dead man's switch, pointing the
+tunnel at the gateway, Grafana's hostname behind Cloudflare Access, and a test alert. If you deployed phase 1 before
+monitoring existed, start from its step 1 (`git pull` and `gen-secrets.sh` add the new settings without touching
+existing ones).
+
+### 9. Pin image versions
 
 After the first deploy works, pin the versions you tested so an upstream release can't change prod unexpectedly:
 
 ```bash
-docker compose -f deploy/compose.prod.yml --env-file deploy/.env exec ollama ollama --version
-docker compose -f deploy/compose.prod.yml --env-file deploy/.env run --rm --no-deps cloudflared --version
+docker compose -f deploy/compose.prod.yml -f deploy/compose.monitoring.yml --env-file deploy/.env exec ollama ollama --version
+docker compose -f deploy/compose.prod.yml -f deploy/compose.monitoring.yml --env-file deploy/.env run --rm --no-deps cloudflared --version
 ```
 
-Put those numbers in `OLLAMA_VERSION` and `CLOUDFLARED_VERSION` in `deploy/.env`.
+Put those numbers in `OLLAMA_VERSION` and `CLOUDFLARED_VERSION` in `deploy/.env`. The monitoring images are already
+pinned in `compose.monitoring.yml`.
 
 ## Day-to-day
 
 ```bash
-alias prod='docker compose -f ~/ai-resume-builder/deploy/compose.prod.yml --env-file ~/ai-resume-builder/deploy/.env'
+# Always pass both compose files: they are one Compose project.
+alias prod='docker compose -f ~/ai-resume-builder/deploy/compose.prod.yml -f ~/ai-resume-builder/deploy/compose.monitoring.yml --env-file ~/ai-resume-builder/deploy/.env'
 prod ps                      # status and health of every service
 prod logs -f --tail 100 app  # follow app logs
 curl -s localhost:3000/api/health   # app, database, storage and Redis health
 git pull && deploy/scripts/deploy.sh   # deploy a new version
 ```
 
+Every morning, open Grafana and do the 5-minute [morning check](monitoring/README.md#the-morning-check). Alerts link
+to [monitoring/RUNBOOK.md](monitoring/RUNBOOK.md).
+
 Data lives in Docker volumes (`postgres_data`, `app_data`, `redis_data`, `ollama_data`) on the VM's boot volume.
 Off-site backups arrive in a later phase (Oracle Object Storage's free 20 GB, or Backblaze B2); until then, don't run `docker compose down -v`, which deletes them.
 
 ## Coming next
 
-Monitoring (Prometheus, Grafana, Loki), email and ntfy alerts, an external uptime check, synthetic traffic bots,
-off-site backups with restore tests, staging, CI/CD with security scans, SLOs set from a measured baseline, runbooks,
+Synthetic traffic bots, off-site backups with restore tests, staging, CI/CD with security scans, SLOs set from the
+monitoring baseline, fuller incident runbooks,
 and the approval-gated self-healing agent.

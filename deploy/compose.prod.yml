@@ -12,10 +12,14 @@
 #   App port 3000 is bound to 127.0.0.1 only, for local debugging over SSH.
 # - deploy/host/harden.sh also blocks containers from the cloud metadata service (169.254.169.254).
 # - Networks are split so each service only reaches what it needs:
-#     edge    : cloudflared <-> app
+#     edge    : cloudflared <-> gateway <-> app   (plus Grafana and the probes from compose.monitoring.yml)
 #     data    : app <-> postgres, redis          (internal, no internet)
 #     ai      : app <-> ollama                   (internal, no internet)
 #     egress  : ollama -> internet, only to download models
+# - Visitor traffic goes cloudflared -> gateway (nginx) -> app. The gateway only proxies and writes one JSON access-log
+#   line per request, which the monitoring stack turns into request, error and login metrics.
+# - The monitoring stack lives in deploy/compose.monitoring.yml and is always started together with this file
+#   (deploy/scripts/deploy.sh passes both), so the two share one Compose project.
 # - Every secret comes from deploy/.env, which is git-ignored. Generate it with deploy/scripts/gen-secrets.sh.
 
 name: resume_prod
@@ -121,8 +125,9 @@ services:
       PORT: "3000"
       DATABASE_URL: postgresql://resume:${POSTGRES_PASSWORD}@postgres:5432/resume
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
-      # Only cloudflared may supply X-Forwarded-For, so rate limits and login tracking see the real visitor IP.
-      TRUSTED_PROXIES: "172.30.10.10"
+      # Only cloudflared and the gateway may supply X-Forwarded-For, so rate limits and login tracking see the real
+      # visitor IP whether the tunnel points at the gateway or (during the switch-over) straight at the app.
+      TRUSTED_PROXIES: "172.30.10.10,172.30.10.11"
       STORAGE_BACKEND: local
       LOCAL_STORAGE_PATH: /app/data
       STRICT_SCHEMA_CHECK: "true"
@@ -162,6 +167,39 @@ services:
       ollama:
         condition: service_started
 
+  # Thin reverse proxy in front of the app. It adds no features; it exists so every request leaves a structured
+  # access-log line (route, status, duration, visitor IP from Cloudflare) without changing the app's code.
+  # Query strings are never logged, so reset and verification tokens stay out of the logs.
+  gateway:
+    <<: *hardening
+    image: nginx:${NGINX_VERSION:-1.30-alpine}
+    volumes:
+      - ./monitoring/gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID]
+    networks:
+      edge:
+        ipv4_address: 172.30.10.11
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 128m }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/gateway/health"]
+      start_period: 5s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      app:
+        condition: service_healthy
+
   cloudflared:
     <<: *hardening
     image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-latest}
@@ -185,6 +223,8 @@ services:
       retries: 3
     depends_on:
       app:
+        condition: service_healthy
+      gateway:
         condition: service_healthy
 
 volumes:

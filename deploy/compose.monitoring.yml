@@ -1,0 +1,312 @@
+# Monitoring stack for the engineer: Prometheus, Alertmanager, Grafana, Loki and the exporters that feed them.
+# Always started together with compose.prod.yml, as one Compose project (deploy/scripts/deploy.sh passes both):
+#   docker compose -f deploy/compose.prod.yml -f deploy/compose.monitoring.yml --env-file deploy/.env up -d
+#
+# What is measured, and from where
+#   host (CPU, memory, disk, network) .... node-exporter (host network, reachable only from the monitoring subnet)
+#   containers (CPU, memory, restarts) ... cAdvisor, through a read-only Docker API proxy
+#   app health, public URL, Ollama ....... blackbox-exporter probes, including a tiny real AI generation every 5 min
+#   requests, errors, logins ............. gateway access log -> Alloy -> metrics in Prometheus, lines in Loki
+#   app and Ollama error logs ............ container logs -> Alloy -> Loki (+ error counters in Prometheus)
+#   database ............................. postgres-exporter; Grafana also reads login/user/AI-usage tables read-only
+#   tunnel ............................... cloudflared's own metrics
+# Alerts go Prometheus -> Alertmanager -> email (Gmail SMTP) and phone push (ntfy).
+#
+# Exposure: nothing here publishes a host port. Grafana is reached only through the Cloudflare Tunnel (its own
+# hostname, put behind Cloudflare Access), and has its own login on top. Prometheus, Alertmanager and Loki have no
+# public route at all; reach them over SSH with `docker compose exec` or an SSH tunnel if ever needed.
+#
+# Resource budget (all arm64 multi-arch images): about 3.3 GB of memory limits in total, CPU mostly idle.
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  prometheus:
+    <<: *hardening
+    image: prom/prometheus:${PROMETHEUS_VERSION:-v3.17.0}
+    # The public URL to probe comes from deploy/.env, so it is written into a target file before Prometheus starts.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        mkdir -p /prometheus/targets
+        printf -- '- targets: ["%s"]\n' "$$APP_URL" > /prometheus/targets/public.yml
+        exec /bin/prometheus \
+          --config.file=/etc/prometheus/prometheus.yml \
+          --storage.tsdb.path=/prometheus \
+          --storage.tsdb.retention.time=$${PROMETHEUS_RETENTION:-30d} \
+          --storage.tsdb.retention.size=$${PROMETHEUS_RETENTION_SIZE:-8GB} \
+          --web.enable-lifecycle
+    environment:
+      APP_URL: ${APP_URL:?set APP_URL in deploy/.env}
+      PROMETHEUS_RETENTION: ${PROMETHEUS_RETENTION:-30d}
+      PROMETHEUS_RETENTION_SIZE: ${PROMETHEUS_RETENTION_SIZE:-8GB}
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus_data:/prometheus
+    networks: [monitoring, edge]
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 1g }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      start_period: 30s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  alertmanager:
+    <<: *hardening
+    image: prom/alertmanager:${ALERTMANAGER_VERSION:-v0.35.1}
+    # Alertmanager has no environment-variable support, so the entrypoint writes its config from deploy/.env.
+    entrypoint: ["/bin/sh", "/etc/alertmanager/entrypoint.sh"]
+    environment:
+      SMTP_USER: ${SMTP_USER:?set SMTP_USER in deploy/.env}
+      SMTP_PASS: ${SMTP_PASS:?set SMTP_PASS in deploy/.env}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:?set ALERT_EMAIL_TO in deploy/.env}
+      NTFY_URL: ${NTFY_URL:?set NTFY_URL in deploy/.env}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      DEADMANS_SWITCH_URL: ${DEADMANS_SWITCH_URL:-}
+      GRAFANA_URL: ${GRAFANA_URL:-}
+    volumes:
+      - ./monitoring/alertmanager/entrypoint.sh:/etc/alertmanager/entrypoint.sh:ro
+      - alertmanager_data:/alertmanager
+    networks: [monitoring]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 128m }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9093/-/ready"]
+      start_period: 10s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  grafana:
+    <<: *hardening
+    image: grafana/grafana:${GRAFANA_VERSION:-13.4.0}
+    environment:
+      GF_SERVER_ROOT_URL: ${GRAFANA_URL:-http://localhost:3000}
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in deploy/.env}
+      GF_SECURITY_COOKIE_SECURE: "true"
+      GF_SECURITY_COOKIE_SAMESITE: strict
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_SECURITY_CONTENT_SECURITY_POLICY: "true"
+      GF_SECURITY_STRICT_TRANSPORT_SECURITY: "true"
+      GF_SECURITY_X_XSS_PROTECTION: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_USERS_ALLOW_ORG_CREATE: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_AUTH_LOGIN_MAXIMUM_INACTIVE_LIFETIME_DURATION: 7d
+      GF_SNAPSHOTS_EXTERNAL_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/morning-check.json
+      GF_LOG_LEVEL: warn
+      # Read by the provisioned datasources.
+      MONITORING_DB_PASSWORD: ${MONITORING_DB_PASSWORD:?set MONITORING_DB_PASSWORD in deploy/.env}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    # edge: reached by cloudflared. data: read-only queries on login and AI-usage tables.
+    networks: [monitoring, edge, data]
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512m }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      start_period: 30s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  loki:
+    <<: *hardening
+    image: grafana/loki:${LOKI_VERSION:-3.7.11}
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./monitoring/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki_data:/loki
+    networks: [monitoring]
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 768m }
+    # The Loki image has no shell or wget for a container healthcheck; Prometheus scrapes it instead
+    # (ScrapeTargetDown and LogPipelineStalled alerts).
+
+  # Reads every container's logs, sends them to Loki, and turns gateway, app and Ollama log lines into metrics.
+  alloy:
+    <<: *hardening
+    image: grafana/alloy:${ALLOY_VERSION:-v1.23.0}
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - --disable-reporting
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - alloy_data:/var/lib/alloy/data
+    networks: [monitoring]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 384m }
+    depends_on:
+      loki:
+        condition: service_started
+      docker_proxy:
+        condition: service_healthy
+
+  # Read-only window onto the Docker API for Alloy: it can list containers and read logs, but can't start, stop,
+  # exec or create anything.
+  docker_proxy:
+    <<: *hardening
+    image: tecnativa/docker-socket-proxy:${DOCKER_PROXY_VERSION:-v0.4.2}
+    environment:
+      CONTAINERS: "1"
+      INFO: "1"
+      VERSION: "1"
+      NETWORKS: "1"
+      POST: "0"
+      # Docker networks here are IPv4-only.
+      DISABLE_IPV6: "1"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [monitoring]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 64m }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2375/version"]
+      start_period: 5s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Host metrics. Runs in the host's network namespace so network and disk figures are the VM's own, and listens
+  # only on the monitoring network's gateway address (172.30.20.1). The firewall allows that port from the
+  # monitoring subnet only (deploy/host/harden.sh).
+  node_exporter:
+    <<: *hardening
+    image: prom/node-exporter:${NODE_EXPORTER_VERSION:-v1.13.1}
+    command:
+      - --path.rootfs=/host
+      - --web.listen-address=172.30.20.1:9100
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|run|sys|var/lib/docker/.+|var/lib/containerd/.+|snap/.+)($$|/)
+    network_mode: host
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 64m }
+    depends_on: [prometheus]
+
+  # Per-container CPU, memory, network and restarts. cAdvisor needs Docker's and containerd's sockets directly (it
+  # can't work through the read-only proxy), which is the one place a container here can see the Docker API. It
+  # publishes no port, sits only on the monitoring network, and runs read-only with no-new-privileges.
+  cadvisor:
+    <<: *hardening
+    image: ghcr.io/google/cadvisor:${CADVISOR_VERSION:-0.61.1}
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=30s
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.service,com.docker.compose.project
+      - --disable_metrics=advtcp,cpu_topology,cpuset,hugetlb,memory_numa,percpu,process,referenced_memory,resctrl,sched,tcp,udp
+    read_only: true
+    volumes:
+      - /:/rootfs:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /run/containerd/containerd.sock:/run/containerd/containerd.sock:ro
+    devices:
+      - /dev/kmsg
+    networks: [monitoring]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256m }
+
+  # Probes: app health, the public URL through Cloudflare, Grafana, and Ollama (up, model loaded, real generation).
+  blackbox:
+    <<: *hardening
+    image: prom/blackbox-exporter:${BLACKBOX_VERSION:-v0.30.0}
+    # The AI probe asks the configured model for one token, so the model name is written in from deploy/.env.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        printf '{"model":"%s","prompt":"Reply with OK.","stream":false,"keep_alive":"30m","options":{"num_predict":1}}' "$$AI_MODEL" > /tmp/ollama-generate.json
+        exec /bin/blackbox_exporter --config.file=/etc/blackbox/blackbox.yml
+    environment:
+      AI_MODEL: ${AI_MODEL:-llama3.2:3b}
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ./monitoring/blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    # edge: app and Grafana. ai: Ollama. monitoring: Prometheus, and internet access for the public-URL probe.
+    networks: [monitoring, edge, ai]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 64m }
+
+  postgres_exporter:
+    <<: *hardening
+    image: prometheuscommunity/postgres-exporter:${POSTGRES_EXPORTER_VERSION:-v0.21.1}
+    environment:
+      DATA_SOURCE_URI: postgres:5432/resume?sslmode=disable
+      DATA_SOURCE_USER: monitoring
+      DATA_SOURCE_PASS: ${MONITORING_DB_PASSWORD}
+    networks: [monitoring, data]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 64m }
+
+  # One-shot job: creates (or updates) the read-only "monitoring" database role used by postgres-exporter and Grafana.
+  # Runs after the app is healthy, because the app's migrations create the tables it grants access to. Nothing else
+  # waits for it, so dashboards and alerts still come up when the app is broken.
+  monitoring_db_init:
+    image: postgres:18
+    restart: "no"
+    entrypoint: ["/bin/sh", "/init-monitoring.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: resume
+      PGDATABASE: resume
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      MONITORING_DB_PASSWORD: ${MONITORING_DB_PASSWORD}
+    volumes:
+      - ./monitoring/postgres/init-monitoring.sh:/init-monitoring.sh:ro
+    networks: [data]
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  prometheus_data:
+  alertmanager_data:
+  grafana_data:
+  loki_data:
+  alloy_data:
+
+networks:
+  # Not internal: Alertmanager needs to reach Gmail and ntfy, and the public-URL probe goes out to Cloudflare.
+  monitoring:
+    ipam:
+      config:
+        - subnet: 172.30.20.0/24
+          gateway: 172.30.20.1

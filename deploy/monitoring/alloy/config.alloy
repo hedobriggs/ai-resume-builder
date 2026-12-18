@@ -1,0 +1,151 @@
+// Grafana Alloy: ships every container's logs to Loki, and counts selected log lines into Prometheus metrics.
+// Metrics defined in stage.metrics blocks appear on Alloy's /metrics with the prefix loki_process_custom_.
+//
+//   loki_process_custom_gateway_requests_total{route, status}        every visitor request (from the gateway log)
+//   loki_process_custom_gateway_request_duration_seconds{route}      request latency histogram
+//   loki_process_custom_app_error_lines_total                        app log lines that look like errors
+//   loki_process_custom_ollama_requests_total{path, status}          Ollama API requests
+//   loki_process_custom_ollama_requests_over_1m_total{path}          Ollama requests that took a minute or more
+//
+// Docker is reached through the read-only socket proxy, never the socket itself.
+
+discovery.docker "containers" {
+  host             = "tcp://docker_proxy:2375"
+  refresh_interval = "30s"
+
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=resume_prod"]
+  }
+}
+
+discovery.relabel "containers" {
+  targets = []
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_log_stream"]
+    target_label  = "stream"
+  }
+}
+
+loki.source.docker "containers" {
+  host             = "tcp://docker_proxy:2375"
+  targets          = discovery.docker.containers.targets
+  relabel_rules    = discovery.relabel.containers.rules
+  refresh_interval = "30s"
+  forward_to       = [loki.process.containers.receiver]
+}
+
+loki.process "containers" {
+  // --- Gateway access log (one JSON object per request) ---------------------------------------------------
+  stage.match {
+    selector = "{service=\"gateway\"} |= \"\\\"route\\\":\""
+
+    stage.json {
+      expressions = { route = "", status = "", duration = "" }
+    }
+
+    // route and status are temporary labels so the metrics below can use them.
+    stage.labels {
+      values = { route = "", status = "" }
+    }
+
+    stage.metrics {
+      metric.counter {
+        name              = "gateway_requests_total"
+        description       = "Requests through the gateway, by route group and HTTP status."
+        match_all         = true
+        action            = "inc"
+        max_idle_duration = "24h"
+      }
+    }
+
+    stage.label_drop {
+      values = ["status"]
+    }
+
+    stage.metrics {
+      metric.histogram {
+        name              = "gateway_request_duration_seconds"
+        description       = "Request duration through the gateway, by route group."
+        source            = "duration"
+        buckets           = [0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 300]
+        max_idle_duration = "24h"
+      }
+    }
+  }
+
+  // --- App errors ---------------------------------------------------------------------------------------------
+  stage.match {
+    selector = "{service=\"app\"} |~ \"(?i)(error|exception|unhandled|failed)\""
+
+    stage.metrics {
+      metric.counter {
+        name              = "app_error_lines_total"
+        description       = "App log lines that mention an error or failure."
+        match_all         = true
+        action            = "inc"
+        max_idle_duration = "24h"
+      }
+    }
+  }
+
+  // --- Ollama request log ([GIN] lines) -------------------------------------------------------------------------
+  // Example: [GIN] 2026/12/17 - 08:00:00 | 200 |  4.512s |  172.30.0.5 | POST     "/api/chat"
+  stage.match {
+    selector = "{service=\"ollama\"} |= \"[GIN]\""
+
+    stage.regex {
+      expression = "\\|\\s*(?P<status>\\d{3})\\s*\\|\\s*(?P<took>\\S+)\\s*\\|\\s*\\S+\\s*\\|\\s*(?P<method>[A-Z]+)\\s+\"(?P<path>[^\"?]+)"
+    }
+
+    stage.labels {
+      values = { status = "", path = "" }
+    }
+
+    stage.metrics {
+      metric.counter {
+        name              = "ollama_requests_total"
+        description       = "Ollama API requests, by path and HTTP status."
+        match_all         = true
+        action            = "inc"
+        max_idle_duration = "24h"
+      }
+    }
+
+    stage.match {
+      selector = "{service=\"ollama\"} |~ \"\\\\|\\\\s+[0-9]+m[0-9.]+s\\\\s+\\\\|\""
+
+      stage.label_drop {
+        values = ["status"]
+      }
+
+      stage.metrics {
+        metric.counter {
+          name              = "ollama_requests_over_1m_total"
+          description       = "Ollama API requests that took one minute or longer."
+          match_all         = true
+          action            = "inc"
+          max_idle_duration = "24h"
+        }
+      }
+    }
+
+    stage.label_drop {
+      values = ["status", "path"]
+    }
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

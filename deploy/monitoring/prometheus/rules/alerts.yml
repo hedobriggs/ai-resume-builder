@@ -1,0 +1,309 @@
+# Alert rules. Thresholds are sensible starting points, not SLOs: SLO targets get set once there is a 1-2 week
+# baseline (see deploy/monitoring/README.md). severity=critical pages the phone (ntfy, high priority) and emails;
+# severity=warning sends ntfy at normal priority and email. Each alert links to its section in RUNBOOK.md.
+
+groups:
+  - name: availability
+    rules:
+      - alert: PublicSiteDown
+        expr: probe_success{probe="public_site"} == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "The public site is not answering through Cloudflare"
+          description: "{{ $labels.target }} has failed its uptime probe for 5 minutes."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#publicsitedown"
+
+      - alert: AppUnhealthy
+        expr: probe_success{probe="app_health"} == 0
+        for: 3m
+        labels: { severity: critical }
+        annotations:
+          summary: "App health check is failing (database, storage or Redis)"
+          description: "/api/health has not returned 200 for 3 minutes."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#appunhealthy"
+
+      - alert: GatewayDown
+        expr: probe_success{probe="gateway"} == 0
+        for: 3m
+        labels: { severity: critical }
+        annotations:
+          summary: "The nginx gateway in front of the app is down"
+          description: "Visitors can't reach the app while the tunnel points at the gateway."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#gatewaydown"
+
+      - alert: TunnelDisconnected
+        expr: max(cloudflared_tunnel_ha_connections) < 1 or absent(cloudflared_tunnel_ha_connections)
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "Cloudflare Tunnel has no connection to Cloudflare"
+          description: "cloudflared reports {{ $value }} active connections."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#tunneldisconnected"
+
+      - alert: TunnelDegraded
+        expr: max(cloudflared_tunnel_ha_connections) < 2
+        for: 30m
+        labels: { severity: warning }
+        annotations:
+          summary: "Cloudflare Tunnel is running with fewer connections than usual"
+          description: "cloudflared normally holds 4 connections; it has had {{ $value }} for 30 minutes."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#tunneldegraded"
+
+      - alert: PublicCertificateExpiringSoon
+        expr: (probe_ssl_earliest_cert_expiry{probe="public_site"} - time()) / 86400 < 14
+        for: 1h
+        labels: { severity: warning }
+        annotations:
+          summary: "The site's TLS certificate expires in {{ $value | humanize }} days"
+          description: "Cloudflare normally renews it automatically; check SSL/TLS > Edge Certificates."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#publiccertificateexpiringsoon"
+
+  - name: app
+    rules:
+      - alert: AppHighErrorRate
+        expr: |
+          (
+            sum(rate(loki_process_custom_gateway_requests_total{status=~"5.."}[10m]))
+            / sum(rate(loki_process_custom_gateway_requests_total[10m]))
+          ) > 0.05
+          and sum(increase(loki_process_custom_gateway_requests_total[10m])) > 20
+        for: 10m
+        labels: { severity: critical }
+        annotations:
+          summary: "More than 5% of requests are failing with 5xx"
+          description: "{{ $value | humanizePercentage }} of requests returned 5xx over the last 10 minutes."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#apphigherrorrate"
+
+      - alert: AppErrorLogSpike
+        expr: sum(increase(loki_process_custom_app_error_lines_total[15m])) > 20
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "The app logged {{ $value | humanize }} error lines in 15 minutes"
+          description: "Open the App & logins dashboard, 'App errors' panel, to see them."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#apperrorlogspike"
+
+      - alert: AppSlowResponses
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(loki_process_custom_gateway_request_duration_seconds_bucket{route!~"ai|export"}[15m]))) > 3
+          and sum(increase(loki_process_custom_gateway_requests_total{route!~"ai|export"}[15m])) > 30
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "p95 response time (excluding AI and exports) is {{ $value | humanize }}s"
+          description: "A starting threshold of 3 seconds; replace it with an SLO once there is a baseline."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#appslowresponses"
+
+  - name: security
+    rules:
+      - alert: FailedLoginBurst
+        expr: sum(increase(loki_process_custom_gateway_requests_total{route=~"login|login_2fa",status=~"401|403"}[15m])) > 20
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $value | humanize }} failed sign-ins in 15 minutes"
+          description: "Possible password guessing. The App & logins dashboard lists the source IPs."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#failedloginburst"
+
+      - alert: LoginRateLimitHit
+        expr: sum(increase(loki_process_custom_gateway_requests_total{route=~"login|login_2fa|signup|password_reset",status="429"}[15m])) > 10
+        labels: { severity: warning }
+        annotations:
+          summary: "Auth rate limits rejected {{ $value | humanize }} requests in 15 minutes"
+          description: "Someone is hammering sign-in, sign-up or password reset."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#loginratelimithit"
+
+      - alert: SignupSpike
+        expr: sum(increase(loki_process_custom_gateway_requests_total{route="signup",status=~"2.."}[1h])) > 20
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $value | humanize }} sign-ups in the last hour"
+          description: "Unusual for a portfolio project; could be a bot. Consider FLAG_DISABLE_SIGNUPS."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#signupspike"
+
+  - name: ai
+    rules:
+      - alert: OllamaDown
+        expr: probe_success{probe="ollama_api"} == 0
+        for: 3m
+        labels: { severity: critical }
+        annotations:
+          summary: "Ollama is not answering"
+          description: "Every AI feature fails while Ollama is down."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#ollamadown"
+
+      - alert: AiGenerationFailing
+        expr: probe_success{probe="ai_generate"} == 0
+        for: 10m
+        labels: { severity: critical }
+        annotations:
+          summary: "The AI model can't generate text"
+          description: "Two synthetic generations in a row failed (Ollama is up but the model isn't working: missing, out of memory or timing out)."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#aigenerationfailing"
+
+      - alert: AiGenerationSlow
+        expr: probe_duration_seconds{probe="ai_generate"} > 60 and probe_success{probe="ai_generate"} == 1
+        for: 30m
+        labels: { severity: warning }
+        annotations:
+          summary: "A one-token AI generation is taking {{ $value | humanize }}s"
+          description: "Usually CPU contention or the model being reloaded from disk each time."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#aigenerationslow"
+
+      - alert: OllamaErrors
+        expr: sum(increase(loki_process_custom_ollama_requests_total{status=~"5.."}[15m])) > 3
+        labels: { severity: warning }
+        annotations:
+          summary: "Ollama returned {{ $value | humanize }} server errors in 15 minutes"
+          description: "See the AI dashboard, 'Ollama logs' panel."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#ollamaerrors"
+
+  - name: host
+    rules:
+      - alert: HostHighCpu
+        expr: 1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) > 0.9
+        for: 20m
+        labels: { severity: warning }
+        annotations:
+          summary: "VM CPU has been above 90% for 20 minutes ({{ $value | humanizePercentage }})"
+          description: "Short bursts during AI generation are normal; sustained use isn't."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#hosthighcpu"
+
+      - alert: HostLowMemory
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.10
+        for: 10m
+        labels: { severity: critical }
+        annotations:
+          summary: "Only {{ $value | humanizePercentage }} of the VM's memory is available"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#hostlowmemory"
+
+      - alert: HostOomKill
+        expr: increase(node_vmstat_oom_kill[15m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "The kernel killed a process for running out of memory"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#hostoomkill"
+
+      - alert: HostDiskSpaceLow
+        expr: |
+          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs",mountpoint="/"}
+          / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs",mountpoint="/"} < 0.15
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Root disk has {{ $value | humanizePercentage }} free"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#hostdiskspacelow"
+
+      - alert: HostDiskSpaceCritical
+        expr: |
+          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs",mountpoint="/"}
+          / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs",mountpoint="/"} < 0.05
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "Root disk has only {{ $value | humanizePercentage }} free"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#hostdiskspacelow"
+
+      - alert: HostDiskWillFillIn24h
+        expr: |
+          predict_linear(node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs",mountpoint="/"}[6h], 24 * 3600) < 0
+          and node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs",mountpoint="/"}
+            / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs",mountpoint="/"} < 0.4
+        for: 1h
+        labels: { severity: warning }
+        annotations:
+          summary: "At the current rate the root disk fills within 24 hours"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#hostdiskspacelow"
+
+      - alert: HostRebooted
+        expr: time() - node_boot_time_seconds < 900
+        labels: { severity: warning }
+        annotations:
+          summary: "The VM rebooted {{ $value | humanizeDuration }} ago"
+          description: "Expected after a 04:00 security-update reboot; otherwise find out why."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#hostrebooted"
+
+  - name: containers
+    rules:
+      - alert: ContainerRestarting
+        expr: changes(container_start_time_seconds{service!=""}[30m]) > 2
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.service }} restarted {{ $value }} times in 30 minutes"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#containerrestarting"
+
+      - alert: ContainerOomKilled
+        expr: increase(container_oom_events_total{service!=""}[15m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.service }} hit its memory limit and was OOM-killed"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#containeroomkilled"
+
+      - alert: ContainerNearMemoryLimit
+        expr: |
+          max by (service) (container_memory_working_set_bytes{service!=""})
+          / max by (service) (container_spec_memory_limit_bytes{service!=""} > 0) > 0.9
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.service }} is using {{ $value | humanizePercentage }} of its memory limit"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#containernearmemorylimit"
+
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "postgres-exporter can't reach the database"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#postgresdown"
+
+      - alert: PostgresTooManyConnections
+        expr: sum(pg_stat_activity_count) / max(pg_settings_max_connections) > 0.8
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Postgres is at {{ $value | humanizePercentage }} of max connections"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#postgrestoomanyconnections"
+
+  - name: monitoring
+    rules:
+      # Always firing. Alertmanager forwards it to an external dead man's switch (healthchecks.io), which emails
+      # you if the pings stop, meaning the VM, Prometheus or Alertmanager is down. Never silence it.
+      - alert: Watchdog
+        expr: vector(1)
+        labels: { severity: none }
+        annotations:
+          summary: "Alerting pipeline heartbeat. Always firing on purpose."
+
+      - alert: ScrapeTargetDown
+        expr: up == 0
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Prometheus can't scrape {{ $labels.job }} ({{ $labels.instance }})"
+          description: "Dashboards built on this target go blank and its alerts can't fire."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#scrapetargetdown"
+
+      - alert: AlertDeliveryFailing
+        expr: sum by (integration) (increase(alertmanager_notifications_failed_total[30m])) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "Alertmanager failed to deliver {{ $labels.integration }} notifications"
+          description: "Check the Gmail App Password (email) or NTFY_URL (ntfy) in deploy/.env."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#alertdeliveryfailing"
+
+      - alert: LogPipelineStalled
+        expr: sum(rate(loki_distributor_lines_received_total[15m])) == 0
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "Loki has received no log lines for 15 minutes"
+          description: "Log-based metrics (requests, logins, errors) and log panels are blind until Alloy ships again."
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#logpipelinestalled"
+
+      - alert: PrometheusRuleErrors
+        expr: increase(prometheus_rule_evaluation_failures_total[15m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "Some alert rules fail to evaluate"
+          runbook_url: "https://github.com/hedobriggs/ai-resume-builder/blob/main/deploy/monitoring/RUNBOOK.md#prometheusruleerrors"
