@@ -19789,6 +19789,10 @@ msgstr "Uyğunlaşdırılmış və əsas CV"
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "Diktə vasitəsi"
@@ -23636,6 +23640,10 @@ msgstr "O vaxtdan bəri dəyişikliklər edibsiniz. Onları geriyə addımlamaq 
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "{MAX_APPLICATION_LANES} mərhələ limitinə çatmısınız. Başqasını əlavə etmək üçün birini silin."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"

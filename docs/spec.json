@@ -11797,11 +11797,112 @@
 				]
 			}
 		},
+		"/ai/tailor-to-job/allowance": {
+			"get": {
+				"operationId": "getTailorAllowance",
+				"summary": "Get today's tailoring allowance",
+				"description": "How many resumes the user has tailored to a job today, the server's daily limit (null when there is none), and when the count starts again (the next midnight in the user's time zone). Requires authentication.",
+				"tags": [
+					"AI"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Today's tailoring allowance.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"limit": {
+											"anyOf": [
+												{
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"used": {
+											"type": "integer",
+											"minimum": -9007199254740991,
+											"maximum": 9007199254740991
+										},
+										"resetsAt": {
+											"type": "string",
+											"format": "date-time",
+											"x-native-type": "date"
+										}
+									},
+									"required": [
+										"limit",
+										"used",
+										"resetsAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/ai/tailor-to-job/allowance\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
 		"/ai/tailor-to-job": {
 			"post": {
 				"operationId": "tailorResumeToJob",
 				"summary": "Tailor a resume to a pasted job description",
-				"description": "Scores a resume against a pasted job description (deterministic keyword coverage: a 0-100 match score, matched and missing terms), asks the AI to reword the resume's own summary and descriptions for the job, throws out any rewrite that adds a number, name or job keyword its source didn't have, puts the relevant skills first, and saves the result as a new resume. The original resume is not changed, and the job description is not stored. Streams progress events, then a result with the new resume ID and the score before and after. Requires authentication and AI credentials.",
+				"description": "Scores a resume against a pasted job description (deterministic keyword coverage: a 0-100 match score, matched and missing terms), asks the AI to reword the resume's own summary and descriptions for the job, throws out any rewrite that adds a number, name or job keyword its source didn't have, puts the relevant skills first, and saves the result as a new resume. The original resume is not changed, and the job description is not stored. The server may limit how many tailorings each user finishes per day (see getTailorAllowance); past it the request fails with 429. Streams progress events, then a result with the new resume ID and the score before and after. Requires authentication and AI credentials.",
 				"tags": [
 					"AI"
 				],

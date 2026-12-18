@@ -28,9 +28,10 @@ const MIN_JOB_DESCRIPTION_CHARS = 40;
  * keywords still missing, then download it as PDF or Word. The job description lives in this page's state only.
  */
 export function TailorPage() {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
 	const queryClient = useQueryClient();
 	const resumes = useQuery(orpc.resume.list.queryOptions());
+	const allowance = useQuery(orpc.ai.tailorAllowance.queryOptions());
 	const [resumeId, setResumeId] = useState("");
 	const [jobDescription, setJobDescription] = useState("");
 	const [result, setResult] = useState<TailorResult | null>(null);
@@ -52,6 +53,7 @@ export function TailorPage() {
 		onSuccess: (data) => {
 			setResult(data);
 			void queryClient.invalidateQueries({ queryKey: orpc.resume.list.key() });
+			void queryClient.invalidateQueries({ queryKey: orpc.ai.tailorAllowance.key() });
 			void queryClient.invalidateQueries({ queryKey: orpc.documents.key() });
 		},
 		onSettled: () => setStep(null),
@@ -62,7 +64,15 @@ export function TailorPage() {
 		saving: t`Saving the tailored copy…`,
 	};
 
-	const canRun = !!selectedId && jobDescription.trim().length >= MIN_JOB_DESCRIPTION_CHARS && !tailor.isPending;
+	const limit = allowance.data?.limit ?? null;
+	const left = limit === null ? null : Math.max(0, limit - (allowance.data?.used ?? 0));
+	const resetsAt = allowance.data
+		? new Intl.DateTimeFormat(i18n.locale, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(
+				allowance.data.resetsAt,
+			)
+		: "";
+	const canRun =
+		left !== 0 && !!selectedId && jobDescription.trim().length >= MIN_JOB_DESCRIPTION_CHARS && !tailor.isPending;
 
 	const download = async (format: ExportFormat) => {
 		if (!result) return;
@@ -139,6 +149,13 @@ export function TailorPage() {
 						<Button type="submit" disabled={!canRun} aria-busy={tailor.isPending}>
 							{tailor.isPending ? t`Tailoring…` : t`Tailor my resume`}
 						</Button>
+						{left !== null && (
+							<p className="pt-2 text-xs text-ink-3">
+								{left === 0
+									? t`You've used today's tailoring. You can tailor again after ${resetsAt}.`
+									: t`Tailorings left today: ${left} of ${limit}`}
+							</p>
+						)}
 					</div>
 				</form>
 

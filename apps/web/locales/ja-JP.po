@@ -19789,6 +19789,10 @@ msgstr "調整済み vs 元のレジュメ"
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "音声入力に使用"
@@ -23636,6 +23640,10 @@ msgstr "その後に変更が加えられています。「元に戻す」で順
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "ステージ数が上限の{MAX_APPLICATION_LANES}個に達しました。追加するには、既存のステージを1つ削除してください。"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"

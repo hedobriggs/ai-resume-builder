@@ -22,6 +22,7 @@ import {
 	tailorToJobEventSchema,
 	tailorToJobInputSchema,
 } from "./tailor-job";
+import { assertTailorAllowed, readTailorAllowance, tailorAllowanceSchema } from "./tailor-limit";
 import { createAiUsage, readAiUsage, readWeeklyAiUsage } from "./usage";
 import { beginWritingReview, readWritingReview, saveWritingReview } from "./writing-review";
 
@@ -318,6 +319,21 @@ export const aiRouter = {
 				rethrowAiError(error, "The AI returned suggestions in the wrong format. Try again, or choose another model.");
 			}
 		}),
+	tailorAllowance: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/ai/tailor-to-job/allowance",
+			tags: ["AI"],
+			operationId: "getTailorAllowance",
+			summary: "Get today's tailoring allowance",
+			description:
+				"How many resumes the user has tailored to a job today, the server's daily limit (null when there is none), and when the count starts again (the next midnight in the user's time zone). Requires authentication.",
+			successDescription: "Today's tailoring allowance.",
+		})
+		.input(z.object({}).default({}))
+		.output(tailorAllowanceSchema)
+		.handler(({ context }) => readTailorAllowance(context.user.id)),
+
 	tailorToJob: protectedProcedure
 		.route({
 			method: "POST",
@@ -326,7 +342,7 @@ export const aiRouter = {
 			operationId: "tailorResumeToJob",
 			summary: "Tailor a resume to a pasted job description",
 			description:
-				"Scores a resume against a pasted job description (deterministic keyword coverage: a 0-100 match score, matched and missing terms), asks the AI to reword the resume's own summary and descriptions for the job, throws out any rewrite that adds a number, name or job keyword its source didn't have, puts the relevant skills first, and saves the result as a new resume. The original resume is not changed, and the job description is not stored. Streams progress events, then a result with the new resume ID and the score before and after. Requires authentication and AI credentials.",
+				"Scores a resume against a pasted job description (deterministic keyword coverage: a 0-100 match score, matched and missing terms), asks the AI to reword the resume's own summary and descriptions for the job, throws out any rewrite that adds a number, name or job keyword its source didn't have, puts the relevant skills first, and saves the result as a new resume. The original resume is not changed, and the job description is not stored. The server may limit how many tailorings each user finishes per day (see getTailorAllowance); past it the request fails with 429. Streams progress events, then a result with the new resume ID and the score before and after. Requires authentication and AI credentials.",
 			successDescription: "The tailored copy was created.",
 		})
 		.input(tailorToJobInputSchema)
@@ -336,6 +352,7 @@ export const aiRouter = {
 		.handler(async function* ({ context, input, signal }) {
 			try {
 				yield { type: "progress", step: "scoring" } as const;
+				await assertTailorAllowed(context.user.id);
 				const resume = await resumeService.getById({ id: input.resumeId, userId: context.user.id });
 				const provider = await getRunnableProvider(context.user.id, input.aiProviderId);
 				await aiProvidersService.authorize({ userId: context.user.id, id: provider.id });
@@ -349,7 +366,10 @@ export const aiRouter = {
 					prompt,
 					signal,
 					modelFor: (attempt, name) => {
-						const usage = createAiUsage(context.user.id, "tailor-resume", provider);
+						// Checked again under the account lock right before the request goes out.
+						const usage = createAiUsage(context.user.id, "tailor-resume", provider, (tx) =>
+							assertTailorAllowed(context.user.id, tx),
+						);
 						usages.set(attempt, usage);
 						return getModel({
 							usage,

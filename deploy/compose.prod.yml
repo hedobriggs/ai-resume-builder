@@ -144,6 +144,8 @@ services:
       AI_FAST_MODEL: ${AI_FAST_MODEL:-${AI_MODEL:-llama3.2:3b}}
       AI_CAPABLE_MODEL: ${AI_CAPABLE_MODEL:-${AI_MODEL:-llama3.2:3b}}
       AI_REQUEST_TIMEOUT_MS: "${AI_REQUEST_TIMEOUT_MS:-300000}"
+      # One CPU-only model serves everyone, so each user gets this many finished tailorings per day.
+      AI_TAILOR_DAILY_LIMIT: "${AI_TAILOR_DAILY_LIMIT:-1}"
       AI_BASE_URL: http://ollama:11434/api
       AI_TEST_TIMEOUT_MS: "120000"
       AI_AGENT_STEP_TIMEOUT_MS: "180000"

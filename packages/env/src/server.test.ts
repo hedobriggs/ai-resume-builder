@@ -14,6 +14,7 @@ beforeEach(() => {
 		"AI_MODEL",
 		"AI_FAST_MODEL",
 		"AI_CAPABLE_MODEL",
+		"AI_TAILOR_DAILY_LIMIT",
 		"AI_API_KEY",
 		"AI_BASE_URL",
 		"REDIS_URL",

@@ -19789,6 +19789,10 @@ msgstr "ប្រវត្តិរូបសង្ខេបដែលបានស
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "សរសេរតាមការនិយាយជាមួយ"
@@ -23636,6 +23640,10 @@ msgstr "អ្នកបានធ្វើការផ្លាស់ប្តូ
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "អ្នកបានដល់កម្រិត {MAX_APPLICATION_LANES} ដំណាក់កាលហើយ។ សូមលុបមួយចេញដើម្បីបន្ថែមថ្មី។"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"
