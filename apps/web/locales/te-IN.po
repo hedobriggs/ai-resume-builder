@@ -6043,6 +6043,7 @@ msgstr "ట్రాన్స్‌క్రిప్ట్‌ను కాప�
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "మొత్తాన్ని సంఖ్యగా నమోదు చ
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "మీ సర్వీస్ API బేస్ URL‌ను నమోదు చేసి మళ్లీ టెస్ట్ చేయండి."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "లాగిన్ వివరాలు, క్వెరీ పారామీటర్లు లేదా ఫ్రాగ్మెంట్లు లేకుండా API బేస్ URLను నమోదు చేయండి."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -12098,6 +12103,10 @@ msgstr "సరిపోలికలు అంటే మీ ప్రాధాన
 msgid "Matches the resume ({summary})."
 msgstr "రెజ్యూమ్ ({summary})తో సరిపోలుతుంది."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "సరిపోలే ఉద్యోగాలు"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "మీ వాస్తవాలను సరిపోలుస్తోంది"
@@ -13130,6 +13139,10 @@ msgstr "ఇక ఆధారం కాదు: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "సరిపోలే ఉద్యోగ దరఖాస్తులు లేవు"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "సమీక్షించడానికి సరిపోలే ఉద్యోగాలేవీ మిగలలేదు."
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17004,7 +17017,6 @@ msgstr "దరఖాస్తుకు తిరిగి వెళ్లి మ
 msgid "Reuse scope"
 msgstr "తిరిగి వాడే స్కోప్"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -18049,6 +18061,10 @@ msgstr "విభాగాలు గుర్తించే శీర్షి�
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "అన్నీ చూడండి"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "సరిపోలే ఉద్యోగాలను చూడండి"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"

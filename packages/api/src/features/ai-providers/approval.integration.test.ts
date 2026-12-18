@@ -794,7 +794,7 @@ describe.skipIf(!process.env.INTEGRATIONS_TEST_DATABASE_URL)(
 				await blocker.query(`SET LOCAL search_path=${schemaName}`);
 				await blocker.query('SELECT id FROM "user" WHERE id=$1 FOR UPDATE', ["alice"]);
 				const pending = jobs.save("alice", careerScheduleInputSchema.parse({ ...saved, enabled: true }));
-				const rejected = expect(pending).rejects.toMatchObject({ code: "BAD_REQUEST" });
+				const outcome = Promise.allSettled([pending]);
 				await expect
 					.poll(
 						async () =>
@@ -808,7 +808,7 @@ describe.skipIf(!process.env.INTEGRATIONS_TEST_DATABASE_URL)(
 					.toBe(1);
 				await blocker.query("UPDATE ai_providers SET enabled=false,user_disabled=true WHERE id=$1", [provider.id]);
 				await blocker.query("COMMIT");
-				await rejected;
+				expect(await outcome).toMatchObject([{ status: "rejected", reason: { code: "BAD_REQUEST" } }]);
 			} finally {
 				await blocker.query("ROLLBACK");
 				blocker.release();
@@ -1083,17 +1083,26 @@ describe.skipIf(!process.env.INTEGRATIONS_TEST_DATABASE_URL)(
 			});
 			expect(requests).toHaveLength(0);
 			const transcription = createRouterClient(voice, {
-				context: context(aiDestination(provider, { kind: "transcription", model: "whisper-1" })),
+				context: context(aiDestination(provider, { kind: "transcription", model: "gpt-transcribe" })),
 			});
 			expect(
 				await transcription.transcribe({
 					providerId: provider.id,
-					model: "whisper-1",
+					model: "gpt-transcribe",
 					audio: new File(["fictional-recording"], "recording.webm", { type: "audio/webm" }),
 				}),
 			).toMatchObject({ text: "Fictional transcript" });
-			expect(requests[0]?.body).toContain("whisper-1");
+			expect(requests[0]?.body).toContain("gpt-transcribe");
 			expect(requests[0]?.body).toContain("fictional-recording");
+			requests.length = 0;
+			await expect(
+				transcription.transcribe({
+					providerId: provider.id,
+					model: "whisper-1",
+					audio: new File([marker], "recording.webm", { type: "audio/webm" }),
+				}),
+			).rejects.toMatchObject({ code: "CONFLICT" });
+			expect(requests).toHaveLength(0);
 		});
 		it.each(["unchanged", "application off", "answer cleared"] as const)(
 			"re-projects coach answers at the final SDK dispatch: %s",

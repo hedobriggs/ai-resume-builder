@@ -6043,6 +6043,7 @@ msgstr "Impossibile copiare la trascrizione. Riprova."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "Inserisci l'importo come numero."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Inserisci l'URL base dell'API del tuo servizio e riprova."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Inserisci l’URL di base dell’API senza credenziali, parametri di query o frammenti."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -12098,6 +12103,10 @@ msgstr "Le corrispondenze sono parole che le tue preferenze hanno in comune con 
 msgid "Matches the resume ({summary})."
 msgstr "Corrisponde al curriculum ({summary})."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Posizioni corrispondenti"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Abbino i tuoi fatti"
@@ -13130,6 +13139,10 @@ msgstr "Non più supportato da: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Nessuna candidatura corrispondente"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Non ci sono altre posizioni corrispondenti da esaminare."
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17004,7 +17017,6 @@ msgstr "Torna all'applicazione e riprova."
 msgid "Reuse scope"
 msgstr "Ambito di riutilizzo"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -18049,6 +18061,10 @@ msgstr "Le sezioni usano titoli riconosciuti dai sistemi e l'esperienza lavorati
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Vedi tutto"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Vedi le posizioni corrispondenti"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"

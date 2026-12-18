@@ -6043,6 +6043,7 @@ msgstr "Չհաջողվեց պատճենել տեքստը: Նորից փորձե�
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "Մուտքագրեք գումարը որպես թիվ:"
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Մուտքագրեք ձեր ծառայության API բազան URL և նորից փորձարկեք:"
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Մուտքագրեք API-ի հիմնական URL-ը՝ առանց մուտքի տվյալների, հարցման պարամետրերի կամ հատվածի նույնացուցիչի։"
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -12098,6 +12103,10 @@ msgstr "Համընկնումներն այն բառերն են, որոնք ձեր
 msgid "Matches the resume ({summary})."
 msgstr "Համապատասխանում է ռեզյումեին ({summary}):"
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Համապատասխան պաշտոններ"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Համապատասխանեցում ձեր փաստերին"
@@ -13130,6 +13139,10 @@ msgstr "Այլևս չի աջակցվում՝ {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Համապատասխան դիմումներ չկան"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Այլևս չկան համապատասխան պաշտոններ, որոնք պետք է դիտարկել։"
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17004,7 +17017,6 @@ msgstr "Վերադարձեք դիմում և նորից փորձեք։"
 msgid "Reuse scope"
 msgstr "Վերօգտագործման շրջանակը"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -18049,6 +18061,10 @@ msgstr "Բաժիններում օգտագործվում են վերնագրեր�
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Տես բոլորը"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Դիտել համապատասխան պաշտոնները"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"

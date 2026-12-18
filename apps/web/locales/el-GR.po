@@ -6043,6 +6043,7 @@ msgstr "Δεν ήταν δυνατή η αντιγραφή της μεταγρα
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "Εισαγάγετε το ποσό ως αριθμό."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Εισαγάγετε το βασικό URL του API της υπηρεσίας σας και δοκιμάστε ξανά."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Εισαγάγετε το βασικό URL του API χωρίς διαπιστευτήρια, παραμέτρους ερωτήματος ή τμήματα αναφοράς."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -11574,7 +11579,7 @@ msgstr "LinkedIn, Σύσταση…"
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/settings/profile.tsx
 msgid "Links"
-msgstr "Εδαφος διά παιγνίδι γκολφ"
+msgstr "Σύνδεσμοι"
 
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
@@ -12097,6 +12102,10 @@ msgstr "Οι αντιστοιχίσεις είναι λέξεις που έχο�
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Ταιριάζει με το βιογραφικό ({summary})."
+
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Θέσεις που ταιριάζουν"
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -13130,6 +13139,10 @@ msgstr "Δεν στηρίζεται πλέον από: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Δεν υπάρχουν αντίστοιχες αιτήσεις"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Δεν απομένουν άλλες θέσεις που ταιριάζουν με την αναζήτησή σας για έλεγχο."
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17004,7 +17017,6 @@ msgstr "Επιστρέψτε στην εφαρμογή και δοκιμάστε
 msgid "Reuse scope"
 msgstr "Πεδίο εφαρμογής επαναχρησιμοποίησης"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -18049,6 +18061,10 @@ msgstr "Οι ενότητες χρησιμοποιούν επικεφαλίδε�
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Προβολή όλων"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Δείτε τις θέσεις που ταιριάζουν"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"

@@ -36,7 +36,7 @@ async function withAdmin(callback) {
 	}
 }
 
-// Creates any missing database, then applies pending migrations to each one through Drizzle Kit, like `pnpm db:migrate`.
+// Creates any missing database, then applies pending migrations to each one through the same runner as `pnpm db:migrate`.
 export async function ensureDatabases(names) {
 	await withAdmin(async (admin) => {
 		const { rows } = await admin.query("SELECT datname FROM pg_database WHERE datname = ANY($1)", [names]);
@@ -47,7 +47,7 @@ export async function ensureDatabases(names) {
 	for (const name of names) {
 		console.error(`\nMigrating ${name}…`);
 		// Drizzle Kit's progress goes to stderr, so `env` and `exec` keep stdout for the caller.
-		execFileSync("pnpm", ["--silent", "--filter", "@reactive-resume/db", "db:migrate"], {
+		execFileSync("vp", ["run", "@reactive-resume/db#db:migrate"], {
 			cwd: root,
 			env: { ...process.env, DATABASE_URL: databaseUrl(name) },
 			stdio: ["ignore", 2, 2],

@@ -6043,6 +6043,7 @@ msgstr "Kunne ikke kopiere transkripsjonen. Prøv igjen."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "Skriv inn beløpet som et tall."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Skriv inn API-basis-URL-en til tjenesten din og test igjen."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Skriv inn API-ets basis-URL uten påloggingsopplysninger, spørringsparametere eller fragmenter."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -12098,6 +12103,10 @@ msgstr "Treff er ord preferansene dine deler med stillingsannonsen, ikke en sjek
 msgid "Matches the resume ({summary})."
 msgstr "Tilsvarer CV-en ({summary})."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Passende stillinger"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Sammenholder med faktaene dine"
@@ -13130,6 +13139,10 @@ msgstr "Underbygges ikke lenger av: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Ingen matchende jobbsøknader"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Det er ingen flere passende stillinger å gå gjennom."
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17004,7 +17017,6 @@ msgstr "Gå tilbake til appen og prøv igjen."
 msgid "Reuse scope"
 msgstr "Gjenbruk omfang"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -18049,6 +18061,10 @@ msgstr "Seksjoner bruker overskrifter som systemer gjenkjenner, og arbeidserfari
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Se alle"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Se passende stillinger"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"

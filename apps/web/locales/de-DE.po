@@ -6043,6 +6043,7 @@ msgstr "Das Transkript konnte nicht kopiert werden. Versuchen Sie es erneut."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "Geben Sie den Betrag als Zahl ein."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Gib die API-Basis-URL deines Dienstes ein und teste erneut."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Gib die API-Basis-URL ohne Zugangsdaten, Abfrageparameter oder Fragmente ein."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -12098,6 +12103,10 @@ msgstr "Treffer sind Wörter, die Ihre Präferenzen mit der Stellenanzeige teile
 msgid "Matches the resume ({summary})."
 msgstr "Entspricht dem Lebenslauf ({summary})."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Passende Positionen"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Ihre Fakten werden abgeglichen"
@@ -13130,6 +13139,10 @@ msgstr "Wird nicht mehr belegt durch: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Keine passenden Bewerbungen"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Keine passenden Positionen mehr zu prüfen."
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17004,13 +17017,12 @@ msgstr "Kehren Sie zur Anwendung zurück und versuchen Sie es erneut."
 msgid "Reuse scope"
 msgstr "Geltungsbereich für Wiederverwendung"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
 msgid "Review"
-msgstr "Rezension"
+msgstr "Prüfen"
 
 #: src/features/career/workspace/debrief.tsx
 msgid "Review · compared with your Knowledge and your notes"
@@ -18049,6 +18061,10 @@ msgstr "Abschnitte verwenden Überschriften, die Systeme erkennen, und Berufserf
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Alle anzeigen"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Passende Positionen ansehen"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"

@@ -6043,6 +6043,7 @@ msgstr "Kan het transcript niet kopiëren. Probeer het opnieuw."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "Voer het bedrag in als getal."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Voer de API-basis-URL van je dienst in en test opnieuw."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Voer de API-basis-URL in zonder inloggegevens, queryparameters of fragmenten."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -12098,6 +12103,10 @@ msgstr "Overeenkomsten zijn woorden die je voorkeuren met de vacature delen, gee
 msgid "Matches the resume ({summary})."
 msgstr "Komt overeen met het cv ({summary})."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Passende functies"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Uw feiten vergelijken"
@@ -13130,6 +13139,10 @@ msgstr "Wordt niet langer onderbouwd door: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Geen overeenkomende sollicitaties"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Er zijn geen passende functies meer om te bekijken."
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17004,7 +17017,6 @@ msgstr "Ga terug naar de applicatie en probeer het opnieuw."
 msgid "Reuse scope"
 msgstr "Scope hergebruiken"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -18049,6 +18061,10 @@ msgstr "Secties gebruiken kopjes die systemen herkennen, en werkervaring blijkt.
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Alles bekijken"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Passende functies bekijken"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"

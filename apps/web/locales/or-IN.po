@@ -6043,6 +6043,7 @@ msgstr "ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ କପି କରିହେଲ�
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -8477,6 +8478,10 @@ msgstr "ରାଶି ଏକ ସଂଖ୍ୟା ଭାବେ ଦିଅନ୍ତ�
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "ଆପଣଙ୍କ ସେବାର API ମୂଳ URL ଭରଣ କରି ପୁଣି ପରୀକ୍ଷା କରନ୍ତୁ।"
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "ଲଗ୍‌ଇନ୍ ବିବରଣୀ, କ୍ୱେରି ପାରାମିଟର କିମ୍ବା ଫ୍ରାଗମେଣ୍ଟ ନଥିବା API ମୂଳ URL ପ୍ରବେଶ କରନ୍ତୁ।"
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -12099,6 +12104,10 @@ msgstr "ମେଳ ହେଉଛି ଆପଣଙ୍କ ପସନ୍ଦ ଓ ଚା�
 msgid "Matches the resume ({summary})."
 msgstr "ରେଜୁମ୍ ({summary}) ସହିତ ମେଳ ଖାଉଛି |"
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "ମେଳ ଖାଉଥିବା ପଦବୀ"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "ଆପଣଙ୍କ ତଥ୍ୟ ସହ ମିଳାଉଛି"
@@ -13131,6 +13140,10 @@ msgstr "ଆଉ ଏଥିରେ ସମର୍ଥିତ ନୁହେଁ: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "ମେଳ ଖାଉଥିବା ଆବେଦନ ନାହିଁ"
+
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "ସମୀକ୍ଷା ପାଇଁ ଆଉ କୌଣସି ମେଳ ଖାଉଥିବା ପଦବୀ ବାକି ନାହିଁ।"
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -17006,7 +17019,6 @@ msgstr "ଆବେଦନକୁ ଫେରି ପୁଣି ଚେଷ୍ଟା କ�
 msgid "Reuse scope"
 msgstr "ପୁନଃବ୍ୟବହାର ପରିସର"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -18051,6 +18063,10 @@ msgstr "ବିଭାଗଗୁଡିକ ହେଡିଙ୍ଗ୍ ସିଷ୍ଟ�
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "ସବୁ ଦେଖନ୍ତୁ"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "ମେଳ ଖାଉଥିବା ପଦବୀ ଦେଖନ୍ତୁ"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
