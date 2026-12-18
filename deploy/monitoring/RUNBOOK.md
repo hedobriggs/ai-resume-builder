@@ -21,7 +21,7 @@ a keyboard, but not until next week.
 
 The uptime probe can't load `APP_URL` through Cloudflare for 5 minutes. Visitors probably see an error page.
 
-1. Is the app itself healthy? Check the *Morning check* tiles: if **App health** is also red, go to
+1. Is the app itself healthy? Check the _Morning check_ tiles: if **App health** is also red, go to
    [AppUnhealthy](#appunhealthy). If **Tunnel connections** is 0, go to [TunnelDisconnected](#tunneldisconnected).
 2. `curl -sI "$(grep ^APP_URL ~/ai-resume-builder/deploy/.env | cut -d'"' -f2)"`: a Cloudflare 1033 or 530 page means
    the tunnel; a 502 means cloudflared can't reach the gateway (see [GatewayDown](#gatewaydown)); a 403 means a
@@ -89,14 +89,14 @@ proxied (orange cloud).
 
 More than 5% of requests returned 5xx for 10 minutes.
 
-1. *App, traffic & logins* → **Server errors (gateway 5xx)** shows which paths fail.
+1. _App, traffic & logins_ → **Server errors (gateway 5xx)** shows which paths fail.
 2. **App errors** log panel, or `prod logs --tail 200 app`, shows why.
 3. Just deployed? Roll back: `git checkout <previous-commit> && deploy/scripts/deploy.sh`.
 4. 502/504 from the gateway with no app errors: the app is overloaded or restarting (`prod ps`).
 
 ### AppErrorLogSpike
 
-The app logged more than 20 error-looking lines in 15 minutes. Open *App, traffic & logins* → **App errors**. One
+The app logged more than 20 error-looking lines in 15 minutes. Open _App, traffic & logins_ → **App errors**. One
 repeating message is usually one bug: note it, find the code path, and open an issue. Database or Redis errors point
 to [AppUnhealthy](#appunhealthy).
 
@@ -105,9 +105,9 @@ to [AppUnhealthy](#appunhealthy).
 p95 latency, excluding AI and PDF/DOCX export, is above 3 seconds for 15 minutes. That threshold is a placeholder
 until there's a baseline.
 
-- *Host & containers*: is CPU pinned? AI generation on 3 of 4 cores can starve the app; see
+- _Host & containers_: is CPU pinned? AI generation on 3 of 4 cores can starve the app; see
   [HostHighCpu](#hosthighcpu).
-- *App, traffic & logins* → **Latency p95 by route** shows which route group is slow.
+- _App, traffic & logins_ → **Latency p95 by route** shows which route group is slow.
 - Postgres connections near the limit? See [PostgresTooManyConnections](#postgrestoomanyconnections).
 
 ## Security
@@ -116,11 +116,11 @@ until there's a baseline.
 
 More than 20 failed sign-ins in 15 minutes: someone is probably guessing passwords.
 
-1. *App, traffic & logins* → **Failed sign-ins by source IP** shows who.
+1. _App, traffic & logins_ → **Failed sign-ins by source IP** shows who.
 2. One or a few IPs: block them in Cloudflare (**Security → WAF → Tools → IP Access Rules**, action Block).
 3. Many IPs (distributed): tighten the sign-in rate limit in `deploy/cloudflare/apply-security.sh`, or turn on
    **Under Attack mode** temporarily.
-4. Check nobody got in: *New sessions* in the same window, and in the app's admin area look for unfamiliar sessions.
+4. Check nobody got in: _New sessions_ in the same window, and in the app's admin area look for unfamiliar sessions.
 
 ### LoginRateLimitHit
 
@@ -166,21 +166,21 @@ prod exec ollama ollama run llama3.2:3b "Say OK" # try it by hand (use your AI_M
 A one-token generation has taken over 60 seconds for 30 minutes. Normal is a few seconds with the model loaded, and
 up to a minute when it has to load from disk.
 
-- *AI & Ollama* → **Ollama CPU**: pinned at the 3-core limit means real users are generating; it should pass.
+- _AI & Ollama_ → **Ollama CPU**: pinned at the 3-core limit means real users are generating; it should pass.
 - **Model in memory** flipping between loaded and unloaded: the model is being evicted, so every request reloads it.
   Check nothing else is loading a second model (`OLLAMA_MAX_LOADED_MODELS=1`).
 - VM-wide CPU pressure: see [HostHighCpu](#hosthighcpu).
 
 ### OllamaErrors
 
-Ollama returned more than 3 server errors in 15 minutes. *AI & Ollama* → **Ollama logs** shows the requests and
+Ollama returned more than 3 server errors in 15 minutes. _AI & Ollama_ → **Ollama logs** shows the requests and
 errors. Out-of-memory and context-length errors are the usual causes.
 
 ## Host
 
 ### HostHighCpu
 
-The VM's CPU has been above 90% for 20 minutes. *Host & containers* → **CPU by container** shows who. Ollama during
+The VM's CPU has been above 90% for 20 minutes. _Host & containers_ → **CPU by container** shows who. Ollama during
 heavy AI use is expected for short periods; sustained, it starves the app. Anything else (a runaway container, or a
 crypto miner, which would be a security incident) needs investigating: `top`, `prod top`.
 
@@ -204,7 +204,7 @@ it was inside a container, [ContainerOomKilled](#containeroomkilled) fires too.
 ### HostDiskSpaceLow
 
 The root disk is below 15% free (warning), below 5% (critical), or on course to fill within 24 hours. Covers
-*HostDiskSpaceCritical* and *HostDiskWillFillIn24h* too.
+_HostDiskSpaceCritical_ and _HostDiskWillFillIn24h_ too.
 
 ```bash
 df -h /
@@ -220,7 +220,7 @@ monitoring itself is the cause.
 ### HostRebooted
 
 The VM booted less than 15 minutes ago. At around 04:00 that's unattended-upgrades installing a kernel update, which
-is fine: check everything came back on the *Morning check*. At any other time, find out why:
+is fine: check everything came back on the _Morning check_. At any other time, find out why:
 `last -x | head`, `journalctl -b -1 -p err | tail -50`, and the Oracle console's instance history (Oracle sometimes
 does maintenance reboots and emails about them first).
 
@@ -264,7 +264,7 @@ pg_stat_activity group by 1"`. Many `idle in transaction` connections point to a
 ### ScrapeTargetDown
 
 Prometheus can't scrape one of its targets for 5 minutes, so the panels and alerts that rely on it are blind.
-`prod ps` to see whether that container is running, then its logs. `up` is listed per target in *Host & containers*
+`prod ps` to see whether that container is running, then its logs. `up` is listed per target in _Host & containers_
 → **Scrape targets**.
 
 ### AlertDeliveryFailing

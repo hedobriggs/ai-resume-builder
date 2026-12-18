@@ -22,15 +22,15 @@ CI/CD and SLOs come in later phases.
  └───────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Service       | Image                    | Purpose                                                     |
-| ------------- | ------------------------ | ----------------------------------------------------------- |
-| `app`         | built from this repo     | Web app, API, PDF export. Uploads in the `app_data` volume. |
-| `postgres`    | `postgres:18`            | Main database (`postgres_data` volume).                     |
-| `redis`       | `redis:8-alpine`         | Rate limits, sessions and AI streams. Password protected.   |
+| Service       | Image                    | Purpose                                                      |
+| ------------- | ------------------------ | ------------------------------------------------------------ |
+| `app`         | built from this repo     | Web app, API, PDF export. Uploads in the `app_data` volume.  |
+| `postgres`    | `postgres:18`            | Main database (`postgres_data` volume).                      |
+| `redis`       | `redis:8-alpine`         | Rate limits, sessions and AI streams. Password protected.    |
 | `ollama`      | `ollama/ollama`          | Local LLM (`llama3.2:3b`), kept in the `ollama_data` volume. |
-| `ollama_pull` | `ollama/ollama`          | One-shot job that downloads the models.                     |
-| `cloudflared` | `cloudflare/cloudflared` | Cloudflare Tunnel connector. Read-only, no capabilities.    |
-| `gateway`     | `nginx`                  | Proxies to the app and logs each request for monitoring.    |
+| `ollama_pull` | `ollama/ollama`          | One-shot job that downloads the models.                      |
+| `cloudflared` | `cloudflare/cloudflared` | Cloudflare Tunnel connector. Read-only, no capabilities.     |
+| `gateway`     | `nginx`                  | Proxies to the app and logs each request for monitoring.     |
 
 The monitoring services (Prometheus, Alertmanager, Grafana, Loki, Alloy and exporters) live in
 `compose.monitoring.yml` and are described in [monitoring/README.md](monitoring/README.md).
@@ -39,15 +39,15 @@ All images are multi-arch and the app is built on the VM, so everything runs nat
 
 ### Resource budget (Always Free: 4 OCPU, 24 GB RAM, 200 GB disk)
 
-| Stack                          | CPU limit | Memory limit | Status      |
-| ------------------------------ | --------- | ------------ | ----------- |
-| Ollama (one 3B model)          | 3         | 6 GB         | this phase  |
-| App                            | shared    | 2 GB         | this phase  |
-| Postgres + Redis               | shared    | 2.5 GB       | this phase  |
-| cloudflared                    | shared    | 0.25 GB      | this phase  |
-| Monitoring (Prometheus, Grafana, Loki, ...) + gateway | shared | 3.4 GB | this phase |
-| Staging (app + Postgres, no own Ollama) | shared | ~3 GB  | later phase |
-| OS, Docker, page cache         |           | ~6.6 GB      | headroom    |
+| Stack                                                 | CPU limit | Memory limit | Status      |
+| ----------------------------------------------------- | --------- | ------------ | ----------- |
+| Ollama (one 3B model)                                 | 3         | 6 GB         | this phase  |
+| App                                                   | shared    | 2 GB         | this phase  |
+| Postgres + Redis                                      | shared    | 2.5 GB       | this phase  |
+| cloudflared                                           | shared    | 0.25 GB      | this phase  |
+| Monitoring (Prometheus, Grafana, Loki, ...) + gateway | shared    | 3.4 GB       | this phase  |
+| Staging (app + Postgres, no own Ollama)               | shared    | ~3 GB        | later phase |
+| OS, Docker, page cache                                |           | ~6.6 GB      | headroom    |
 
 CPU limits overlap on purpose: Ollama can use 3 cores when generating, and everything else is mostly idle. Staging
 shares prod's Ollama rather than running a second copy. An 8B model fits in memory but answers 2 to 3 times slower on
@@ -84,8 +84,8 @@ These need your hands, in this order. Commands run on the server unless stated.
    - Boot volume: **100 GB** (keeps 100 GB of the free 200 GB for backups or staging later).
    - Networking: create a new VCN with a public subnet and a public IPv4 address.
    - SSH keys: paste your laptop's public key (`~/.ssh/id_ed25519.pub`; create one with `ssh-keygen -t ed25519`).
-   If you get "Out of capacity for shape", try another availability domain or retry later; A1 capacity frees up
-   through the day.
+     If you get "Out of capacity for shape", try another availability domain or retry later; A1 capacity frees up
+     through the day.
 3. **Lock down the security list.** Open the VCN → **Security Lists → Default Security List**. Edit the ingress rule
    for TCP port 22 so its source is your home IP with `/32` (find it with `curl -s https://ifconfig.me` on your
    laptop). Leave no other ingress rule except the ICMP ones Oracle adds. Do not add 80 or 443: the tunnel doesn't need

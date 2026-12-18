@@ -19,33 +19,33 @@ images, and costs nothing.
  You ──▶ Cloudflare Access (email code) ──▶ grafana.<your-domain> ──▶ Grafana login ──▶ dashboards
 ```
 
-| Component           | What it does                                                                     | Memory cap |
-| ------------------- | -------------------------------------------------------------------------------- | ---------- |
-| `prometheus`        | Stores metrics for 30 days (max 8 GB), evaluates the alert rules                 | 1 GB       |
-| `alertmanager`      | Groups alerts and sends email + ntfy; pings the dead man's switch                | 128 MB     |
-| `grafana`           | Dashboards. The only monitoring service reachable from outside (through the tunnel) | 512 MB  |
-| `loki`              | Stores container logs for 14 days                                                | 768 MB     |
-| `alloy`             | Ships container logs to Loki and turns log lines into metrics                    | 384 MB     |
-| `docker_proxy`      | Read-only Docker API for Alloy (list containers, read logs; no start/stop/exec)  | 64 MB      |
-| `node_exporter`     | VM CPU, memory, disk, network                                                    | 64 MB      |
-| `cadvisor`          | Per-container CPU, memory, restarts, OOM kills                                   | 256 MB     |
-| `blackbox`          | Probes: app health, public URL, Grafana, Ollama API, model loaded, AI generation | 64 MB      |
-| `postgres_exporter` | Database up, connections, size                                                   | 64 MB      |
-| `gateway` (prod)    | nginx in front of the app; one JSON log line per request                         | 128 MB     |
+| Component           | What it does                                                                        | Memory cap |
+| ------------------- | ----------------------------------------------------------------------------------- | ---------- |
+| `prometheus`        | Stores metrics for 30 days (max 8 GB), evaluates the alert rules                    | 1 GB       |
+| `alertmanager`      | Groups alerts and sends email + ntfy; pings the dead man's switch                   | 128 MB     |
+| `grafana`           | Dashboards. The only monitoring service reachable from outside (through the tunnel) | 512 MB     |
+| `loki`              | Stores container logs for 14 days                                                   | 768 MB     |
+| `alloy`             | Ships container logs to Loki and turns log lines into metrics                       | 384 MB     |
+| `docker_proxy`      | Read-only Docker API for Alloy (list containers, read logs; no start/stop/exec)     | 64 MB      |
+| `node_exporter`     | VM CPU, memory, disk, network                                                       | 64 MB      |
+| `cadvisor`          | Per-container CPU, memory, restarts, OOM kills                                      | 256 MB     |
+| `blackbox`          | Probes: app health, public URL, Grafana, Ollama API, model loaded, AI generation    | 64 MB      |
+| `postgres_exporter` | Database up, connections, size                                                      | 64 MB      |
+| `gateway` (prod)    | nginx in front of the app; one JSON log line per request                            | 128 MB     |
 
 About 3.4 GB of limits in total; in practice it uses well under half of that.
 
 ## What is measured
 
-| Area            | Signals                                                                                                   |
-| --------------- | --------------------------------------------------------------------------------------------------------- |
-| Host            | CPU by mode, load, memory available, disk free and fill-rate prediction, disk I/O, network, reboots, OOM kills |
-| Containers      | CPU, memory against each container's limit, restarts, OOM kills                                           |
-| Availability    | Public URL through Cloudflare (every minute, includes TLS expiry), app `/api/health` (database, storage, Redis), gateway, tunnel connections |
-| App             | Requests by route group and status, 5xx ratio, p50/p95 latency, app error log lines                       |
-| Logins          | Successful, failed (401/403) and rate-limited (429) sign-ins; sign-ups; new sessions and active users from the database; failed sign-ins by source IP and country |
-| AI              | Ollama API up, model loaded, a real one-token generation every 5 minutes (success and latency), Ollama 5xx, requests over a minute, Ollama CPU/memory, AI requests by feature and model from the database |
-| The monitoring  | Scrape targets down, alert delivery failures, log pipeline stalled, rule errors, and the Watchdog heartbeat |
+| Area           | Signals                                                                                                                                                                                                   |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Host           | CPU by mode, load, memory available, disk free and fill-rate prediction, disk I/O, network, reboots, OOM kills                                                                                            |
+| Containers     | CPU, memory against each container's limit, restarts, OOM kills                                                                                                                                           |
+| Availability   | Public URL through Cloudflare (every minute, includes TLS expiry), app `/api/health` (database, storage, Redis), gateway, tunnel connections                                                              |
+| App            | Requests by route group and status, 5xx ratio, p50/p95 latency, app error log lines                                                                                                                       |
+| Logins         | Successful, failed (401/403) and rate-limited (429) sign-ins; sign-ups; new sessions and active users from the database; failed sign-ins by source IP and country                                         |
+| AI             | Ollama API up, model loaded, a real one-token generation every 5 minutes (success and latency), Ollama 5xx, requests over a minute, Ollama CPU/memory, AI requests by feature and model from the database |
+| The monitoring | Scrape targets down, alert delivery failures, log pipeline stalled, rule errors, and the Watchdog heartbeat                                                                                               |
 
 **Why a gateway?** The app has no metrics endpoint and doesn't log requests. Rather than change the app (another
 thread is working on it), a tiny nginx in front of it logs every request as JSON: route group, status, duration, and
@@ -60,31 +60,31 @@ columns: no resume content, emails, password hashes or session tokens
 
 ## Dashboards
 
-All in Grafana's **AI Resume Builder** folder. *Morning check* is the home page.
+All in Grafana's **AI Resume Builder** folder. _Morning check_ is the home page.
 
-| Dashboard              | Use it for                                                                       |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| **Morning check**      | The daily 5-minute routine below. Traffic lights, firing alerts, 24h summary, trends. |
-| Host & containers      | Drilling into the VM, each container, Postgres, the tunnel and the monitoring stack itself. |
-| App, traffic & logins  | Request rates, errors, latency by route, sign-in outcomes, failed sign-ins by IP, app error logs. |
-| AI & Ollama            | Model health, generation latency, Ollama resources, AI usage by feature and model, Ollama logs. |
+| Dashboard             | Use it for                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| **Morning check**     | The daily 5-minute routine below. Traffic lights, firing alerts, 24h summary, trends.             |
+| Host & containers     | Drilling into the VM, each container, Postgres, the tunnel and the monitoring stack itself.       |
+| App, traffic & logins | Request rates, errors, latency by route, sign-in outcomes, failed sign-ins by IP, app error logs. |
+| AI & Ollama           | Model health, generation latency, Ollama resources, AI usage by feature and model, Ollama logs.   |
 
 Dashboards are generated by [build_dashboards.py](grafana/build_dashboards.py) and provisioned read-only. To change
-one, edit the script, run `python3 deploy/monitoring/grafana/build_dashboards.py`, commit, and deploy. For quick
+one, edit the script, run `python3 deploy/monitoring/grafana/build_dashboards.py && pnpm format`, commit, and deploy. For quick
 experiments, use **Save as** in Grafana to make an editable copy.
 
 ## The morning check
 
-Open `https://grafana.<your-domain>` (it lands on *Morning check*) and work top to bottom. Keep a short ops log
+Open `https://grafana.<your-domain>` (it lands on _Morning check_) and work top to bottom. Keep a short ops log
 (a notes file is fine): date, anything red, what you did. That log is your interview material.
 
 1. **Row 1, "Is it up right now?"** Every tile green? Anything red means start with that alert's
    [runbook entry](RUNBOOK.md) before reading anything else.
 2. **Firing alerts table.** Empty is the goal. For each alert: fix it, or silence it in Alertmanager with a comment
-   saying why and for how long. Never silence *Watchdog*.
+   saying why and for how long. Never silence _Watchdog_.
 3. **Row 2, "What happened in the last 24 hours?"** 5xx errors, failed sign-ins, app error lines, container restarts.
-   Restarts right after your own deploy are expected; others aren't. Drill into *App, traffic & logins* or
-   *AI & Ollama* for anything non-zero you can't explain.
+   Restarts right after your own deploy are expected; others aren't. Drill into _App, traffic & logins_ or
+   _AI & Ollama_ for anything non-zero you can't explain.
 4. **Row 3, "Is anything trending the wrong way?"** Disk free, memory available, AI latency, p95 latency. Write the
    numbers in your ops log each day.
 5. **Alert channels.** If anything fired overnight, check it reached both your inbox and the ntfy app. Once a week,
@@ -135,7 +135,7 @@ curl -d "Test alert from the Oracle VM" "$(grep ^NTFY_URL deploy/.env | cut -d'"
 Alerts can't tell you the VM is dead, because the VM sends them. healthchecks.io's free plan fixes that: create a
 check with period **1 minute** and grace **5 minutes**, add your email as the integration, and put its ping URL
 (`https://hc-ping.com/...`) in `DEADMANS_SWITCH_URL`. Alertmanager pings it every minute through the always-firing
-*Watchdog* alert; if the pings stop, healthchecks.io emails you.
+_Watchdog_ alert; if the pings stop, healthchecks.io emails you.
 
 ### 5. Deploy
 
@@ -195,16 +195,16 @@ ssh -L 9090:<prometheus-ip>:9090 -L 9093:<alertmanager-ip>:9093 ubuntu@<vm-ip>
 
 ## Files
 
-| Path                               | What                                                               |
-| ---------------------------------- | ------------------------------------------------------------------ |
-| `../compose.monitoring.yml`        | The monitoring services                                            |
-| `gateway/nginx.conf`               | The gateway: proxy settings, route groups, JSON log format         |
-| `prometheus/prometheus.yml`        | Scrape targets and probes                                          |
-| `prometheus/rules/alerts.yml`      | Alert rules (each links to [RUNBOOK.md](RUNBOOK.md))                |
-| `alertmanager/entrypoint.sh`       | Writes Alertmanager's config (routing, email, ntfy) from `deploy/.env` |
-| `alloy/config.alloy`               | Log collection and log-derived metrics                             |
-| `loki/loki.yml`                    | Log storage and retention                                          |
-| `blackbox/blackbox.yml`            | Probe definitions, including the AI generation test                |
-| `postgres/init-monitoring.sh`      | The read-only `monitoring` database role                           |
-| `grafana/provisioning/`            | Datasources and dashboard loading                                  |
-| `grafana/build_dashboards.py`      | Generates `grafana/dashboards/*.json`                              |
+| Path                          | What                                                                   |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `../compose.monitoring.yml`   | The monitoring services                                                |
+| `gateway/nginx.conf`          | The gateway: proxy settings, route groups, JSON log format             |
+| `prometheus/prometheus.yml`   | Scrape targets and probes                                              |
+| `prometheus/rules/alerts.yml` | Alert rules (each links to [RUNBOOK.md](RUNBOOK.md))                   |
+| `alertmanager/entrypoint.sh`  | Writes Alertmanager's config (routing, email, ntfy) from `deploy/.env` |
+| `alloy/config.alloy`          | Log collection and log-derived metrics                                 |
+| `loki/loki.yml`               | Log storage and retention                                              |
+| `blackbox/blackbox.yml`       | Probe definitions, including the AI generation test                    |
+| `postgres/init-monitoring.sh` | The read-only `monitoring` database role                               |
+| `grafana/provisioning/`       | Datasources and dashboard loading                                      |
+| `grafana/build_dashboards.py` | Generates `grafana/dashboards/*.json`                                  |

@@ -2,8 +2,9 @@
 """Generates the Grafana dashboards in deploy/monitoring/grafana/dashboards/.
 
 The JSON files are committed, so Grafana needs nothing but them. Edit this script and re-run it to change a dashboard:
-    python3 deploy/monitoring/grafana/build_dashboards.py
-(Dashboards are provisioned read-only; changes made in the Grafana UI can't be saved over them.)
+    python3 deploy/monitoring/grafana/build_dashboards.py && pnpm format
+`pnpm format` applies the repository's formatter, which CI checks. Dashboards are provisioned read-only; changes
+made in the Grafana UI can't be saved over them.
 """
 
 import json
@@ -540,7 +541,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     for name, board in [("morning-check", morning_check()), ("host-containers", host_and_containers()),
                         ("app-logins", app_and_logins()), ("ai-ollama", ai_ollama())]:
-        (OUT / f"{name}.json").write_text(json.dumps(board.json(), indent=2) + "\n")
+        (OUT / f"{name}.json").write_text(json.dumps(board.json(), indent="\t") + "\n")
         print(f"wrote {name}.json ({len(board.panels)} panels)")
 
 

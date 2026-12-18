@@ -1,1000 +1,983 @@
 {
-  "uid": "ai-ollama",
-  "title": "AI & Ollama",
-  "description": "Is the local model up, loaded and fast enough? How much is it used?",
-  "tags": [
-    "ai-resume-builder",
-    "ai"
-  ],
-  "editable": false,
-  "graphTooltip": 1,
-  "schemaVersion": 41,
-  "timezone": "browser",
-  "time": {
-    "from": "now-24h",
-    "to": "now"
-  },
-  "refresh": "1m",
-  "links": [
-    {
-      "title": "Dashboards",
-      "type": "dashboards",
-      "tags": [
-        "ai-resume-builder"
-      ],
-      "asDropdown": true,
-      "includeVars": false,
-      "keepTime": true
-    }
-  ],
-  "templating": {
-    "list": []
-  },
-  "annotations": {
-    "list": []
-  },
-  "panels": [
-    {
-      "type": "row",
-      "title": "Health",
-      "collapsed": false,
-      "panels": [],
-      "id": 1,
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 24,
-        "h": 1
-      }
-    },
-    {
-      "type": "stat",
-      "title": "Ollama API",
-      "description": "",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "min(probe_success{probe=\"ollama_api\"})",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "red"
-              },
-              {
-                "value": 1,
-                "color": "green"
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "NO DATA",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red"
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green"
-                }
-              }
-            }
-          ]
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "showPercentChange": false
-      },
-      "id": 2,
-      "gridPos": {
-        "x": 0,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      }
-    },
-    {
-      "type": "stat",
-      "title": "Model in memory",
-      "description": "Unloaded after 30 minutes idle; the first request afterwards is slower. Not an error.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "min(probe_success{probe=\"ollama_model_loaded\"})",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#FF9830"
-              },
-              {
-                "value": 1,
-                "color": "green"
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "NO DATA",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "UNLOADED",
-                  "color": "#FF9830"
-                },
-                "1": {
-                  "text": "LOADED",
-                  "color": "green"
-                }
-              }
-            }
-          ]
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "showPercentChange": false
-      },
-      "id": 3,
-      "gridPos": {
-        "x": 4,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      }
-    },
-    {
-      "type": "stat",
-      "title": "Synthetic generation",
-      "description": "",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "min(probe_success{probe=\"ai_generate\"})",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "red"
-              },
-              {
-                "value": 1,
-                "color": "green"
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "NO DATA",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "FAILING",
-                  "color": "red"
-                },
-                "1": {
-                  "text": "OK",
-                  "color": "green"
-                }
-              }
-            }
-          ]
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "showPercentChange": false
-      },
-      "id": 4,
-      "gridPos": {
-        "x": 8,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      }
-    },
-    {
-      "type": "stat",
-      "title": "Generation latency",
-      "description": "",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "probe_duration_seconds{probe=\"ai_generate\"}",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "s",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 20,
-                "color": "#FF9830"
-              },
-              {
-                "value": 60,
-                "color": "red"
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "0",
-          "decimals": 1
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "showPercentChange": false
-      },
-      "id": 5,
-      "gridPos": {
-        "x": 12,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      }
-    },
-    {
-      "type": "stat",
-      "title": "Ollama 5xx (24h)",
-      "description": "",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "sum(increase(loki_process_custom_ollama_requests_total{status=~\"5..\"}[24h])) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 1,
-                "color": "#FF9830"
-              },
-              {
-                "value": 10,
-                "color": "red"
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "0",
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "showPercentChange": false
-      },
-      "id": 6,
-      "gridPos": {
-        "x": 16,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      }
-    },
-    {
-      "type": "stat",
-      "title": "Requests over 1 minute (24h)",
-      "description": "Ollama requests (real users, not probes) that took a minute or more.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "sum(increase(loki_process_custom_ollama_requests_over_1m_total[24h])) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "green"
-              },
-              {
-                "value": 1,
-                "color": "#FF9830"
-              },
-              {
-                "value": 10,
-                "color": "red"
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "0",
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "showPercentChange": false
-      },
-      "id": 7,
-      "gridPos": {
-        "x": 20,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      }
-    },
-    {
-      "type": "timeseries",
-      "title": "Synthetic generation latency",
-      "description": "Every 5 minutes. Spikes are usually model reloads or CPU contention with real AI requests.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "probe_duration_seconds{probe=\"ai_generate\"}",
-          "legendFormat": "1-token generation",
-          "refId": "A",
-          "range": true,
-          "instant": false,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "s",
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "fillOpacity": 10,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "axisSoftMin": 0,
-            "gradientMode": "none",
-            "thresholdsStyle": {
-              "mode": "dashed"
-            }
-          },
-          "color": {
-            "mode": "palette-classic"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "transparent"
-              },
-              {
-                "value": 60,
-                "color": "red"
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": true,
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "id": 8,
-      "gridPos": {
-        "x": 0,
-        "y": 5,
-        "w": 12,
-        "h": 8
-      }
-    },
-    {
-      "type": "timeseries",
-      "title": "Ollama requests by endpoint",
-      "description": "Rolling one-hour count. Includes the synthetic probe's 12 generate calls an hour.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "sum by (path) (increase(loki_process_custom_ollama_requests_total{path=~\"/api/(chat|generate|embed|embeddings)\"}[1h]))",
-          "legendFormat": "{{path}}",
-          "refId": "A",
-          "range": true,
-          "instant": false,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "fillOpacity": 10,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "normal",
-              "group": "A"
-            },
-            "axisSoftMin": 0,
-            "gradientMode": "none"
-          },
-          "color": {
-            "mode": "palette-classic"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": true,
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "id": 9,
-      "gridPos": {
-        "x": 12,
-        "y": 5,
-        "w": 12,
-        "h": 8
-      }
-    },
-    {
-      "type": "row",
-      "title": "Resources",
-      "collapsed": false,
-      "panels": [],
-      "id": 10,
-      "gridPos": {
-        "x": 0,
-        "y": 13,
-        "w": 24,
-        "h": 1
-      }
-    },
-    {
-      "type": "timeseries",
-      "title": "Ollama CPU",
-      "description": "",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "sum(rate(container_cpu_usage_seconds_total{service=\"ollama\"}[2m]))",
-          "legendFormat": "cores used",
-          "refId": "A",
-          "range": true,
-          "instant": false,
-          "format": "time_series"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "max(container_spec_cpu_quota{service=\"ollama\"} / container_spec_cpu_period{service=\"ollama\"})",
-          "legendFormat": "limit",
-          "refId": "B",
-          "range": true,
-          "instant": false,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "fillOpacity": 10,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "axisSoftMin": 0,
-            "gradientMode": "none"
-          },
-          "color": {
-            "mode": "palette-classic"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": true,
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "id": 11,
-      "gridPos": {
-        "x": 0,
-        "y": 14,
-        "w": 12,
-        "h": 8
-      }
-    },
-    {
-      "type": "timeseries",
-      "title": "Ollama memory",
-      "description": "",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "max(container_memory_working_set_bytes{service=\"ollama\"})",
-          "legendFormat": "used",
-          "refId": "A",
-          "range": true,
-          "instant": false,
-          "format": "time_series"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "max(container_spec_memory_limit_bytes{service=\"ollama\"})",
-          "legendFormat": "limit",
-          "refId": "B",
-          "range": true,
-          "instant": false,
-          "format": "time_series"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "fillOpacity": 10,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "axisSoftMin": 0,
-            "gradientMode": "none"
-          },
-          "color": {
-            "mode": "palette-classic"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": true,
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "id": 12,
-      "gridPos": {
-        "x": 12,
-        "y": 14,
-        "w": 12,
-        "h": 8
-      }
-    },
-    {
-      "type": "row",
-      "title": "Usage (app database)",
-      "collapsed": false,
-      "panels": [],
-      "id": 13,
-      "gridPos": {
-        "x": 0,
-        "y": 22,
-        "w": 24,
-        "h": 1
-      }
-    },
-    {
-      "type": "timeseries",
-      "title": "AI requests by feature",
-      "description": "From the app's ai_request table, per hour.",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "appdb"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "appdb"
-          },
-          "rawSql": "SELECT $__timeGroupAlias(created_at, '1h', 0), action AS metric, count(*) AS value FROM ai_request WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1",
-          "format": "time_series",
-          "rawQuery": true,
-          "editorMode": "code",
-          "refId": "A"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 2,
-            "fillOpacity": 60,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "normal",
-              "group": "A"
-            },
-            "axisSoftMin": 0,
-            "gradientMode": "none"
-          },
-          "color": {
-            "mode": "palette-classic"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": true,
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "id": 14,
-      "gridPos": {
-        "x": 0,
-        "y": 23,
-        "w": 12,
-        "h": 8
-      }
-    },
-    {
-      "type": "table",
-      "title": "AI requests by model (selected range)",
-      "description": "",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "appdb"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "appdb"
-          },
-          "rawSql": "SELECT provider, model, count(*) AS requests, count(DISTINCT user_id) AS users FROM ai_request WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 3 DESC",
-          "format": "table",
-          "rawQuery": true,
-          "editorMode": "code",
-          "refId": "A"
-        }
-      ],
-      "transformations": [],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            }
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "showHeader": true,
-        "cellHeight": "sm",
-        "footer": {
-          "show": false
-        }
-      },
-      "id": 15,
-      "gridPos": {
-        "x": 12,
-        "y": 23,
-        "w": 12,
-        "h": 8
-      }
-    },
-    {
-      "type": "row",
-      "title": "Logs",
-      "collapsed": false,
-      "panels": [],
-      "id": 16,
-      "gridPos": {
-        "x": 0,
-        "y": 31,
-        "w": 24,
-        "h": 1
-      }
-    },
-    {
-      "type": "logs",
-      "title": "Ollama logs",
-      "description": "",
-      "datasource": {
-        "type": "loki",
-        "uid": "loki"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "loki"
-          },
-          "expr": "{service=\"ollama\"} != \"/api/version\" != \"/api/ps\"",
-          "refId": "A",
-          "queryType": "range"
-        }
-      ],
-      "options": {
-        "showTime": true,
-        "wrapLogMessage": true,
-        "sortOrder": "Descending",
-        "enableLogDetails": true,
-        "dedupStrategy": "none",
-        "prettifyLogMessage": false
-      },
-      "id": 17,
-      "gridPos": {
-        "x": 0,
-        "y": 32,
-        "w": 24,
-        "h": 10
-      }
-    }
-  ]
+	"uid": "ai-ollama",
+	"title": "AI & Ollama",
+	"description": "Is the local model up, loaded and fast enough? How much is it used?",
+	"tags": ["ai-resume-builder", "ai"],
+	"editable": false,
+	"graphTooltip": 1,
+	"schemaVersion": 41,
+	"timezone": "browser",
+	"time": {
+		"from": "now-24h",
+		"to": "now"
+	},
+	"refresh": "1m",
+	"links": [
+		{
+			"title": "Dashboards",
+			"type": "dashboards",
+			"tags": ["ai-resume-builder"],
+			"asDropdown": true,
+			"includeVars": false,
+			"keepTime": true
+		}
+	],
+	"templating": {
+		"list": []
+	},
+	"annotations": {
+		"list": []
+	},
+	"panels": [
+		{
+			"type": "row",
+			"title": "Health",
+			"collapsed": false,
+			"panels": [],
+			"id": 1,
+			"gridPos": {
+				"x": 0,
+				"y": 0,
+				"w": 24,
+				"h": 1
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Ollama API",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "min(probe_success{probe=\"ollama_api\"})",
+					"legendFormat": "",
+					"refId": "A",
+					"range": false,
+					"instant": true,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "red"
+							},
+							{
+								"value": 1,
+								"color": "green"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "NO DATA",
+					"mappings": [
+						{
+							"type": "value",
+							"options": {
+								"0": {
+									"text": "DOWN",
+									"color": "red"
+								},
+								"1": {
+									"text": "UP",
+									"color": "green"
+								}
+							}
+						}
+					]
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "background",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 2,
+			"gridPos": {
+				"x": 0,
+				"y": 1,
+				"w": 4,
+				"h": 4
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Model in memory",
+			"description": "Unloaded after 30 minutes idle; the first request afterwards is slower. Not an error.",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "min(probe_success{probe=\"ollama_model_loaded\"})",
+					"legendFormat": "",
+					"refId": "A",
+					"range": false,
+					"instant": true,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "#FF9830"
+							},
+							{
+								"value": 1,
+								"color": "green"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "NO DATA",
+					"mappings": [
+						{
+							"type": "value",
+							"options": {
+								"0": {
+									"text": "UNLOADED",
+									"color": "#FF9830"
+								},
+								"1": {
+									"text": "LOADED",
+									"color": "green"
+								}
+							}
+						}
+					]
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "background",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 3,
+			"gridPos": {
+				"x": 4,
+				"y": 1,
+				"w": 4,
+				"h": 4
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Synthetic generation",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "min(probe_success{probe=\"ai_generate\"})",
+					"legendFormat": "",
+					"refId": "A",
+					"range": false,
+					"instant": true,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "red"
+							},
+							{
+								"value": 1,
+								"color": "green"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "NO DATA",
+					"mappings": [
+						{
+							"type": "value",
+							"options": {
+								"0": {
+									"text": "FAILING",
+									"color": "red"
+								},
+								"1": {
+									"text": "OK",
+									"color": "green"
+								}
+							}
+						}
+					]
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "background",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 4,
+			"gridPos": {
+				"x": 8,
+				"y": 1,
+				"w": 4,
+				"h": 4
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Generation latency",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "probe_duration_seconds{probe=\"ai_generate\"}",
+					"legendFormat": "",
+					"refId": "A",
+					"range": false,
+					"instant": true,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "s",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "green"
+							},
+							{
+								"value": 20,
+								"color": "#FF9830"
+							},
+							{
+								"value": 60,
+								"color": "red"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "0",
+					"decimals": 1
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "background",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 5,
+			"gridPos": {
+				"x": 12,
+				"y": 1,
+				"w": 4,
+				"h": 4
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Ollama 5xx (24h)",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum(increase(loki_process_custom_ollama_requests_total{status=~\"5..\"}[24h])) or vector(0)",
+					"legendFormat": "",
+					"refId": "A",
+					"range": false,
+					"instant": true,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "green"
+							},
+							{
+								"value": 1,
+								"color": "#FF9830"
+							},
+							{
+								"value": 10,
+								"color": "red"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "0",
+					"decimals": 0
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "background",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 6,
+			"gridPos": {
+				"x": 16,
+				"y": 1,
+				"w": 4,
+				"h": 4
+			}
+		},
+		{
+			"type": "stat",
+			"title": "Requests over 1 minute (24h)",
+			"description": "Ollama requests (real users, not probes) that took a minute or more.",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum(increase(loki_process_custom_ollama_requests_over_1m_total[24h])) or vector(0)",
+					"legendFormat": "",
+					"refId": "A",
+					"range": false,
+					"instant": true,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "green"
+							},
+							{
+								"value": 1,
+								"color": "#FF9830"
+							},
+							{
+								"value": 10,
+								"color": "red"
+							}
+						]
+					},
+					"color": {
+						"mode": "thresholds"
+					},
+					"noValue": "0",
+					"decimals": 0
+				},
+				"overrides": []
+			},
+			"options": {
+				"reduceOptions": {
+					"calcs": ["lastNotNull"],
+					"fields": "",
+					"values": false
+				},
+				"colorMode": "background",
+				"graphMode": "none",
+				"textMode": "value",
+				"justifyMode": "center",
+				"orientation": "auto",
+				"showPercentChange": false
+			},
+			"id": 7,
+			"gridPos": {
+				"x": 20,
+				"y": 1,
+				"w": 4,
+				"h": 4
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Synthetic generation latency",
+			"description": "Every 5 minutes. Spikes are usually model reloads or CPU contention with real AI requests.",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "probe_duration_seconds{probe=\"ai_generate\"}",
+					"legendFormat": "1-token generation",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "s",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none",
+						"thresholdsStyle": {
+							"mode": "dashed"
+						}
+					},
+					"color": {
+						"mode": "palette-classic"
+					},
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"value": null,
+								"color": "transparent"
+							},
+							{
+								"value": 60,
+								"color": "red"
+							}
+						]
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 8,
+			"gridPos": {
+				"x": 0,
+				"y": 5,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Ollama requests by endpoint",
+			"description": "Rolling one-hour count. Includes the synthetic probe's 12 generate calls an hour.",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum by (path) (increase(loki_process_custom_ollama_requests_total{path=~\"/api/(chat|generate|embed|embeddings)\"}[1h]))",
+					"legendFormat": "{{path}}",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "normal",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 9,
+			"gridPos": {
+				"x": 12,
+				"y": 5,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "row",
+			"title": "Resources",
+			"collapsed": false,
+			"panels": [],
+			"id": 10,
+			"gridPos": {
+				"x": 0,
+				"y": 13,
+				"w": 24,
+				"h": 1
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Ollama CPU",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "sum(rate(container_cpu_usage_seconds_total{service=\"ollama\"}[2m]))",
+					"legendFormat": "cores used",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				},
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "max(container_spec_cpu_quota{service=\"ollama\"} / container_spec_cpu_period{service=\"ollama\"})",
+					"legendFormat": "limit",
+					"refId": "B",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 11,
+			"gridPos": {
+				"x": 0,
+				"y": 14,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Ollama memory",
+			"description": "",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "max(container_memory_working_set_bytes{service=\"ollama\"})",
+					"legendFormat": "used",
+					"refId": "A",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				},
+				{
+					"datasource": {
+						"type": "prometheus",
+						"uid": "prometheus"
+					},
+					"expr": "max(container_spec_memory_limit_bytes{service=\"ollama\"})",
+					"legendFormat": "limit",
+					"refId": "B",
+					"range": true,
+					"instant": false,
+					"format": "time_series"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "bytes",
+					"custom": {
+						"drawStyle": "line",
+						"lineWidth": 2,
+						"fillOpacity": 10,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "none",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 12,
+			"gridPos": {
+				"x": 12,
+				"y": 14,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "row",
+			"title": "Usage (app database)",
+			"collapsed": false,
+			"panels": [],
+			"id": 13,
+			"gridPos": {
+				"x": 0,
+				"y": 22,
+				"w": 24,
+				"h": 1
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "AI requests by feature",
+			"description": "From the app's ai_request table, per hour.",
+			"datasource": {
+				"type": "grafana-postgresql-datasource",
+				"uid": "appdb"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "grafana-postgresql-datasource",
+						"uid": "appdb"
+					},
+					"rawSql": "SELECT $__timeGroupAlias(created_at, '1h', 0), action AS metric, count(*) AS value FROM ai_request WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 1",
+					"format": "time_series",
+					"rawQuery": true,
+					"editorMode": "code",
+					"refId": "A"
+				}
+			],
+			"fieldConfig": {
+				"defaults": {
+					"unit": "none",
+					"custom": {
+						"drawStyle": "bars",
+						"lineWidth": 2,
+						"fillOpacity": 60,
+						"showPoints": "never",
+						"spanNulls": false,
+						"stacking": {
+							"mode": "normal",
+							"group": "A"
+						},
+						"axisSoftMin": 0,
+						"gradientMode": "none"
+					},
+					"color": {
+						"mode": "palette-classic"
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"showLegend": true,
+					"displayMode": "list",
+					"placement": "bottom",
+					"calcs": []
+				},
+				"tooltip": {
+					"mode": "multi",
+					"sort": "desc"
+				}
+			},
+			"id": 14,
+			"gridPos": {
+				"x": 0,
+				"y": 23,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "table",
+			"title": "AI requests by model (selected range)",
+			"description": "",
+			"datasource": {
+				"type": "grafana-postgresql-datasource",
+				"uid": "appdb"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "grafana-postgresql-datasource",
+						"uid": "appdb"
+					},
+					"rawSql": "SELECT provider, model, count(*) AS requests, count(DISTINCT user_id) AS users FROM ai_request WHERE $__timeFilter(created_at) GROUP BY 1, 2 ORDER BY 3 DESC",
+					"format": "table",
+					"rawQuery": true,
+					"editorMode": "code",
+					"refId": "A"
+				}
+			],
+			"transformations": [],
+			"fieldConfig": {
+				"defaults": {
+					"custom": {
+						"align": "auto",
+						"cellOptions": {
+							"type": "auto"
+						}
+					}
+				},
+				"overrides": []
+			},
+			"options": {
+				"showHeader": true,
+				"cellHeight": "sm",
+				"footer": {
+					"show": false
+				}
+			},
+			"id": 15,
+			"gridPos": {
+				"x": 12,
+				"y": 23,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "row",
+			"title": "Logs",
+			"collapsed": false,
+			"panels": [],
+			"id": 16,
+			"gridPos": {
+				"x": 0,
+				"y": 31,
+				"w": 24,
+				"h": 1
+			}
+		},
+		{
+			"type": "logs",
+			"title": "Ollama logs",
+			"description": "",
+			"datasource": {
+				"type": "loki",
+				"uid": "loki"
+			},
+			"targets": [
+				{
+					"datasource": {
+						"type": "loki",
+						"uid": "loki"
+					},
+					"expr": "{service=\"ollama\"} != \"/api/version\" != \"/api/ps\"",
+					"refId": "A",
+					"queryType": "range"
+				}
+			],
+			"options": {
+				"showTime": true,
+				"wrapLogMessage": true,
+				"sortOrder": "Descending",
+				"enableLogDetails": true,
+				"dedupStrategy": "none",
+				"prettifyLogMessage": false
+			},
+			"id": 17,
+			"gridPos": {
+				"x": 0,
+				"y": 32,
+				"w": 24,
+				"h": 10
+			}
+		}
+	]
 }

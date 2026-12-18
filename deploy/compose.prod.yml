@@ -59,7 +59,8 @@ services:
   redis:
     <<: *hardening
     image: redis:8-alpine
-    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in deploy/.env}"]
+    command:
+      ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in deploy/.env}"]
     volumes:
       - redis_data:/data
     networks: [data]
@@ -67,7 +68,7 @@ services:
       resources:
         limits: { memory: 512m }
     healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      test: ["CMD-SHELL", 'redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping | grep -q PONG']
       start_period: 5s
       interval: 30s
       timeout: 10s
