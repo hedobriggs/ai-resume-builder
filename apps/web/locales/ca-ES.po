@@ -19789,6 +19789,10 @@ msgstr "Currículum adaptat vs. base"
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "Dicta amb"
@@ -23636,6 +23640,10 @@ msgstr "Has fet canvis des de llavors. Utilitza Desfés per recular-hi."
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "Heu arribat a {MAX_APPLICATION_LANES} etapes. Elimineu-ne una per afegir-ne una altra."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"

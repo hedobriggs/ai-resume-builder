@@ -19789,6 +19789,10 @@ msgstr "맞춤 이력서 대 기본 이력서"
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "받아쓰기 방식"
@@ -23636,6 +23640,10 @@ msgstr "그 이후 변경한 내용이 있습니다. 실행 취소를 사용해 
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "단계가 최대 {MAX_APPLICATION_LANES}개에 도달했습니다. 새 단계를 추가하려면 하나를 삭제하세요."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"

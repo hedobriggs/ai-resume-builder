@@ -19789,6 +19789,10 @@ msgstr "Angepasster vs. Basis-Lebenslauf"
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "Diktieren mit"
@@ -23636,6 +23640,10 @@ msgstr "Sie haben seitdem Änderungen gemacht. Nutzen Sie „Rückgängig“, um
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "Du hast {MAX_APPLICATION_LANES} Phasen erreicht. Entferne eine, um eine weitere hinzuzufügen."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"

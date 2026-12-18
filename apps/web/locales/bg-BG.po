@@ -19789,6 +19789,10 @@ msgstr "Адаптирана срещу основна автобиографи�
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "Диктуване с"
@@ -23636,6 +23640,10 @@ msgstr "Имате промени оттогава. Използвайте „О
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "Достигнахте {MAX_APPLICATION_LANES} етапа. Премахнете един, за да добавите друг."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"

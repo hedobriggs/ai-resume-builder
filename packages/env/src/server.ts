@@ -222,6 +222,8 @@ export const env = createEnv({
 		// Optional task routing for the shared provider: quick edits on a small model, tailoring on a larger one. Unset keeps AI_MODEL.
 		AI_FAST_MODEL: z.string().trim().min(1).optional(),
 		AI_CAPABLE_MODEL: z.string().trim().min(1).optional(),
+		// Finished "Tailor to a job" runs each user may start per calendar day in their time zone. 0 means no limit.
+		AI_TAILOR_DAILY_LIMIT: z.coerce.number().int().min(0).max(1000).default(0),
 		AI_API_KEY: z.string().trim().min(1).optional(),
 		AI_BASE_URL: z.url({ protocol: /^https?$/ }).optional(),
 		// The Assistant's per-step and whole-run deadlines; raise them for slow local inference. Node's fetch gives up on a

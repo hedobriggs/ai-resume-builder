@@ -19789,6 +19789,10 @@ msgstr "رزومهٔ متناسب‌شده در برابر رزومهٔ پایه
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "دیکته با"
@@ -23636,6 +23640,10 @@ msgstr "از آن زمان تغییراتی داده‌اید. با «واگرد
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "به {MAX_APPLICATION_LANES} مرحله رسیده‌اید. برای افزودن مرحله‌ای دیگر، یکی را حذف کنید."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"

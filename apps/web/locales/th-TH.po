@@ -19789,6 +19789,10 @@ msgstr "เรซูเม่ที่ปรับแต่งเทียบก
 msgid "Tailoring…"
 msgstr ""
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailorings left today: {left} of {limit}"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
 msgstr "ถอดเสียงด้วย"
@@ -23636,6 +23640,10 @@ msgstr "คุณมีการเปลี่ยนแปลงหลังจ
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "You've reached {MAX_APPLICATION_LANES} stages. Remove one to add another."
 msgstr "คุณมีขั้นตอนครบขีดจำกัด {MAX_APPLICATION_LANES} ขั้นตอนแล้ว นำขั้นตอนหนึ่งออกเพื่อเพิ่มขั้นตอนใหม่"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "You've used today's tailoring. You can tailor again after {resetsAt}."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Your accent, read-only"
