@@ -464,3 +464,12 @@ export function matchJobDescription(options: JdMatchOptions): JdMatchReport {
 		documentHasHiddenText: options.documentHasHiddenText ?? false,
 	};
 }
+
+/**
+ * Which of `terms` a piece of text mentions, by exactly the rules the coverage report counts with (aliases and
+ * stems included). Used to check a rewrite for terms its source never said.
+ */
+export function termsMentioned(text: string, terms: readonly string[]): string[] {
+	const counts = countResumeNgrams(text);
+	return terms.filter((term) => resumeCountFor(term, counts) > 0);
+}

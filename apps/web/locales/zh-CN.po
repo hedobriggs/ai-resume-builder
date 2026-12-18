@@ -1579,6 +1579,10 @@ msgstr "{made, plural, other {# 个已设为私密}}"
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, other {# 个已设为公开}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, other {在 # 处找到}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported}/{count} 项要求有依据"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} 个免费简历模板。"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "给读者的建议。这些都不会影响分数。"
 msgid "Afrikaans"
 msgstr "南非语"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "行为面试之后"
@@ -4179,6 +4191,10 @@ msgstr "基础 URL（必填）"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "基本信息"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6027,6 +6043,7 @@ msgstr "无法复制文字记录。请重试。"
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6039,6 +6056,10 @@ msgstr "无法复制到剪贴板。请重试。"
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
 msgstr "无法创建文档。请重试。"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
@@ -6655,6 +6676,10 @@ msgstr "无法切换连接。请重试。"
 msgid "Couldn't switch models. Try again."
 msgstr "无法切换模型。请重试。"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "无法转写。您的录音仍在这里。"
@@ -6962,6 +6987,10 @@ msgstr "创建求职信"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "创建新密码"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7816,7 @@ msgstr "下载材料包"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "下载样本 PDF"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "下载 Word"
 
@@ -8447,6 +8478,10 @@ msgstr "请以数字输入金额。"
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "请输入您服务的 API 基础 URL，然后再次测试。"
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "请输入 API 基础 URL，不能包含凭据、查询参数或片段。"
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -10611,6 +10646,7 @@ msgstr "求职申请工作区"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "职位描述"
 
@@ -11693,6 +11729,7 @@ msgstr "正在加载工作区…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "加载中…"
 
@@ -12066,6 +12103,10 @@ msgstr "匹配项是您的偏好与职位公告共有的词语，并非经核实
 msgid "Matches the resume ({summary})."
 msgstr "与简历匹配 ({summary})。"
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "匹配的职位"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "正在匹配您的事实"
@@ -12177,6 +12218,10 @@ msgstr "最低基本工资"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "缺少证据只表示您的笔记中尚未体现，并不代表您不具备。"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13095,6 +13140,10 @@ msgstr "不再有依据：{0}"
 msgid "No matching applications"
 msgstr "没有匹配的申请"
 
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "没有更多需要查看的匹配职位。"
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "没有匹配的已保存回答。清除搜索以查看所有回答。"
@@ -13632,6 +13681,10 @@ msgstr "没有符合筛选条件的内容。"
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "没有内容移至垃圾箱。已跳过锁定的文档。"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "页面上尚无内容"
@@ -14128,6 +14181,10 @@ msgstr "打开对焦模式"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "在“{0}”中打开"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14694,10 @@ msgstr "密码已设置"
 msgid "Password set. You can now sign in with it too."
 msgstr "密码已设置。现在您也可以用它登录。"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "粘贴职位链接或职位发布，然后检查职位和公司。"
@@ -14686,6 +14747,10 @@ msgstr "粘贴招聘信息以查看您的简历中已有哪些术语。"
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "粘贴表单中的问题"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16812,7 @@ msgstr "恢复"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "简历"
@@ -16951,7 +17017,6 @@ msgstr "返回应用并重试。"
 msgid "Reuse scope"
 msgstr "复用范围"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -17058,6 +17123,15 @@ msgstr "撤销{0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "撤销“{name}”。使用它的应用程序现在停止工作。"
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17628,10 @@ msgstr "已保存为草稿。填写组织后会显示在页面上。"
 msgid "Saved as a job and linked to this resume"
 msgstr "已保存为职位并关联到此简历"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "已按原文保存。此文本无法进行自动日期检查和排序。"
@@ -17634,6 +17712,10 @@ msgstr "保存用时比预期更长。你的更改仍然保留。"
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "保存时会发送一条测试提示。您的服务提供商可能会对使用您密钥的请求收费。"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17803,10 @@ msgstr "定时任务"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "学校"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -17975,6 +18061,10 @@ msgstr "各部分使用系统能够识别的标题，且工作经历已显示。
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "查看全部"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "查看匹配的职位"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
@@ -18842,6 +18932,10 @@ msgstr "技能"
 msgid "Skills"
 msgstr "技能"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "跳过"
@@ -19660,6 +19754,10 @@ msgstr "为 {0} 定制一份副本，让这份简历保持原样用于其他职�
 msgid "Tailor and review your resume"
 msgstr "定制并审阅您的简历"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "针对这份工作调整简历"
@@ -19667,6 +19765,12 @@ msgstr "针对这份工作调整简历"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "根据此职位定制简历"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19784,10 @@ msgstr "定制申请获得了回复"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "定制简历与基础简历对比"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20336,10 @@ msgstr "问候语跟在名字之后。"
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "问候语跟随收件人姓名。清空其中任一项即可省略；清空结束语也会移除其下方的姓名。"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "密钥在服务器上加密并且不会再次显示。保存测试连接。"
@@ -20514,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "所选的行、周围的字段文本以及您的改写指示。"
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "所选的简历，以及此求职信的收件人和职位公告信息。"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "用这个开场白再试一次"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "请重试。"
 
@@ -22195,6 +22316,10 @@ msgstr "用于写作帮助、定制和教练。密钥加密保存；您的服务
 msgid "Used in coaching"
 msgstr "用于辅导"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "仅在您将其包含在雇主表单材料包中时使用。"
@@ -22660,6 +22785,10 @@ msgstr "这些期权目前价值多少：行权价、最新估值、归属期和
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "我能从这次申请中学到什么？"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

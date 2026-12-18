@@ -12,6 +12,8 @@ beforeEach(() => {
 		"WEB_SEARCH_SEARXNG_URL",
 		"AI_PROVIDER",
 		"AI_MODEL",
+		"AI_FAST_MODEL",
+		"AI_CAPABLE_MODEL",
 		"AI_API_KEY",
 		"AI_BASE_URL",
 		"REDIS_URL",
@@ -83,6 +85,25 @@ describe("web font mirror configuration", () => {
 		vi.stubEnv("WEB_FONT_BASE_URL", value);
 		vi.spyOn(console, "error").mockImplementation(() => {});
 		await expect(import("./server")).rejects.toThrow("Invalid environment variables");
+	});
+});
+
+describe("server Responses gateway", () => {
+	beforeEach(() => {
+		vi.stubEnv("AI_PROVIDER", "openai-responses-compatible");
+		vi.stubEnv("AI_MODEL", "test-model");
+	});
+
+	it("requires an explicit base URL", async () => {
+		await expect(import("./server")).rejects.toThrow("requires AI_BASE_URL");
+	});
+	it("accepts a keyless service", async () => {
+		vi.stubEnv("AI_BASE_URL", "https://gateway.example.test/v1");
+		expect((await import("./server")).env.AI_API_KEY).toBeUndefined();
+	});
+	it("rejects secrets in a URL shared with clients", async () => {
+		vi.stubEnv("AI_BASE_URL", "https://gateway.example.test/v1?token=value");
+		await expect(import("./server")).rejects.toThrow("without credentials");
 	});
 });
 

@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {#টি ব্যক্তিগত করা হয
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {#টি সর্বজনীন করা হয়েছে} other {#টি সর্বজনীন করা হয়েছে}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {#টি জায়গায় পাওয়া গেছে} other {#টি জায়গায় পাওয়া গেছে}}"
@@ -1850,6 +1854,10 @@ msgstr "{count}টি প্রয়োজনীয়তার মধ্যে
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} বিনামূল্যের সিভি টেমপ্লেট।"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "যিনি এটি পড়বেন তার জন্য পর�
 msgid "Afrikaans"
 msgstr "আফ্রিকান্স"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "আচরণগত ইন্টারভিউয়ের পরে"
@@ -4179,6 +4191,10 @@ msgstr "বেস URL (আবশ্যক)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "বেসিক"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6027,6 +6043,7 @@ msgstr "ট্রান্সক্রিপ্টটি কপি করা য
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6039,6 +6056,10 @@ msgstr "ক্লিপবোর্ডে কপি করা যায়নি
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
 msgstr "নথিটি তৈরি করা যায়নি। আবার চেষ্টা করুন।"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
@@ -6655,6 +6676,10 @@ msgstr "সংযোগ পরিবর্তন করা যায়নি।
 msgid "Couldn't switch models. Try again."
 msgstr "মডেল পরিবর্তন করা যায়নি। আবার চেষ্টা করুন।"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "ট্রান্সক্রাইব করা যায়নি। আপনার রেকর্ডিং এখনও এখানে আছে।"
@@ -6962,6 +6987,10 @@ msgstr "চিঠি তৈরি করুন"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "নতুন পাসওয়ার্ড তৈরি করুন"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7816,7 @@ msgstr "প্যাকেট ডাউনলোড করুন"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "নমুনা PDF ডাউনলোড করুন"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Word ডাউনলোড করুন"
 
@@ -8447,6 +8478,10 @@ msgstr "পরিমাণটি সংখ্যায় লিখুন।"
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "আপনার সার্ভিসের API বেস URL লিখে আবার পরীক্ষা করুন।"
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "লগইন তথ্য, কোয়েরি প্যারামিটার বা ফ্র্যাগমেন্ট ছাড়া API বেস URL লিখুন।"
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -10611,6 +10646,7 @@ msgstr "চাকরির আবেদনের কর্মক্ষেত্�
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "কাজের বিবরণ"
 
@@ -11693,6 +11729,7 @@ msgstr "ওয়ার্কস্পেস লোড হচ্ছে…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "লোড হচ্ছে..."
 
@@ -12066,6 +12103,10 @@ msgstr "মিল হলো আপনার পছন্দ ও চাকরি�
 msgid "Matches the resume ({summary})."
 msgstr "সারসংকলন ({summary}) এর সাথে মেলে।"
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "মিলে যাওয়া পদ"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "আপনার তথ্যের সাথে মেলানো হচ্ছে"
@@ -12177,6 +12218,10 @@ msgstr "ন্যূনতম মূল বেতন"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "প্রমাণ নেই মানে আপনার নোটে এখনও তা দেখা যাচ্ছে না, আপনার তা নেই এমন নয়।"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13095,6 +13140,10 @@ msgstr "আর এর দ্বারা সমর্থিত নয়: {0}"
 msgid "No matching applications"
 msgstr "কোন মিল নেই"
 
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "আপনার খোঁজের সঙ্গে মেলে এমন আর কোনো পদ দেখা বাকি নেই।"
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "মিল করা কোনো সেভ করা উত্তর নেই। সব উত্তর দেখতে সার্চটি ফাঁকা করুন।"
@@ -13632,6 +13681,10 @@ msgstr "আপনার ফিল্টারের সাথে কিছুই
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "কিছুই ট্র্যাশে সরানো হয়নি। লক করা নথি বাদ দেওয়া হয়েছে।"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "এখনো পৃষ্ঠায় কিছু নেই"
@@ -14128,6 +14181,10 @@ msgstr "ফোকাস মোড খুলুন"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "{0}-এ খুলুন"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14694,10 @@ msgstr "পাসওয়ার্ড সেট"
 msgid "Password set. You can now sign in with it too."
 msgstr "পাসওয়ার্ড সেট হয়েছে। এখন এটি দিয়েও সাইন ইন করতে পারবেন।"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "একটি কাজের লিঙ্ক বা চাকরির পোস্টিং পেস্ট করুন, তারপর ভূমিকা এবং কোম্পানি চেক করুন।"
@@ -14686,6 +14747,10 @@ msgstr "বিজ্ঞপ্তির কোন শব্দগুলো আপ
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "ফর্ম থেকে প্রশ্নটি পেস্ট করুন"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16812,7 @@ msgstr "জীবনবৃত্তান্ত"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "জীবনবৃত্তান্ত"
@@ -16951,7 +17017,6 @@ msgstr "আবেদনে ফিরে গিয়ে আবার চেষ�
 msgid "Reuse scope"
 msgstr "পরিসর পুনরায় ব্যবহার করুন"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -17058,6 +17123,15 @@ msgstr "{0} প্রত্যাহার করুন"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "\"{name}\" প্রত্যাহার করা হয়েছে৷ এটি ব্যবহার করা অ্যাপগুলি এখন কাজ করা বন্ধ করে দিয়েছে।"
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17628,10 @@ msgstr "খসড়া হিসেবে সংরক্ষিত। একট
 msgid "Saved as a job and linked to this resume"
 msgstr "চাকরির বিজ্ঞপ্তি হিসেবে সংরক্ষিত হয়েছে এবং এই জীবনবৃত্তান্তের সাথে যুক্ত হয়েছে"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "যেমন লেখা হয়েছে তেমনই সেভ হয়েছে। এই টেক্সটের জন্য স্বয়ংক্রিয় তারিখ যাচাই ও সাজানো পাওয়া যায় না।"
@@ -17634,6 +17712,10 @@ msgstr "সংরক্ষণ প্রত্যাশার চেয়ে ব
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "সংরক্ষণ করলে একটি পরীক্ষামূলক প্রম্পট পাঠানো হয়। আপনার কী দিয়ে করা অনুরোধের জন্য আপনার প্রদানকারী চার্জ নিতে পারে।"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17803,10 @@ msgstr "সময়সূচি"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "স্কুল"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -17975,6 +18061,10 @@ msgstr "সেকশনগুলো এমন শিরোনাম ব্যব
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "সব দেখুন"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "মিলে যাওয়া পদগুলো দেখুন"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
@@ -18842,6 +18932,10 @@ msgstr "দক্ষতা"
 msgid "Skills"
 msgstr "দক্ষতা"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "এড়িয়ে যান"
@@ -19660,6 +19754,10 @@ msgstr "{0}-এর জন্য একটি কপি মানিয়ে ন
 msgid "Tailor and review your resume"
 msgstr "আপনার জীবনবৃত্তান্ত মানিয়ে নিয়ে পর্যালোচনা করুন"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "এই চাকরির জন্য জীবনবৃত্তান্ত সাজান"
@@ -19667,6 +19765,12 @@ msgstr "এই চাকরির জন্য জীবনবৃত্তান
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "জীবনবৃত্তান্তটি এই চাকরির জন্য মানিয়ে নিন"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19784,10 @@ msgstr "মানিয়ে নেওয়া আবেদনে উত্ত
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "মানিয়ে নেওয়া বনাম মূল জীবনবৃত্তান্ত"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20336,10 @@ msgstr "অভিবাদন নাম অনুসরণ করে।"
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "সম্ভাষণ প্রাপকের নাম অনুসরণ করে। বাদ দিতে যেকোনো একটি মুছে দিন; সমাপ্তি মুছলে এর নিচে আপনার নামও সরে যায়।"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "কীটি সার্ভারে এনক্রিপ্ট করা হয়েছে এবং আর কখনও দেখানো হয় না। সেভিং কানেকশন পরীক্ষা করে।"
@@ -20514,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "নির্বাচিত লাইনটি, চারপাশের ফিল্ডের টেক্সট এবং আপনার পুনর্লিখনের নির্দেশনা।"
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "নির্বাচিত জীবনবৃত্তান্ত এবং এই লেটারের প্রাপক ও বিজ্ঞপ্তির তথ্য।"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "এই শুরুটি দিয়ে আবার চেষ্টা করুন"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "আবার চেষ্টা করুন।"
 
@@ -22195,6 +22316,10 @@ msgstr "লেখায় সাহায্য, মানিয়ে নে�
 msgid "Used in coaching"
 msgstr "কোচিংয়ে ব্যবহৃত"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "শুধু তখনই ব্যবহৃত হয় যখন আপনি এটি নিয়োগকর্তার ফর্মের প্যাকেটে অন্তর্ভুক্ত করেন।"
@@ -22660,6 +22785,10 @@ msgstr "আজ অপশনগুলোর মূল্য কত: স্ট্�
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "এই আবেদন থেকে আমি কী শিখতে পারি?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

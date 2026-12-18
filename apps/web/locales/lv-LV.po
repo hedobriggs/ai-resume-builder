@@ -1579,6 +1579,10 @@ msgstr "{made, plural, zero {# padarīti privāti} one {# padarīts privāts} ot
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, zero {# padarīti publiski} one {# padarīts publisks} other {# padarīti publiski}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, zero {atrasts # vietās} one {atrasts # vietā} other {atrasts # vietās}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported} no {count} prasībām ir pierādījumi"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} bezmaksas CV veidnes."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Padomi lasītājam. Nekas no tā neietekmē rezultātu."
 msgid "Afrikaans"
 msgstr "Afrikandu"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Pēc uzvedības intervijas"
@@ -4179,6 +4191,10 @@ msgstr "Pamata URL (obligāts)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Pamatinformācija"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6027,6 +6043,7 @@ msgstr "Nevarēja nokopēt atšifrējumu. Mēģiniet vēlreiz."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6039,6 +6056,10 @@ msgstr "Nevarēja nokopēt starpliktuvē. Mēģiniet vēlreiz."
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
 msgstr "Nevarēja izveidot dokumentu. Mēģiniet vēlreiz."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
@@ -6655,6 +6676,10 @@ msgstr "Nevarēja pārslēgt savienojumus. Mēģiniet vēlreiz."
 msgid "Couldn't switch models. Try again."
 msgstr "Nevarēja pārslēgt modeļus. Mēģiniet vēlreiz."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Nevarēja atšifrēt. Jūsu ieraksts joprojām ir šeit."
@@ -6962,6 +6987,10 @@ msgstr "Izveidot vēstuli"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Izveidot jaunu paroli"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7816,7 @@ msgstr "Lejupielādēt paketi"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "Lejupielādējiet PDF paraugu"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Lejupielādēt Word"
 
@@ -8447,6 +8478,10 @@ msgstr "Ievadiet summu kā skaitli."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Ievadiet sava pakalpojuma API bāzes URL un pārbaudiet vēlreiz."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Ievadiet API bāzes URL bez piekļuves datiem, vaicājuma parametriem vai fragmentiem."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -10611,6 +10646,7 @@ msgstr "Darba pieteikuma darbvieta"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "Darba apraksts"
 
@@ -11693,6 +11729,7 @@ msgstr "Ielādē darba telpu…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Notiek ielāde…"
 
@@ -12066,6 +12103,10 @@ msgstr "Atbilstības ir vārdi, kas jūsu vēlmēm ir kopīgi ar darba sludināj
 msgid "Matches the resume ({summary})."
 msgstr "Atbilst CV ({summary})."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Atbilstošās vakances"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Salīdzina ar jūsu faktiem"
@@ -12177,6 +12218,10 @@ msgstr "Minimālā pamatalga"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Trūkstoši pierādījumi nozīmē, ka jūsu piezīmēs tas vēl nav redzams, nevis ka jums tā trūkst."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13095,6 +13140,10 @@ msgstr "Vairs neatbalstīts ar: {0}"
 msgid "No matching applications"
 msgstr "Nav atbilstošu darba pieteikumu"
 
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Vairs nav atbilstošu vakanču, kas jāpārskata."
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Nav atbilstošu saglabātu atbilžu. Notīriet meklējumu, lai redzētu visas atbildes."
@@ -13632,6 +13681,10 @@ msgstr "Nekas neatbilst jūsu filtriem."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "Nekas netika pārvietots uz miskasti. Bloķētie dokumenti tika izlaisti."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "Lapā vēl nekā nav"
@@ -14128,6 +14181,10 @@ msgstr "Atvērt fokusa režīmu"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "Atvērt sadaļā “{0}”"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14694,10 @@ msgstr "Parole iestatīta"
 msgid "Password set. You can now sign in with it too."
 msgstr "Parole iestatīta. Tagad varat ar to arī pieteikties."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Ielīmējiet darba saiti vai darba sludinājumu, pēc tam pārbaudiet lomu un uzņēmumu."
@@ -14686,6 +14747,10 @@ msgstr "Ielīmējiet darba sludinājumu, lai redzētu, kuri no tā nosacījumiem
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Ielīmējiet jautājumu no veidlapas"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16812,7 @@ msgstr "CV"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "CV"
@@ -16951,7 +17017,6 @@ msgstr "Atgriezieties lietotnē un mēģiniet vēlreiz."
 msgid "Reuse scope"
 msgstr "Atkārtoti izmantot tvērumu"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -17058,6 +17123,15 @@ msgstr "Atsaukt {0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Atsaukts “{name}”. Lietotnes, kas to izmanto, pārstāj darboties."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17628,10 @@ msgstr "Saglabāts kā melnraksts. Tas parādīsies lapā, kad tam būs organiz�
 msgid "Saved as a job and linked to this resume"
 msgstr "Saglabāts kā darba sludinājums un saistīts ar šo CV"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Saglabāts, kā uzrakstīts. Automātiskas datumu pārbaudes un kārtošana šim tekstam nav pieejamas."
@@ -17634,6 +17712,10 @@ msgstr "Saglabāšana aizņem ilgāku laiku, nekā paredzēts. Jūsu izmaiņas j
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "Saglabājot tiek nosūtīts viens testa vaicājums. Jūsu pakalpojumu sniedzējs var iekasēt maksu par pieprasījumiem ar jūsu atslēgu."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17803,10 @@ msgstr "Grafiki"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Skola"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -17975,6 +18061,10 @@ msgstr "Sadaļās izmantoti sistēmām atpazīstami virsraksti, un darba pieredz
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Skatīt visu"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Skatīt atbilstošās vakances"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
@@ -18842,6 +18932,10 @@ msgstr "Prasme"
 msgid "Skills"
 msgstr "Prasmes"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Izlaist"
@@ -19660,6 +19754,10 @@ msgstr "Pielāgojiet kopiju darbam {0}, lai šis CV citiem darbiem paliek tāds 
 msgid "Tailor and review your resume"
 msgstr "Pielāgojiet un pārskatiet savu CV"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Pielāgot CV šim darbam"
@@ -19667,6 +19765,12 @@ msgstr "Pielāgot CV šim darbam"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Pielāgot CV šim darbam"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19784,10 @@ msgstr "pielāgotie pieteikumi saņēma atbildi"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Pielāgots vai pamata CV"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20336,10 @@ msgstr "Sveiciens seko vārdam."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "Uzruna seko adresāta vārdam. Notīriet jebkuru no tiem, lai to izlaistu; notīrot nobeigumu, tiek noņemts arī jūsu vārds zem tā."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Atslēga tiek šifrēta serverī un nekad vairs netiek rādīta. Saglabāšana pārbauda savienojumu."
@@ -20514,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "Atlasītā rinda, apkārtējais lauku teksts un jūsu pārrakstīšanas norādījumi."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "Atlasītais CV un šīs vēstules adresāts un sludinājuma informācija."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "Mēģināt vēlreiz ar šo ievadu"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Mēģiniet vēlreiz."
 
@@ -22195,6 +22316,10 @@ msgstr "Izmanto palīdzībai rakstīšanā, pielāgošanai un konsultantam. Atsl
 msgid "Used in coaching"
 msgstr "Izmanto konsultēšanā"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Izmanto tikai tad, ja to iekļaujat darba devēja veidlapas paketē."
@@ -22660,6 +22785,10 @@ msgstr "Cik opcijas ir vērtas šodien: izmantošanas cena, pēdējā novērtēj
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "Ko es varu mācīties no šī pieteikuma?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

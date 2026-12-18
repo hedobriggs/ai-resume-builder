@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {# தனிப்பட்டதாக்கப்�
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# பொதுவாக்கப்பட்டது} other {# பொதுவாக்கப்பட்டன}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {# இடத்தில் கண்டறியப்பட்டது} other {# இடங்களில் கண்டறியப்பட்டது}}"
@@ -1850,6 +1854,10 @@ msgstr "{count}-இல் {supported} தேவைகளுக்கு ஆத�
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} இலவச CV டெம்ப்ளேட்டுகள்."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "இதைப் படிப்பவருக்கான ஆலோச�
 msgid "Afrikaans"
 msgstr "ஆஃப்ரிகான்ஸ்"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "நடத்தை சார்ந்த நேர்காணலுக்குப் பிறகு"
@@ -4179,6 +4191,10 @@ msgstr "அடிப்படை URL (கட்டாயம்)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "அடிப்படைத் தகவல்கள்"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6027,6 +6043,7 @@ msgstr "டிரான்ஸ்கிரிப்டை நகலெடுக�
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6039,6 +6056,10 @@ msgstr "கிளிப்போர்டுக்கு நகலெடுக�
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
 msgstr "ஆவணத்தை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
@@ -6655,6 +6676,10 @@ msgstr "இணைப்புகளை மாற்ற முடியவில�
 msgid "Couldn't switch models. Try again."
 msgstr "மாடல்களை மாற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "எழுத்தாக்க முடியவில்லை. உங்கள் பதிவு இன்னும் இங்கே உள்ளது."
@@ -6962,6 +6987,10 @@ msgstr "கடிதத்தை உருவாக்கு"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "புதிய கடவுச்சொல்லை உருவாக்கு"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7816,7 @@ msgstr "தொகுப்பைப் பதிவிறக்கு"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "மாதிரி PDF ஐப் பதிவிறக்கவும்"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Word பதிவிறக்கு"
 
@@ -8447,6 +8478,10 @@ msgstr "தொகையை எண்ணாக உள்ளிடவும்."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "உங்கள் சேவையின் API அடிப்படை URL-ஐ உள்ளிட்டு மீண்டும் சோதிக்கவும்."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "உள்நுழைவுத் தகவல்கள், வினவல் அளவுருக்கள் அல்லது துண்டுகள் இல்லாமல் API அடிப்படை URL-ஐ உள்ளிடவும்."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -10611,6 +10646,7 @@ msgstr "வேலை விண்ணப்பப் பணியிடம்"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "வேலை விளக்கம்"
 
@@ -11693,6 +11729,7 @@ msgstr "பணியிடத்தை ஏற்றுகிறது…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "ஏற்றுகிறது…"
 
@@ -12066,6 +12103,10 @@ msgstr "பொருத்தங்கள் என்பவை உங்கள�
 msgid "Matches the resume ({summary})."
 msgstr "ரெஸ்யூம் ({summary}) உடன் பொருந்தும்."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "பொருத்தமான வேலைகள்"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "உங்கள் உண்மைகளைப் பொருத்துகிறது"
@@ -12177,6 +12218,10 @@ msgstr "குறைந்தபட்ச அடிப்படைச் சம�
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "சான்று இல்லை என்றால், உங்கள் குறிப்புகளில் அது இன்னும் காட்டப்படவில்லை என்று பொருள்; உங்களிடம் அது இல்லை என்று அல்ல."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13095,6 +13140,10 @@ msgstr "இனி இதனால் ஆதரிக்கப்படாது:
 msgid "No matching applications"
 msgstr "பொருந்தக்கூடிய வேலை விண்ணப்பங்கள் இல்லை"
 
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "மதிப்பாய்வு செய்யப் பொருத்தமான வேலைகள் எதுவும் மீதமில்லை."
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "பொருந்தும் சேமித்த பதில்கள் இல்லை. எல்லாப் பதில்களையும் பார்க்கத் தேடலை அழிக்கவும்."
@@ -13632,6 +13681,10 @@ msgstr "உங்கள் வடிகட்டிகளுடன் எது�
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "எதுவும் குப்பைக்கு நகர்த்தப்படவில்லை. பூட்டிய ஆவணங்கள் தவிர்க்கப்பட்டன."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "இன்னும் பக்கத்தில் எதுவும் இல்லை"
@@ -14128,6 +14181,10 @@ msgstr "குவிய முறையைத் திற"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "{0}-இல் திற"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14694,10 @@ msgstr "கடவுச்சொல் அமைக்கப்பட்டத�
 msgid "Password set. You can now sign in with it too."
 msgstr "கடவுச்சொல் அமைக்கப்பட்டது. இப்போது அதனுடனும் உள்நுழையலாம்."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "வேலை இணைப்பு அல்லது வேலை இடுகையை ஒட்டவும், பிறகு பங்கு மற்றும் நிறுவனத்தைச் சரிபார்க்கவும்."
@@ -14686,6 +14747,10 @@ msgstr "உங்களின் ரெஸ்யூமில் ஏற்கன�
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "படிவத்திலிருந்து கேள்வியை ஒட்டவும்"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16812,7 @@ msgstr "ரெஸ்யூம்"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "ரெஸ்யூம்"
@@ -16951,7 +17017,6 @@ msgstr "விண்ணப்பத்துக்குத் திரும�
 msgid "Reuse scope"
 msgstr "மறுபயன்பாட்டு வரம்பு"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -17058,6 +17123,15 @@ msgstr "{0} ஐ திரும்பப் பெறவும்"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "\"{name}\" ரத்து செய்யப்பட்டது. இதைப் பயன்படுத்தும் பயன்பாடுகள் இப்போது வேலை செய்வதை நிறுத்துகின்றன."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17628,10 @@ msgstr "வரைவாகச் சேமிக்கப்பட்டது. 
 msgid "Saved as a job and linked to this resume"
 msgstr "வேலையாகச் சேமிக்கப்பட்டு இந்த ரெஸ்யூமுடன் இணைக்கப்பட்டது"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "எழுதியபடி சேமிக்கப்பட்டது. இந்த உரைக்கு தானியங்கி தேதிச் சரிபார்ப்பும் வரிசைப்படுத்தலும் கிடைக்காது."
@@ -17634,6 +17712,10 @@ msgstr "சேமிப்பு எதிர்பார்த்ததை வ�
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "சேமிப்பது ஒரு சோதனைக் கோரிக்கையை அனுப்பும். உங்கள் விசையுடன் செய்யப்படும் கோரிக்கைகளுக்கு உங்கள் வழங்குநர் கட்டணம் வசூலிக்கலாம்."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17803,10 @@ msgstr "அட்டவணைகள்"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "பள்ளி"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -17975,6 +18061,10 @@ msgstr "பிரிவுகள் அமைப்புகள் அங்க�
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "அனைத்தையும் பார்"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "பொருத்தமான வேலைகளைக் காண்க"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
@@ -18842,6 +18932,10 @@ msgstr "திறன்"
 msgid "Skills"
 msgstr "திறன்கள்"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "தவிர்"
@@ -19660,6 +19754,10 @@ msgstr "{0}-க்காக ஒரு நகலை வேலைக்கு ஏ�
 msgid "Tailor and review your resume"
 msgstr "உங்கள் ரெஸ்யூமை வேலைக்கு ஏற்ப மாற்றியமைத்து மதிப்பாய்விக்கவும்"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "இந்த வேலைக்கு ஏற்ப சுயவிவரத்தை மாற்றுங்கள்"
@@ -19667,6 +19765,12 @@ msgstr "இந்த வேலைக்கு ஏற்ப சுயவிவர
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "இந்த வேலைக்கு ஏற்ப ரெஸ்யூமை மாற்று"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19784,10 @@ msgstr "ஏற்ப மாற்றிய விண்ணப்பங்கள�
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "ஏற்ப மாற்றியது vs அடிப்படை ரெஸ்யூம்"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20336,10 @@ msgstr "வாழ்த்து பெயரைப் பின்பற்ற�
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "வாழ்த்து பெறுநரின் பெயரைப் பின்பற்றும். ஏதேனும் ஒன்றை விட்டுவிட அதை அழிக்கவும்; நிறைவை அழித்தால் அதன் கீழ் உள்ள உங்கள் பெயரும் நீங்கும்."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "விசை சேவையகத்தில் குறியாக்கம் செய்யப்பட்டு மீண்டும் காட்டப்படாது. சேமித்தல் இணைப்பைச் சோதிக்கிறது."
@@ -20514,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "தேர்ந்தெடுத்த வரி, சுற்றியுள்ள புலத்தின் உரை மற்றும் உங்கள் மீண்டும் எழுதும் அறிவுறுத்தல்கள்."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "தேர்ந்தெடுத்த ரெஸ்யூம், இந்தக் கடிதத்தின் பெறுநர் மற்றும் அறிவிப்புத் தகவல்."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "இந்தத் தொடக்கத்துடன் மீண்டும் முயற்சி செய்"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "மீண்டும் முயற்சிக்கவும்."
 
@@ -22195,6 +22316,10 @@ msgstr "எழுத்து உதவி, ஏற்ப மாற்றுத�
 msgid "Used in coaching"
 msgstr "ஆலோசனையில் பயன்படுகிறது"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "முதலாளிப் படிவத் தொகுப்பில் நீங்கள் சேர்க்கும்போது மட்டுமே பயன்படும்."
@@ -22660,6 +22785,10 @@ msgstr "இன்று ஆப்ஷன்களின் மதிப்பு 
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "இந்த விண்ணப்பத்திலிருந்து நான் என்ன கற்கலாம்?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

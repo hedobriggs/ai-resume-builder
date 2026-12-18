@@ -51,7 +51,8 @@ All images are multi-arch and the app is built on the VM, so everything runs nat
 
 CPU limits overlap on purpose: Ollama can use 3 cores when generating, and everything else is mostly idle. Staging
 shares prod's Ollama rather than running a second copy. An 8B model fits in memory but answers 2 to 3 times slower on
-4 ARM cores, so the 3B model is the default; the API-key fallback for harder tasks comes in the AI phase.
+4 ARM cores, so the 3B model is the default. `AI_FAST_MODEL` and `AI_CAPABLE_MODEL` in `deploy/.env` route quick edits
+and job tailoring to different models; see the comments there for trying an 8B model.
 
 Security choices worth knowing:
 
@@ -61,8 +62,8 @@ Security choices worth knowing:
   cloud credentials.
 - **Network segmentation.** Postgres, Redis and Ollama sit on internal networks with no internet access. Only the
   app can reach them.
-- **Real visitor IPs.** `TRUSTED_PROXIES` trusts only cloudflared's fixed address, so rate limits and the later
-  login-attempt tracking see the visitor, not the tunnel.
+- **Real visitor IPs.** `TRUSTED_PROXIES` trusts only the fixed addresses of cloudflared and the gateway, so rate
+  limits and login tracking see the visitor, not the tunnel.
 - **AI is server-managed.** `AI_PROVIDER=ollama` gives everyone the local model and stops users from adding their own
   AI endpoints. That is what makes `FLAG_ALLOW_UNSAFE_AI_BASE_URL` (needed for `http://ollama`) safe on a public
   site. Do not remove `AI_PROVIDER` while that flag is on.

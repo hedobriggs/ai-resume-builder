@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {зроблено приватними: #} other {з�
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {зроблено публічними: #} other {зроблено публічними: #}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {знайдено в # місці} few {знайдено в # місцях} many {знайдено в # місцях} other {знайдено в # місця}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported} з {count} вимог мають підтвердження"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} безкоштовних шаблонів резюме."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Поради для людини, яка це читає. Ніщо з ц
 msgid "Afrikaans"
 msgstr "Африканська"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Після поведінкової співбесіди"
@@ -4179,6 +4191,10 @@ msgstr "Базова URL-адреса (обов’язково)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Основне"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6027,6 +6043,7 @@ msgstr "Не вдалося скопіювати стенограму. Спро�
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6039,6 +6056,10 @@ msgstr "Не вдалося скопіювати в буфер обміну. С�
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
 msgstr "Не вдалося створити документ. Спробуйте ще раз."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
@@ -6655,6 +6676,10 @@ msgstr "Не вдалося змінити підключення. Спробу�
 msgid "Couldn't switch models. Try again."
 msgstr "Не вдалося змінити модель. Спробуйте ще раз."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "Не вдалося розшифрувати. Ваш запис усе ще тут."
@@ -6962,6 +6987,10 @@ msgstr "Створити лист"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Створити новий пароль"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7816,7 @@ msgstr "Завантажити пакет"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "Завантажте зразок PDF"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Завантажити Word"
 
@@ -8447,6 +8478,10 @@ msgstr "Введіть суму числом."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Введіть базовий URL API вашої служби й перевірте ще раз."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Введіть базову URL-адресу API без облікових даних, параметрів запиту й фрагментів."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -10611,6 +10646,7 @@ msgstr "Робочий простір відгуку на вакансію"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "Опис вакансії"
 
@@ -11693,6 +11729,7 @@ msgstr "Завантаження робочого простору…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Завантаження…"
 
@@ -12066,6 +12103,10 @@ msgstr "Збіги — це слова, спільні для ваших поб�
 msgid "Matches the resume ({summary})."
 msgstr "Відповідає резюме ({summary})."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Відповідні вакансії"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Зіставляю ваші факти"
@@ -12177,6 +12218,10 @@ msgstr "Мінімальна базова зарплата"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Брак доказів означає, що у ваших нотатках цього поки не видно, а не що у вас цього немає."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13095,6 +13140,10 @@ msgstr "Більше не підтверджується: {0}"
 msgid "No matching applications"
 msgstr "Немає відповідних заяв про роботу"
 
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "Ви переглянули всі відповідні вакансії."
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Немає відповідних збережених відповідей. Очистьте пошук, щоб побачити всі відповіді."
@@ -13632,6 +13681,10 @@ msgstr "Нічого не відповідає фільтрам."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "Нічого не переміщено до кошика. Заблоковані документи пропущено."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "На сторінці ще нічого немає"
@@ -14128,6 +14181,10 @@ msgstr "Відкрити режим фокусування"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "Відкрити на вкладці «{0}»"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14694,10 @@ msgstr "Встановлено пароль"
 msgid "Password set. You can now sign in with it too."
 msgstr "Пароль встановлено. Тепер ви можете входити й з ним."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Вставте посилання на вакансію або оголошення про роботу, потім перевірте роль і компанію."
@@ -14686,6 +14747,10 @@ msgstr "Вставте оголошення про вакансію, щоб по
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Вставте запитання з форми"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16812,7 @@ msgstr "резюме"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "Резюме"
@@ -16951,7 +17017,6 @@ msgstr "Поверніться до застосунку й спробуйте �
 msgid "Reuse scope"
 msgstr "Сфера повторного використання"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -17058,6 +17123,15 @@ msgstr "Відкликати {0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Відкликано “{name}”. Програми, які його використовують, перестають працювати."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17628,10 @@ msgstr "Збережено як чернетку. З’явиться на ст�
 msgid "Saved as a job and linked to this resume"
 msgstr "Збережено як вакансію та пов'язано з цим резюме"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Збережено як написано. Автоматична перевірка дат і сортування для цього тексту недоступні."
@@ -17634,6 +17712,10 @@ msgstr "Збереження триває довше, ніж очікувало�
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "Збереження надсилає один тестовий запит. Ваш провайдер може стягувати плату за запити з вашим ключем."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17803,10 @@ msgstr "Розклади"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Школа"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -17975,6 +18061,10 @@ msgstr "Розділи використовують заголовки, які �
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Переглянути всі"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Переглянути відповідні вакансії"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
@@ -18842,6 +18932,10 @@ msgstr "Навичка"
 msgid "Skills"
 msgstr "Навички"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Пропустити"
@@ -19660,6 +19754,10 @@ msgstr "Адаптуйте копію для {0}, щоб це резюме за�
 msgid "Tailor and review your resume"
 msgstr "Адаптуйте й перегляньте резюме"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Адаптувати резюме до цієї вакансії"
@@ -19667,6 +19765,12 @@ msgstr "Адаптувати резюме до цієї вакансії"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Адаптувати резюме до цієї вакансії"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19784,10 @@ msgstr "адаптованих заявок отримали відповідь"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Адаптоване й базове резюме"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20336,10 @@ msgstr "Привітання йде після імені."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "Привітання залежить від імені одержувача. Очистьте одне з них, щоб не включати; очищення завершення також вилучає ваше ім’я під ним."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Ключ зашифровано на сервері та більше ніколи не відображається. Збереження перевіряє підключення."
@@ -20514,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "Вибраний рядок, навколишній текст поля та ваші інструкції для переписування."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "Вибране резюме, а також дані адресата й оголошення цього листа."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "Спробувати ще раз із цим вступом"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Спробуйте ще раз."
 
@@ -22195,6 +22316,10 @@ msgstr "Використовується для допомоги з тексто
 msgid "Used in coaching"
 msgstr "Використовується в коучингу"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Використовується, лише коли ви додаєте це до пакета для форми роботодавця."
@@ -22660,6 +22785,10 @@ msgstr "Скільки сьогодні варті опціони: ціна ви
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "Чого я можу навчитися з цієї заявки?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

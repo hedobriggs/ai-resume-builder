@@ -1579,6 +1579,10 @@ msgstr "{made, plural, one {# pasado a privado} other {# pasados a privado}}"
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# pasado a público} other {# pasados a público}}"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "{matched} of {total} key terms from the job are in your resume."
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
 msgstr "{mentions, plural, one {encontrado en # lugar} other {encontrado en # lugares}}"
@@ -1850,6 +1854,10 @@ msgstr "{supported} de {count} requisitos tienen pruebas"
 #: src/features/homepage/design.tsx
 msgid "{templateCount} free resume templates."
 msgstr "{templateCount} plantillas de CV gratuitas."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "{thrownOut} AI suggestions were thrown out because they added something that isn't in your resume, so your original text was kept there."
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "{time} · Video call · 45 min"
@@ -3024,6 +3032,10 @@ msgstr "Consejos para la persona que lo lea. Nada de esto afecta a la puntuació
 msgid "Afrikaans"
 msgstr "Afrikáans"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "After"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "After the behavioral interview"
 msgstr "Después de la entrevista conductual"
@@ -4179,6 +4191,10 @@ msgstr "URL base (obligatoria)"
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Lo esencial"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Before"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -6027,6 +6043,7 @@ msgstr "No se pudo copiar la transcripción. Inténtalo de nuevo."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6039,6 +6056,10 @@ msgstr "No se pudo copiar al portapapeles. Inténtalo de nuevo."
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
 msgstr "No se pudo crear el documento. Inténtalo de nuevo."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't create the file. Try again."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't create the key. Try again."
@@ -6655,6 +6676,10 @@ msgstr "No se pudo cambiar de conexión. Inténtalo de nuevo."
 msgid "Couldn't switch models. Try again."
 msgstr "No se pudo cambiar de modelo. Inténtalo de nuevo."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Couldn't tailor the resume"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't transcribe. Your recording is still here."
 msgstr "No se pudo transcribir. Tu grabación sigue aquí."
@@ -6962,6 +6987,10 @@ msgstr "Crear carta"
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "Crear contraseña nueva"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Create or import a resume first"
+msgstr ""
 
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Create or import a resume in Documents first."
@@ -7787,6 +7816,7 @@ msgstr "Descargar paquete"
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/editor/chrome/bar.tsx
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download PDF"
@@ -7802,6 +7832,7 @@ msgid "Download sample PDF"
 msgstr "Descargar PDF de muestra"
 
 #: src/features/resume/share/web-page-text.ts
+#: src/features/tailor/tailor-page.tsx
 msgid "Download Word"
 msgstr "Descargar Word"
 
@@ -8447,6 +8478,10 @@ msgstr "Introduce la cantidad como un número."
 #: src/features/settings/ai/test-error.ts
 msgid "Enter the API base URL of your service and test again."
 msgstr "Introduce la URL base de la API de tu servicio y prueba otra vez."
+
+#: src/features/settings/ai/provider-fields.tsx
+msgid "Enter the API base URL without credentials, query parameters or fragments."
+msgstr "Introduce la URL base de la API sin credenciales, parámetros de consulta ni fragmentos."
 
 #: src/features/resume/share/web-page-text.ts
 msgid "Enter the password the resume owner shared with you."
@@ -10611,6 +10646,7 @@ msgstr "Espacio de trabajo de la candidatura"
 #: src/features/applications/components/application-form-sheet.tsx
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/career/workspace/preparation.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Job description"
 msgstr "Descripción del empleo"
 
@@ -11543,7 +11579,7 @@ msgstr "LinkedIn, recomendación…"
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/settings/profile.tsx
 msgid "Links"
-msgstr "Campo de golf"
+msgstr "Enlaces"
 
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
@@ -11693,6 +11729,7 @@ msgstr "Cargando espacio de trabajo…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/profile.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Loading…"
 msgstr "Cargando…"
 
@@ -12066,6 +12103,10 @@ msgstr "Las coincidencias son palabras que tus preferencias comparten con el anu
 msgid "Matches the resume ({summary})."
 msgstr "Coincide con el currículum ({summary})."
 
+#: src/features/career/today.tsx
+msgid "Matching roles"
+msgstr "Puestos coincidentes"
+
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Cotejando tus hechos"
@@ -12177,6 +12218,10 @@ msgstr "Salario base mínimo"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Que falten pruebas significa que tus notas aún no lo muestran, no que no lo tengas."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Missing keywords"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -13095,6 +13140,10 @@ msgstr "Ya no lo respalda: {0}"
 msgid "No matching applications"
 msgstr "No hay candidaturas coincidentes"
 
+#: src/features/career/today.tsx
+msgid "No matching roles left to review."
+msgstr "No quedan puestos coincidentes por revisar."
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "No hay respuestas guardadas que coincidan. Limpia la búsqueda para ver todas las respuestas."
@@ -13632,6 +13681,10 @@ msgstr "Nada coincide con tus filtros."
 msgid "Nothing moved to Trash. Locked documents were skipped."
 msgstr "No se movió nada a la Papelera. Se omitieron los documentos bloqueados."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Nothing needed rewording. The copy matches your original."
+msgstr ""
+
 #: src/features/resume/editor/write/outline.tsx
 msgid "Nothing on the page yet"
 msgstr "Aún no hay nada en la página"
@@ -14128,6 +14181,10 @@ msgstr "Abrir modo de enfoque"
 #: src/features/career/workspace/saved.tsx
 msgid "Open in {0}"
 msgstr "Abrir en {0}"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Open in builder"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Open in editor"
@@ -14637,6 +14694,10 @@ msgstr "Contraseña establecida"
 msgid "Password set. You can now sign in with it too."
 msgstr "Contraseña establecida. Ahora también puedes iniciar sesión con ella."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste a job description to get a tailored copy of your resume and its ATS match score."
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Pegue un enlace de trabajo o una publicación de trabajo, luego verifique el puesto y la empresa."
@@ -14686,6 +14747,10 @@ msgstr "Pegue la oferta de trabajo para ver cuáles de sus términos ya tiene su
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
 msgstr "Pega la pregunta del formulario"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Paste the whole job post here"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Paste your key"
@@ -16747,6 +16812,7 @@ msgstr "reanudar"
 #: src/features/documents/document-card.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/feedback/review-page.tsx
+#: src/features/tailor/tailor-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Resume"
 msgstr "Currículum"
@@ -16951,7 +17017,6 @@ msgstr "Vuelve a la candidatura e inténtalo de nuevo."
 msgid "Reuse scope"
 msgstr "Alcance de reutilización"
 
-#: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
 #: src/features/resume/share/download-menu.tsx
@@ -17058,6 +17123,15 @@ msgstr "Revocar {0}"
 #: src/features/settings/ai/api-keys.tsx
 msgid "Revoked “{name}”. Apps using it stop working now."
 msgstr "Revocado “{name}”. Las aplicaciones que lo usan dejan de funcionar ahora."
+
+#. placeholder {0}: change.where
+#: src/features/tailor/tailor-page.tsx
+msgid "Reworded: {0}"
+msgstr ""
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Rewording your resume. On the free server this can take a few minutes…"
+msgstr ""
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -17554,6 +17628,10 @@ msgstr "Guardado como borrador. Aparece en la página cuando tenga una organizac
 msgid "Saved as a job and linked to this resume"
 msgstr "Guardado como oferta de empleo y vinculado a este currículum"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Saved as a new resume; your original is unchanged. Model: {model}"
+msgstr ""
+
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Saved as written. Automated date checks and sorting are unavailable for this text."
 msgstr "Guardado tal como se escribió. Las comprobaciones automáticas de fechas y la ordenación no están disponibles para este texto."
@@ -17634,6 +17712,10 @@ msgstr "El guardado está tardando más de lo esperado. Tus cambios siguen abier
 #: src/features/ai/set-up-ai.tsx
 msgid "Saving sends one test prompt. Your provider may charge for requests made with your key."
 msgstr "Al guardar se envía una solicitud de prueba. Tu proveedor puede cobrar por las solicitudes hechas con tu clave."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Saving the tailored copy…"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Saving, writing, copying and logging work without it."
@@ -17721,6 +17803,10 @@ msgstr "Programaciones"
 #: src/features/resume/editor/write/entries.tsx
 msgid "School"
 msgstr "Centro educativo"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Scoring your resume against the job…"
+msgstr ""
 
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
@@ -17975,6 +18061,10 @@ msgstr "Las secciones usan encabezados que los sistemas reconocen y se muestra l
 #: src/features/career/today.tsx
 msgid "See all"
 msgstr "Ver todo"
+
+#: src/features/career/today.tsx
+msgid "See matching roles"
+msgstr "Ver puestos coincidentes"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
@@ -18842,6 +18932,10 @@ msgstr "Habilidad"
 msgid "Skills"
 msgstr "Habilidades"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Skills the job asks for now come first"
+msgstr ""
+
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
 msgstr "Omitir"
@@ -19660,6 +19754,10 @@ msgstr "Adapta una copia para {0} para que este currículum siga tal cual para o
 msgid "Tailor and review your resume"
 msgstr "Adapta y revisa tu currículum"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailor my resume"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor resume for this job"
 msgstr "Adapta el currículum a este empleo"
@@ -19667,6 +19765,12 @@ msgstr "Adapta el currículum a este empleo"
 #: src/features/career/workspace/fit.tsx
 msgid "Tailor the resume to this job"
 msgstr "Adaptar el currículum a este empleo"
+
+#: src/features/tailor/tailor-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/tailor.tsx
+msgid "Tailor to a job"
+msgstr ""
 
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
@@ -19680,6 +19784,10 @@ msgstr "candidaturas adaptadas recibieron respuesta"
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs base resume"
 msgstr "Currículum adaptado frente al base"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "Tailoring…"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Take dictation with"
@@ -20228,6 +20336,10 @@ msgstr "El saludo sigue al nombre."
 msgid "The greeting follows the recipient's name. Clear either one to leave it out; clearing the sign-off also removes your name under it."
 msgstr "El saludo sigue al nombre del destinatario. Borra cualquiera de los dos para omitirlo; borrar la despedida también quita tu nombre debajo."
 
+#: src/features/tailor/tailor-page.tsx
+msgid "The job asks for these and your resume doesn't mention them. Add one in the builder only if you really have that experience."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "La clave está cifrada en el servidor y nunca más se muestra. Al guardar se prueba la conexión."
@@ -20514,8 +20626,16 @@ msgid "The selected line, surrounding field text, and your rewrite instructions.
 msgstr "La línea seleccionada, el texto de los campos de alrededor y tus instrucciones de reescritura."
 
 #: src/libs/orpc/ai-consent.ts
+msgid "The selected resume and the job description you pasted. The job description isn't saved."
+msgstr ""
+
+#: src/libs/orpc/ai-consent.ts
 msgid "The selected resume and this letter's recipient and posting information."
 msgstr "El currículum seleccionado y la información del destinatario y de la oferta de esta carta."
+
+#: src/features/tailor/tailor-page.tsx
+msgid "The server stopped before the tailored resume was ready. Try again."
+msgstr ""
 
 #: src/features/settings/ai/test-error.ts
 msgid "The service couldn't be reached. Check the address and connection, then try again."
@@ -21471,6 +21591,7 @@ msgid "Try again with this opening"
 msgstr "Intentarlo de nuevo con esta presentación"
 
 #: src/features/auth/pages/error.tsx
+#: src/features/tailor/tailor-page.tsx
 msgid "Try again."
 msgstr "Inténtalo de nuevo."
 
@@ -22195,6 +22316,10 @@ msgstr "Se usa para la ayuda con la redacción, la adaptación y el coach. Las c
 msgid "Used in coaching"
 msgstr "Se usa en el coaching"
 
+#: src/features/tailor/tailor-page.tsx
+msgid "Used only for this request. It isn't saved."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Used only when you include it in an employer-form packet."
 msgstr "Solo se usa cuando lo incluyes en un paquete para un formulario de empresa."
@@ -22660,6 +22785,10 @@ msgstr "¿Cuánto valen hoy las opciones: precio de ejercicio, última valoraci�
 #: src/features/career/workspace/coach-starters.ts
 msgid "What can I learn from this application?"
 msgstr "¿Qué puedo aprender de esta candidatura?"
+
+#: src/features/tailor/tailor-page.tsx
+msgid "What changed"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What changed because of this? A number, a time saved, who used it."

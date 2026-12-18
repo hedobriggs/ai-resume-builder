@@ -37,6 +37,7 @@ import { Route as DashboardCareerRouteRouteImport } from "./routes/dashboard/car
 import { Route as DashboardCoverLettersRouteImport } from "./routes/dashboard/cover-letters";
 import { Route as DashboardDocumentsRouteImport } from "./routes/dashboard/documents";
 import { Route as DashboardSettingsRouteRouteImport } from "./routes/dashboard/settings/route";
+import { Route as DashboardTailorRouteImport } from "./routes/dashboard/tailor";
 import { Route as DashboardTrashRouteImport } from "./routes/dashboard/trash";
 import { Route as FeedbackTokenRouteImport } from "./routes/feedback/$token";
 import { Route as BuilderResumeIdIndexRouteImport } from "./routes/builder/$resumeId/index";
@@ -202,6 +203,11 @@ const DashboardDocumentsRoute = DashboardDocumentsRouteImport.update({
 const DashboardSettingsRouteRoute = DashboardSettingsRouteRouteImport.update({
   id: "/settings",
   path: "/settings",
+  getParentRoute: () => DashboardRouteRoute,
+} as any);
+const DashboardTailorRoute = DashboardTailorRouteImport.update({
+  id: "/tailor",
+  path: "/tailor",
   getParentRoute: () => DashboardRouteRoute,
 } as any);
 const DashboardTrashRoute = DashboardTrashRouteImport.update({
@@ -384,6 +390,7 @@ export interface FileRoutesByFullPath {
   "/dashboard/archive": typeof DashboardArchiveRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
+  "/dashboard/tailor": typeof DashboardTailorRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
   "/agent/": typeof AgentIndexRoute;
@@ -433,6 +440,7 @@ export interface FileRoutesByTo {
   "/dashboard/archive": typeof DashboardArchiveRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
+  "/dashboard/tailor": typeof DashboardTailorRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
   "/": typeof HomeIndexRoute;
@@ -491,6 +499,7 @@ export interface FileRoutesById {
   "/dashboard/archive": typeof DashboardArchiveRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
+  "/dashboard/tailor": typeof DashboardTailorRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
   "/_home/": typeof HomeIndexRoute;
@@ -550,6 +559,7 @@ export interface FileRouteTypes {
     | "/dashboard/archive"
     | "/dashboard/cover-letters"
     | "/dashboard/documents"
+    | "/dashboard/tailor"
     | "/dashboard/trash"
     | "/feedback/$token"
     | "/agent/"
@@ -599,6 +609,7 @@ export interface FileRouteTypes {
     | "/dashboard/archive"
     | "/dashboard/cover-letters"
     | "/dashboard/documents"
+    | "/dashboard/tailor"
     | "/dashboard/trash"
     | "/feedback/$token"
     | "/"
@@ -656,6 +667,7 @@ export interface FileRouteTypes {
     | "/dashboard/archive"
     | "/dashboard/cover-letters"
     | "/dashboard/documents"
+    | "/dashboard/tailor"
     | "/dashboard/trash"
     | "/feedback/$token"
     | "/_home/"
@@ -896,6 +908,13 @@ declare module "@tanstack/react-router" {
       path: "/settings";
       fullPath: "/dashboard/settings";
       preLoaderRoute: typeof DashboardSettingsRouteRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/tailor": {
+      id: "/dashboard/tailor";
+      path: "/tailor";
+      fullPath: "/dashboard/tailor";
+      preLoaderRoute: typeof DashboardTailorRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
     "/dashboard/trash": {
@@ -1233,6 +1252,7 @@ interface DashboardRouteRouteChildren {
   DashboardArchiveRoute: typeof DashboardArchiveRoute;
   DashboardCoverLettersRoute: typeof DashboardCoverLettersRoute;
   DashboardDocumentsRoute: typeof DashboardDocumentsRoute;
+  DashboardTailorRoute: typeof DashboardTailorRoute;
   DashboardTrashRoute: typeof DashboardTrashRoute;
   DashboardIndexRoute: typeof DashboardIndexRoute;
   DashboardApplicationsTrashRoute: typeof DashboardApplicationsTrashRoute;
@@ -1248,6 +1268,7 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardArchiveRoute: DashboardArchiveRoute,
   DashboardCoverLettersRoute: DashboardCoverLettersRoute,
   DashboardDocumentsRoute: DashboardDocumentsRoute,
+  DashboardTailorRoute: DashboardTailorRoute,
   DashboardTrashRoute: DashboardTrashRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardApplicationsTrashRoute: DashboardApplicationsTrashRoute,

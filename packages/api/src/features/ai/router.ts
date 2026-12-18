@@ -1,4 +1,5 @@
 import { ORPCError } from "@orpc/client";
+import { eventIterator } from "@orpc/server";
 import { AISDKError } from "ai";
 import { flattenError, ZodError, z } from "zod";
 import { aiModelForTask } from "@reactive-resume/ai/task-models";
@@ -9,10 +10,18 @@ import { aiRequestRateLimit } from "../../middleware/rate-limit";
 import { aiProvidersService } from "../ai-providers/service";
 import { applicationService, assertApplicationVersion } from "../applications/service";
 import { assertDocumentVersion } from "../documents/ownership";
+import { resumeService } from "../resume/service";
 import { atsReviewInputSchema, atsReviewOutputSchema, reviewResumeText } from "./ats-review";
 import { improveInputSchema, improveLine, improveOutputSchema } from "./improve";
 import { reportAiContent } from "./reports";
-import { aiService, fileInputSchema } from "./service";
+import { aiService, fileInputSchema, getModel } from "./service";
+import {
+	buildTailorPrompt,
+	finishTailoring,
+	proposeRewrites,
+	tailorToJobEventSchema,
+	tailorToJobInputSchema,
+} from "./tailor-job";
 import { createAiUsage, readAiUsage, readWeeklyAiUsage } from "./usage";
 import { beginWritingReview, readWritingReview, saveWritingReview } from "./writing-review";
 
@@ -307,6 +316,79 @@ export const aiRouter = {
 					: result;
 			} catch (error) {
 				rethrowAiError(error, "The AI returned suggestions in the wrong format. Try again, or choose another model.");
+			}
+		}),
+	tailorToJob: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/ai/tailor-to-job",
+			tags: ["AI"],
+			operationId: "tailorResumeToJob",
+			summary: "Tailor a resume to a pasted job description",
+			description:
+				"Scores a resume against a pasted job description (deterministic keyword coverage: a 0-100 match score, matched and missing terms), asks the AI to reword the resume's own summary and descriptions for the job, throws out any rewrite that adds a number, name or job keyword its source didn't have, puts the relevant skills first, and saves the result as a new resume. The original resume is not changed, and the job description is not stored. Streams progress events, then a result with the new resume ID and the score before and after. Requires authentication and AI credentials.",
+			successDescription: "The tailored copy was created.",
+		})
+		.input(tailorToJobInputSchema)
+		.use(aiRequestRateLimit)
+		.output(eventIterator(tailorToJobEventSchema))
+		.errors(aiErrors)
+		.handler(async function* ({ context, input, signal }) {
+			try {
+				yield { type: "progress", step: "scoring" } as const;
+				const resume = await resumeService.getById({ id: input.resumeId, userId: context.user.id });
+				const provider = await getRunnableProvider(context.user.id, input.aiProviderId);
+				await aiProvidersService.authorize({ userId: context.user.id, id: provider.id });
+				signal?.throwIfAborted();
+
+				const { before, prompt } = buildTailorPrompt(resume.data, input.jobDescription);
+				yield { type: "progress", step: "rewriting" } as const;
+				const usages = new Map<string, ReturnType<typeof createAiUsage>>();
+				const { output, task, model } = await proposeRewrites({
+					provider: { ...provider, baseURL: provider.baseURL ?? "" },
+					prompt,
+					signal,
+					modelFor: (attempt, name) => {
+						const usage = createAiUsage(context.user.id, "tailor-resume", provider);
+						usages.set(attempt, usage);
+						return getModel({
+							usage,
+							provider: provider.provider,
+							model: name,
+							apiKey: provider.apiKey,
+							baseURL: provider.baseURL ?? "",
+						});
+					},
+				});
+
+				yield { type: "progress", step: "saving" } as const;
+				const tailored = finishTailoring(resume.data, input.jobDescription, output.rewrites);
+				const operationId = usages.get(task)?.operationId;
+				const resumeId = await resumeService.create({
+					userId: context.user.id,
+					name: `${resume.name} (tailored)`.slice(0, 120),
+					tags: resume.tags,
+					data: tailored.data,
+					...(operationId ? { aiOperationIds: [operationId] } : {}),
+				});
+
+				yield {
+					type: "result",
+					result: {
+						resumeId,
+						before,
+						after: tailored.after,
+						changed: tailored.changed,
+						rejected: tailored.rejected,
+						skillsReordered: tailored.skillsReordered,
+						model,
+					},
+				} as const;
+			} catch (error) {
+				rethrowAiError(
+					error,
+					"The AI returned the tailored resume in the wrong format. Try again, or choose another model.",
+				);
 			}
 		}),
 };

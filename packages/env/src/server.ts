@@ -2,7 +2,7 @@ import { isIP } from "node:net";
 import { isAbsolute, join } from "node:path";
 import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
-import { isAPIKeyOptional } from "@reactive-resume/ai/defaults";
+import { isAIProviderBaseURL, isAPIKeyOptional, isOpenAICompatibleProvider } from "@reactive-resume/ai/defaults";
 import { aiProviderSchema } from "@reactive-resume/ai/types";
 import { findWorkspaceRoot } from "@reactive-resume/utils/monorepo.node";
 import { deploymentEnvironment } from "./deployment";
@@ -219,6 +219,9 @@ export const env = createEnv({
 		WEB_SEARCH_SEARXNG_URL: z.url({ protocol: /^https?$/ }).optional(),
 		AI_PROVIDER: aiProviderSchema.optional(),
 		AI_MODEL: z.string().trim().min(1).optional(),
+		// Optional task routing for the shared provider: quick edits on a small model, tailoring on a larger one. Unset keeps AI_MODEL.
+		AI_FAST_MODEL: z.string().trim().min(1).optional(),
+		AI_CAPABLE_MODEL: z.string().trim().min(1).optional(),
 		AI_API_KEY: z.string().trim().min(1).optional(),
 		AI_BASE_URL: z.url({ protocol: /^https?$/ }).optional(),
 		// The Assistant's per-step and whole-run deadlines; raise them for slow local inference. Node's fetch gives up on a
@@ -282,6 +285,14 @@ if (env.AI_AGENT_STEP_TIMEOUT_MS > env.AI_AGENT_RUN_TIMEOUT_MS) {
 	);
 }
 
-if (env.AI_PROVIDER === "openai-compatible" && !env.AI_BASE_URL) {
-	throw new Error("The openai-compatible server AI provider requires AI_BASE_URL.");
+if (
+	env.AI_PROVIDER === "openai-responses-compatible" &&
+	env.AI_BASE_URL &&
+	!isAIProviderBaseURL(env.AI_PROVIDER, new URL(env.AI_BASE_URL))
+) {
+	throw new Error("Set AI_BASE_URL to the service base URL without credentials, query parameters or fragments.");
+}
+
+if (isOpenAICompatibleProvider(env.AI_PROVIDER) && !env.AI_BASE_URL) {
+	throw new Error(`The ${env.AI_PROVIDER} server AI provider requires AI_BASE_URL.`);
 }
