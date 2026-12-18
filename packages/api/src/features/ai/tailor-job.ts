@@ -29,7 +29,7 @@ const jobMatchSchema = z.object({
 	totalTerms: z.number().int().min(0),
 });
 
-export const tailorToJobOutputSchema = z.object({
+const tailorToJobOutputSchema = z.object({
 	/** The new resume holding the tailored copy; the original is never changed. */
 	resumeId: z.string(),
 	before: jobMatchSchema,
